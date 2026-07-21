@@ -1,0 +1,605 @@
+[
+  {
+    "kind": "map",
+    "request": {
+      "url": "https://genshin-impact.fandom.com/wiki/Columbina",
+      "search": "Columbina",
+      "sitemap": "include",
+      "includeSubdomains": false,
+      "ignoreQueryParameters": true,
+      "limit": 75,
+      "timeout": 60000
+    },
+    "result": {
+      "success": false,
+      "status": 402,
+      "error": "{\"success\":false,\"error\":\"Insufficient credits to perform this request. For more credits, you can upgrade your plan at https://firecrawl.dev/pricing or try changing the request limit to a lower value.\"}"
+    }
+  },
+  {
+    "kind": "map",
+    "request": {
+      "url": "https://genshin-impact.fandom.com/wiki/Columbina",
+      "search": "Kuutar",
+      "sitemap": "include",
+      "includeSubdomains": false,
+      "ignoreQueryParameters": true,
+      "limit": 75,
+      "timeout": 60000
+    },
+    "result": {
+      "success": false,
+      "status": 402,
+      "error": "{\"success\":false,\"error\":\"Insufficient credits to perform this request. For more credits, you can upgrade your plan at https://firecrawl.dev/pricing or try changing the request limit to a lower value.\"}"
+    }
+  },
+  {
+    "kind": "map",
+    "request": {
+      "url": "https://genshin-impact.fandom.com/wiki/Columbina",
+      "search": "Silvermoon",
+      "sitemap": "include",
+      "includeSubdomains": false,
+      "ignoreQueryParameters": true,
+      "limit": 75,
+      "timeout": 60000
+    },
+    "result": {
+      "success": false,
+      "status": 402,
+      "error": "{\"success\":false,\"error\":\"Insufficient credits to perform this request. For more credits, you can upgrade your plan at https://firecrawl.dev/pricing or try changing the request limit to a lower value.\"}"
+    }
+  },
+  {
+    "kind": "map",
+    "request": {
+      "url": "https://genshin-impact.fandom.com/wiki/Columbina",
+      "search": "Sandrone",
+      "sitemap": "include",
+      "includeSubdomains": false,
+      "ignoreQueryParameters": true,
+      "limit": 75,
+      "timeout": 60000
+    },
+    "result": {
+      "success": false,
+      "status": 402,
+      "error": "{\"success\":false,\"error\":\"Insufficient credits to perform this request. For more credits, you can upgrade your plan at https://firecrawl.dev/pricing or try changing the request limit to a lower value.\"}"
+    }
+  },
+  {
+    "kind": "map",
+    "request": {
+      "url": "https://genshin-impact.fandom.com/wiki/Columbina",
+      "search": "Frostmoon",
+      "sitemap": "include",
+      "includeSubdomains": false,
+      "ignoreQueryParameters": true,
+      "limit": 75,
+      "timeout": 60000
+    },
+    "result": {
+      "success": false,
+      "status": 402,
+      "error": "{\"success\":false,\"error\":\"Insufficient credits to perform this request. For more credits, you can upgrade your plan at https://firecrawl.dev/pricing or try changing the request limit to a lower value.\"}"
+    }
+  },
+  {
+    "kind": "map",
+    "request": {
+      "url": "https://genshin-impact.fandom.com/wiki/Frostmoon_Scions",
+      "search": "Kuutar",
+      "sitemap": "include",
+      "includeSubdomains": false,
+      "ignoreQueryParameters": true,
+      "limit": 75,
+      "timeout": 60000
+    },
+    "result": {
+      "success": false,
+      "status": 429,
+      "error": "{\"success\":false,\"error\":\"Rate limit exceeded. Consumed (req/min): 6, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 52s, resets at Fri Jul 17 2026 19:01:19 GMT+0000 (Coordinated Universal Time)\"}"
+    }
+  },
+  {
+    "kind": "map",
+    "request": {
+      "url": "https://genshin-impact.fandom.com/wiki/Nod-Krai",
+      "search": "kuuvahki",
+      "sitemap": "include",
+      "includeSubdomains": false,
+      "ignoreQueryParameters": true,
+      "limit": 75,
+      "timeout": 60000
+    },
+    "result": {
+      "success": false,
+      "status": 429,
+      "error": "{\"success\":false,\"error\":\"Rate limit exceeded. Consumed (req/min): 7, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 52s, resets at Fri Jul 17 2026 19:01:19 GMT+0000 (Coordinated Universal Time)\"}"
+    }
+  },
+  {
+    "kind": "map",
+    "request": {
+      "url": "https://genshin.hoyoverse.com/en/news/detail/162066",
+      "search": "Columbina",
+      "sitemap": "include",
+      "includeSubdomains": false,
+      "ignoreQueryParameters": true,
+      "limit": 75,
+      "timeout": 60000
+    },
+    "result": {
+      "success": false,
+      "status": 429,
+      "error": "{\"success\":false,\"error\":\"Rate limit exceeded. Consumed (req/min): 8, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 50s, resets at Fri Jul 17 2026 19:01:19 GMT+0000 (Coordinated Universal Time)\"}"
+    }
+  },
+  {
+    "kind": "map",
+    "request": {
+      "url": "https://wiki.hoyolab.com/m/genshin/entry/9121?lang=en-us",
+      "search": "Columbina",
+      "sitemap": "include",
+      "includeSubdomains": false,
+      "ignoreQueryParameters": true,
+      "limit": 75,
+      "timeout": 60000
+    },
+    "result": {
+      "success": false,
+      "status": 429,
+      "error": "{\"success\":false,\"error\":\"Rate limit exceeded. Consumed (req/min): 9, Remaining (req/min): 0. Upgrade your plan at https://firecrawl.dev/pricing for increased rate limits or please retry after 50s, resets at Fri Jul 17 2026 19:01:19 GMT+0000 (Coordinated Universal Time)\"}"
+    }
+  },
+  {
+    "kind": "search",
+    "request": {
+      "query": "Columbina Hyposelenia Kuutar former Harbinger Silvermoon Hall",
+      "limit": 10,
+      "sources": [
+        "web"
+      ],
+      "ignoreInvalidURLs": true,
+      "country": "US",
+      "timeout": 60000
+    },
+    "result": {
+      "success": false,
+      "status": 402,
+      "error": "{\"success\":false,\"error\":\"Insufficient credits to perform this request. For more credits, you can upgrade your plan at https://firecrawl.dev/pricing or try changing the request limit to a lower value.\"}"
+    }
+  },
+  {
+    "kind": "search",
+    "request": {
+      "query": "Columbina Storyline Kuutar Frostmoon Scions Traveler Silvermoon Hall",
+      "limit": 10,
+      "sources": [
+        "web"
+      ],
+      "ignoreInvalidURLs": true,
+      "country": "US",
+      "timeout": 60000
+    },
+    "result": {
+      "success": false,
+      "status": 402,
+      "error": "{\"success\":false,\"error\":\"Insufficient credits to perform this request. For more credits, you can upgrade your plan at https://firecrawl.dev/pricing or try changing the request limit to a lower value.\"}"
+    }
+  },
+  {
+    "kind": "search",
+    "request": {
+      "query": "Columbina Voice-Overs Sandrone key kuuhenki Fire-Water",
+      "limit": 10,
+      "sources": [
+        "web"
+      ],
+      "ignoreInvalidURLs": true,
+      "country": "US",
+      "timeout": 60000
+    },
+    "result": {
+      "success": false,
+      "status": 402,
+      "error": "{\"success\":false,\"error\":\"Insufficient credits to perform this request. For more credits, you can upgrade your plan at https://firecrawl.dev/pricing or try changing the request limit to a lower value.\"}"
+    }
+  },
+  {
+    "kind": "search",
+    "request": {
+      "query": "Columbina Profile Hyposelenia Moon Goddess Nod-Krai",
+      "limit": 10,
+      "sources": [
+        "web"
+      ],
+      "ignoreInvalidURLs": true,
+      "country": "US",
+      "timeout": 60000
+    },
+    "result": {
+      "success": false,
+      "status": 402,
+      "error": "{\"success\":false,\"error\":\"Insufficient credits to perform this request. For more credits, you can upgrade your plan at https://firecrawl.dev/pricing or try changing the request limit to a lower value.\"}"
+    }
+  },
+  {
+    "kind": "search",
+    "request": {
+      "query": "Columbina Companion Genshin Impact Silvermoon Hall",
+      "limit": 10,
+      "sources": [
+        "web"
+      ],
+      "ignoreInvalidURLs": true,
+      "country": "US",
+      "timeout": 60000
+    },
+    "result": {
+      "success": false,
+      "status": 402,
+      "error": "{\"success\":false,\"error\":\"Insufficient credits to perform this request. For more credits, you can upgrade your plan at https://firecrawl.dev/pricing or try changing the request limit to a lower value.\"}"
+    }
+  },
+  {
+    "kind": "search",
+    "request": {
+      "query": "Columbina Someday Genshin Impact Kuutar",
+      "limit": 10,
+      "sources": [
+        "web"
+      ],
+      "ignoreInvalidURLs": true,
+      "country": "US",
+      "timeout": 60000
+    },
+    "result": {
+      "success": false,
+      "status": 402,
+      "error": "{\"success\":false,\"error\":\"Insufficient credits to perform this request. For more credits, you can upgrade your plan at https://firecrawl.dev/pricing or try changing the request limit to a lower value.\"}"
+    }
+  },
+  {
+    "kind": "search",
+    "request": {
+      "query": "Columbina Anecdote Her Past HoYoverse",
+      "limit": 10,
+      "sources": [
+        "web"
+      ],
+      "ignoreInvalidURLs": true,
+      "country": "US",
+      "timeout": 60000
+    },
+    "result": {
+      "success": false,
+      "status": 402,
+      "error": "{\"success\":false,\"error\":\"Insufficient credits to perform this request. For more credits, you can upgrade your plan at https://firecrawl.dev/pricing or try changing the request limit to a lower value.\"}"
+    }
+  },
+  {
+    "kind": "search",
+    "request": {
+      "query": "site:genshin.hoyoverse.com Columbina Hyposelenia Kuutar",
+      "limit": 10,
+      "sources": [
+        "web"
+      ],
+      "ignoreInvalidURLs": true,
+      "country": "US",
+      "timeout": 60000
+    },
+    "result": {
+      "success": false,
+      "status": 402,
+      "error": "{\"success\":false,\"error\":\"Insufficient credits to perform this request. For more credits, you can upgrade your plan at https://firecrawl.dev/pricing or try changing the request limit to a lower value.\"}"
+    }
+  },
+  {
+    "kind": "search",
+    "request": {
+      "query": "site:wiki.hoyolab.com Columbina Hyposelenia Silvermoon Hall",
+      "limit": 10,
+      "sources": [
+        "web"
+      ],
+      "ignoreInvalidURLs": true,
+      "country": "US",
+      "timeout": 60000
+    },
+    "result": {
+      "success": false,
+      "status": 402,
+      "error": "{\"success\":false,\"error\":\"Insufficient credits to perform this request. For more credits, you can upgrade your plan at https://firecrawl.dev/pricing or try changing the request limit to a lower value.\"}"
+    }
+  },
+  {
+    "kind": "search",
+    "request": {
+      "query": "site:genshin-impact.fandom.com/wiki Columbina Kuutar",
+      "limit": 10,
+      "sources": [
+        "web"
+      ],
+      "ignoreInvalidURLs": true,
+      "country": "US",
+      "timeout": 60000
+    },
+    "result": {
+      "success": false,
+      "status": 402,
+      "error": "{\"success\":false,\"error\":\"Insufficient credits to perform this request. For more credits, you can upgrade your plan at https://firecrawl.dev/pricing or try changing the request limit to a lower value.\"}"
+    }
+  },
+  {
+    "kind": "search",
+    "request": {
+      "query": "site:genshin-impact.fandom.com/wiki Columbina Storyline Traveler befriended",
+      "limit": 10,
+      "sources": [
+        "web"
+      ],
+      "ignoreInvalidURLs": true,
+      "country": "US",
+      "timeout": 60000
+    },
+    "result": {
+      "success": false,
+      "status": 402,
+      "error": "{\"success\":false,\"error\":\"Insufficient credits to perform this request. For more credits, you can upgrade your plan at https://firecrawl.dev/pricing or try changing the request limit to a lower value.\"}"
+    }
+  },
+  {
+    "kind": "search",
+    "request": {
+      "query": "site:genshin-impact.fandom.com/wiki Columbina Sandrone key",
+      "limit": 10,
+      "sources": [
+        "web"
+      ],
+      "ignoreInvalidURLs": true,
+      "country": "US",
+      "timeout": 60000
+    },
+    "result": {
+      "success": false,
+      "status": 402,
+      "error": "{\"success\":false,\"error\":\"Insufficient credits to perform this request. For more credits, you can upgrade your plan at https://firecrawl.dev/pricing or try changing the request limit to a lower value.\"}"
+    }
+  },
+  {
+    "kind": "search",
+    "request": {
+      "query": "site:genshin-impact.fandom.com/wiki Columbina Arlecchino Childe Damselette",
+      "limit": 10,
+      "sources": [
+        "web"
+      ],
+      "ignoreInvalidURLs": true,
+      "country": "US",
+      "timeout": 60000
+    },
+    "result": {
+      "success": false,
+      "status": 402,
+      "error": "{\"success\":false,\"error\":\"Insufficient credits to perform this request. For more credits, you can upgrade your plan at https://firecrawl.dev/pricing or try changing the request limit to a lower value.\"}"
+    }
+  },
+  {
+    "kind": "search",
+    "request": {
+      "query": "site:genshin-impact.fandom.com/wiki Frostmoon Scions Kuutar",
+      "limit": 10,
+      "sources": [
+        "web"
+      ],
+      "ignoreInvalidURLs": true,
+      "country": "US",
+      "timeout": 60000
+    },
+    "result": {
+      "success": false,
+      "status": 402,
+      "error": "{\"success\":false,\"error\":\"Insufficient credits to perform this request. For more credits, you can upgrade your plan at https://firecrawl.dev/pricing or try changing the request limit to a lower value.\"}"
+    }
+  },
+  {
+    "kind": "search",
+    "request": {
+      "query": "site:genshin-impact.fandom.com/wiki Nod-Krai kuuvahki Kuutar",
+      "limit": 10,
+      "sources": [
+        "web"
+      ],
+      "ignoreInvalidURLs": true,
+      "country": "US",
+      "timeout": 60000
+    },
+    "result": {
+      "success": false,
+      "status": 402,
+      "error": "{\"success\":false,\"error\":\"Insufficient credits to perform this request. For more credits, you can upgrade your plan at https://firecrawl.dev/pricing or try changing the request limit to a lower value.\"}"
+    }
+  },
+  {
+    "kind": "search",
+    "request": {
+      "query": "site:genshin-impact.fandom.com/wiki Silvermoon Hall Columbina",
+      "limit": 10,
+      "sources": [
+        "web"
+      ],
+      "ignoreInvalidURLs": true,
+      "country": "US",
+      "timeout": 60000
+    },
+    "result": {
+      "success": false,
+      "status": 402,
+      "error": "{\"success\":false,\"error\":\"Insufficient credits to perform this request. For more credits, you can upgrade your plan at https://firecrawl.dev/pricing or try changing the request limit to a lower value.\"}"
+    }
+  },
+  {
+    "kind": "search",
+    "request": {
+      "query": "site:genshin-impact.fandom.com/wiki Hiisi Island Kuutar Columbina",
+      "limit": 10,
+      "sources": [
+        "web"
+      ],
+      "ignoreInvalidURLs": true,
+      "country": "US",
+      "timeout": 60000
+    },
+    "result": {
+      "success": false,
+      "status": 402,
+      "error": "{\"success\":false,\"error\":\"Insufficient credits to perform this request. For more credits, you can upgrade your plan at https://firecrawl.dev/pricing or try changing the request limit to a lower value.\"}"
+    }
+  },
+  {
+    "kind": "search",
+    "request": {
+      "query": "site:genshin-impact.fandom.com/wiki Kuuhenki Columbina",
+      "limit": 10,
+      "sources": [
+        "web"
+      ],
+      "ignoreInvalidURLs": true,
+      "country": "US",
+      "timeout": 60000
+    },
+    "result": {
+      "success": false,
+      "status": 402,
+      "error": "{\"success\":false,\"error\":\"Insufficient credits to perform this request. For more credits, you can upgrade your plan at https://firecrawl.dev/pricing or try changing the request limit to a lower value.\"}"
+    }
+  },
+  {
+    "kind": "search",
+    "request": {
+      "query": "site:genshin-impact.fandom.com/wiki Kuuvahki Columbina",
+      "limit": 10,
+      "sources": [
+        "web"
+      ],
+      "ignoreInvalidURLs": true,
+      "country": "US",
+      "timeout": 60000
+    },
+    "result": {
+      "success": false,
+      "status": 402,
+      "error": "{\"success\":false,\"error\":\"Insufficient credits to perform this request. For more credits, you can upgrade your plan at https://firecrawl.dev/pricing or try changing the request limit to a lower value.\"}"
+    }
+  },
+  {
+    "kind": "search",
+    "request": {
+      "query": "site:genshin-impact.fandom.com/wiki Sandrone Columbina",
+      "limit": 10,
+      "sources": [
+        "web"
+      ],
+      "ignoreInvalidURLs": true,
+      "country": "US",
+      "timeout": 60000
+    },
+    "result": {
+      "success": false,
+      "status": 402,
+      "error": "{\"success\":false,\"error\":\"Insufficient credits to perform this request. For more credits, you can upgrade your plan at https://firecrawl.dev/pricing or try changing the request limit to a lower value.\"}"
+    }
+  },
+  {
+    "kind": "search",
+    "request": {
+      "query": "site:genshin-impact.fandom.com/wiki The Damselette Columbina",
+      "limit": 10,
+      "sources": [
+        "web"
+      ],
+      "ignoreInvalidURLs": true,
+      "country": "US",
+      "timeout": 60000
+    },
+    "result": {
+      "success": false,
+      "status": 402,
+      "error": "{\"success\":false,\"error\":\"Insufficient credits to perform this request. For more credits, you can upgrade your plan at https://firecrawl.dev/pricing or try changing the request limit to a lower value.\"}"
+    }
+  },
+  {
+    "kind": "search",
+    "request": {
+      "query": "site:genshin-impact.fandom.com/wiki Fatui Harbingers Columbina",
+      "limit": 10,
+      "sources": [
+        "web"
+      ],
+      "ignoreInvalidURLs": true,
+      "country": "US",
+      "timeout": 60000
+    },
+    "result": {
+      "success": false,
+      "status": 402,
+      "error": "{\"success\":false,\"error\":\"Insufficient credits to perform this request. For more credits, you can upgrade your plan at https://firecrawl.dev/pricing or try changing the request limit to a lower value.\"}"
+    }
+  },
+  {
+    "kind": "search",
+    "request": {
+      "query": "site:genshin-impact.fandom.com/wiki Traveler Columbina Silvermoon Hall",
+      "limit": 10,
+      "sources": [
+        "web"
+      ],
+      "ignoreInvalidURLs": true,
+      "country": "US",
+      "timeout": 60000
+    },
+    "result": {
+      "success": false,
+      "status": 402,
+      "error": "{\"success\":false,\"error\":\"Insufficient credits to perform this request. For more credits, you can upgrade your plan at https://firecrawl.dev/pricing or try changing the request limit to a lower value.\"}"
+    }
+  },
+  {
+    "kind": "search",
+    "request": {
+      "query": "Columbina former Fatui Harbinger left Fatui Kuutar",
+      "limit": 10,
+      "sources": [
+        "web"
+      ],
+      "ignoreInvalidURLs": true,
+      "country": "US",
+      "timeout": 60000
+    },
+    "result": {
+      "success": false,
+      "status": 402,
+      "error": "{\"success\":false,\"error\":\"Insufficient credits to perform this request. For more credits, you can upgrade your plan at https://firecrawl.dev/pricing or try changing the request limit to a lower value.\"}"
+    }
+  },
+  {
+    "kind": "search",
+    "request": {
+      "query": "Columbina relationships Traveler Sandrone Frostmoon Scions Fatui",
+      "limit": 10,
+      "sources": [
+        "web"
+      ],
+      "ignoreInvalidURLs": true,
+      "country": "US",
+      "timeout": 60000
+    },
+    "result": {
+      "success": false,
+      "status": 402,
+      "error": "{\"success\":false,\"error\":\"Insufficient credits to perform this request. For more credits, you can upgrade your plan at https://firecrawl.dev/pricing or try changing the request limit to a lower value.\"}"
+    }
+  }
+]

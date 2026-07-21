@@ -1,0 +1,27 @@
+{
+  "version": "qwen35-columbina-v2",
+  "canonical_source": "https://gi.yatta.moe/en/archive/quest",
+  "canon_source_records": {
+    "train": "C:\\Users\\alanl\\OneDrive\\Documents\\Columbina\\columbina_chat\\data\\canon\\qwen_sft\\train.jsonl",
+    "validation": "C:\\Users\\alanl\\OneDrive\\Documents\\Columbina\\columbina_chat\\data\\canon\\qwen_sft\\validation.jsonl"
+  },
+  "retention_source": "C:\\Users\\alanl\\OneDrive\\Documents\\Columbina\\columbina_chat\\data\\canon\\columbina_v2_realtime_seed.json",
+  "training_system_prompt": "current realtime_core from config/character.yaml",
+  "train_count": 185,
+  "validation_count": 27,
+  "source_type_counts": {
+    "exact_yatta_quest_dialogue": 112,
+    "reviewed_project_authored_retention": 100
+  },
+  "canon_per_quest": 3,
+  "median_target_words": 16.0,
+  "mean_target_words": 17.22,
+  "question_fraction": 0.2028,
+  "ellipsis_fraction": 0.0472,
+  "quality_notes": [
+    "Exact quest targets remain verbatim Yatta dialogue after mechanical cleanup.",
+    "Retention targets are project-authored style examples, not claims of canonical dialogue.",
+    "Short, context-fragmentary quest replies are excluded to avoid a clipped conversational voice.",
+    "Validation holds out whole quest examples from the existing quest split and deterministic retention examples."
+  ]
+}

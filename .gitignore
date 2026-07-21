@@ -1,0 +1,50 @@
+.env
+*.py[cod]
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Local virtual environments and checked-out engines
+columbina_chat/.venv/
+columbina_chat/.venv-qwen35/
+TTS/venv/
+TTS/engines/gpt_sovits_v2proplus_venv/
+TTS/engines/GPT-SoVITS/
+
+# Generated caches
+unsloth_compiled_cache/
+
+# Generated runtime outputs
+/outputs/
+columbina_chat/debug_prompts/
+columbina_chat/logs/
+columbina_chat/outputs/
+columbina_chat/transcripts/
+TTS/outputs/
+TTS/TTS/
+TTS/fine_tuning/piper_cache/
+TTS/fine_tuning/piper_logs/
+
+# Local model/checkpoint files
+*.gguf
+*.safetensors
+*.ckpt
+*.pth
+*.pt
+*.bin
+
+# Logs and packaged artifacts
+*.log
+*.err
+*.zip
+*.egg-info/
+dist/
+
+# Local app state
+columbina_chat/data/columbina.sqlite3
+columbina_chat/data/columbina.sqlite3-shm
+columbina_chat/data/columbina.sqlite3-wal
+columbina_chat/data/feedback.jsonl
+columbina_chat/data/future_training/
+columbina_chat/data/training_review_queue.jsonl

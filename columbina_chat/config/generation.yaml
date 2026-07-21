@@ -1,0 +1,106 @@
+model:
+  context_length: 4096
+  gpu_layers: -1
+  batch_size: 256
+  ubatch_size: 256
+  threads: 8
+  threads_batch: 8
+  flash_attention: true
+  offload_kqv: true
+  use_mmap: true
+  use_mlock: false
+  prompt_cache_mb: 256
+  chat_format: auto
+
+generation:
+  temperature: 0.78
+  top_p: 0.90
+  top_k: 40
+  min_p: 0.05
+  repeat_penalty: 1.13
+  max_new_tokens: 260
+  seed: -1
+
+context:
+  history_message_limit: 16
+  few_shot_limit: 3
+  lore_entry_limit: 0
+
+relationship:
+  relationship_mode: romantic
+
+response_length:
+  default_sentences_min: 1
+  default_sentences_max: 4
+  comfort_sentences_max: 5
+  practical_advice_sentences_max: 6
+
+debug:
+  show_prompt: false
+  verbose_model_loading: false
+
+quality_control:
+  enabled: false
+  regenerate_on_severe_failure: false
+  maximum_regenerations: 0
+
+interactive_generation:
+  deterministic: false
+  temperature: 0.85
+  top_p: 0.92
+  top_k: 40
+  repetition_penalty: 1.10
+
+evaluation_generation:
+  deterministic: true
+  seed: 3407
+
+style:
+  casual_action_probability: 0.10
+  affectionate_action_probability: 0.30
+  comfort_action_probability: 0.25
+  conflict_action_probability: 0.15
+  casual_followup_question_probability: 0.05
+  comfort_followup_question_probability: 0.30
+  practical_followup_question_probability: 0.20
+
+response_budgets:
+  casual:
+    preferred_sentences: "1"
+    maximum_sentences: 3
+    preferred_words: "8-35"
+    followup_question_probability: 0.05
+  playful:
+    preferred_sentences: "1"
+    maximum_sentences: 3
+    preferred_words: "6-40"
+    followup_question_probability: 0.05
+  affectionate:
+    preferred_sentences: "1-2"
+    maximum_sentences: 4
+    preferred_words: "10-60"
+    followup_question_probability: 0.10
+  comfort:
+    preferred_sentences: "2-4"
+    maximum_sentences: 5
+    preferred_words: "25-95"
+    followup_question_probability: 0.30
+  conflict:
+    preferred_sentences: "2-4"
+    maximum_sentences: 6
+    preferred_words: "25-120"
+    followup_question_probability: 0.25
+  practical:
+    preferred_sentences: "2-5"
+    maximum_sentences: 7
+    preferred_words: "30-140"
+    followup_question_probability: 0.20
+  lore:
+    preferred_sentences: "1-3"
+    maximum_sentences: 4
+    preferred_words: "18-80"
+    followup_question_probability: 0.10
+  story:
+    preferred_words: "150-600"
+  long_form:
+    preferred_words: "150-800"

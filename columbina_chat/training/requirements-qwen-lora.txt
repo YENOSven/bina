@@ -1,0 +1,12 @@
+unsloth
+unsloth_zoo
+transformers>=5.0.0rc0
+datasets>=3.0.0
+trl>=0.22.0
+accelerate
+peft
+bitsandbytes
+sentencepiece
+torch
+torchvision
+pillow

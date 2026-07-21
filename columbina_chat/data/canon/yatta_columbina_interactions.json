@@ -1,0 +1,296 @@
+{
+  "generated_at": "2026-07-19",
+  "source": "https://gi.yatta.moe/en/archive/quest",
+  "matched_quests": 49,
+  "columbina_spoken_lines": 2129,
+  "other_mentions": 469,
+  "speaker_alias_counts": {
+    "The Damselette": 1934,
+    "Columbina": 195
+  },
+  "frequent_interaction_partners": [
+    {
+      "name": "Paimon",
+      "context_windows": 1044
+    },
+    {
+      "name": "Marionette",
+      "context_windows": 215
+    },
+    {
+      "name": "Lauma",
+      "context_windows": 136
+    },
+    {
+      "name": "Eggie",
+      "context_windows": 82
+    },
+    {
+      "name": "Flins",
+      "context_windows": 72
+    },
+    {
+      "name": "Luonnotar",
+      "context_windows": 56
+    },
+    {
+      "name": "The Knave",
+      "context_windows": 52
+    },
+    {
+      "name": "Barbeloth",
+      "context_windows": 49
+    },
+    {
+      "name": "Maalaus",
+      "context_windows": 47
+    },
+    {
+      "name": "Furina",
+      "context_windows": 46
+    },
+    {
+      "name": "Nefer",
+      "context_windows": 45
+    },
+    {
+      "name": "Sonnet",
+      "context_windows": 42
+    },
+    {
+      "name": "\"Rächer of Solnari\"",
+      "context_windows": 41
+    },
+    {
+      "name": "Varka",
+      "context_windows": 38
+    },
+    {
+      "name": "Jahoda",
+      "context_windows": 31
+    },
+    {
+      "name": "Tholindis",
+      "context_windows": 28
+    },
+    {
+      "name": "Dainsleif",
+      "context_windows": 28
+    },
+    {
+      "name": "Canon",
+      "context_windows": 28
+    },
+    {
+      "name": "Aria",
+      "context_windows": 26
+    },
+    {
+      "name": "Nicole",
+      "context_windows": 25
+    },
+    {
+      "name": "Kaarina",
+      "context_windows": 23
+    },
+    {
+      "name": "Chiori",
+      "context_windows": 20
+    },
+    {
+      "name": "Kuuhenki",
+      "context_windows": 19
+    },
+    {
+      "name": "Aino",
+      "context_windows": 17
+    },
+    {
+      "name": "Limppu",
+      "context_windows": 17
+    },
+    {
+      "name": "Ineffa",
+      "context_windows": 16
+    },
+    {
+      "name": "Durin",
+      "context_windows": 15
+    },
+    {
+      "name": "Zirnytsia",
+      "context_windows": 15
+    },
+    {
+      "name": "Lemetti",
+      "context_windows": 14
+    },
+    {
+      "name": "Dori",
+      "context_windows": 12
+    }
+  ],
+  "quests_by_spoken_line_count": [
+    {
+      "quest": "A Traveler on a Winter's Night",
+      "lines": 267
+    },
+    {
+      "quest": "Melting Moonlight in the Morning Mist",
+      "lines": 266
+    },
+    {
+      "quest": "True Moon",
+      "lines": 228
+    },
+    {
+      "quest": "A Nocturne of the Far North",
+      "lines": 119
+    },
+    {
+      "quest": "Elegy of Dust and Lamplight",
+      "lines": 105
+    },
+    {
+      "quest": "Visitors From the Stars",
+      "lines": 95
+    },
+    {
+      "quest": "A Toast Beneath the Moon",
+      "lines": 94
+    },
+    {
+      "quest": "A Nation That Doesn't Exist",
+      "lines": 87
+    },
+    {
+      "quest": "Project Moongazer",
+      "lines": 85
+    },
+    {
+      "quest": "A Dance of Snowy Tides and Hoarfrost Groves",
+      "lines": 83
+    },
+    {
+      "quest": "The Moon Adorning the Night",
+      "lines": 65
+    },
+    {
+      "quest": "Those We Have Kept",
+      "lines": 56
+    },
+    {
+      "quest": "An Elegy for Faded Moonlight",
+      "lines": 52
+    },
+    {
+      "quest": "Moonlight Sonata: Lingering Resonance",
+      "lines": 50
+    },
+    {
+      "quest": "Everlasting as the Moon",
+      "lines": 43
+    },
+    {
+      "quest": "A Gift From Her",
+      "lines": 36
+    },
+    {
+      "quest": "Should We Meet Again",
+      "lines": 34
+    },
+    {
+      "quest": "The Artist By the Moon's Side (IV)",
+      "lines": 32
+    },
+    {
+      "quest": "The Homebound Moon",
+      "lines": 31
+    },
+    {
+      "quest": "Come Play With the Moon",
+      "lines": 28
+    },
+    {
+      "quest": "Shifting Moonlight",
+      "lines": 26
+    },
+    {
+      "quest": "The Artist By the Moon's Side (I)",
+      "lines": 25
+    },
+    {
+      "quest": "Her Past",
+      "lines": 22
+    },
+    {
+      "quest": "May the Moonlight Connect Us",
+      "lines": 20
+    },
+    {
+      "quest": "Where Does the Moon Hide?",
+      "lines": 19
+    },
+    {
+      "quest": "Moonlight Sonata",
+      "lines": 18
+    },
+    {
+      "quest": "The Moon Adorning the Night: The Three Moons",
+      "lines": 18
+    },
+    {
+      "quest": "The Artist By the Moon's Side (III)",
+      "lines": 17
+    },
+    {
+      "quest": "Those We Have Lost",
+      "lines": 15
+    },
+    {
+      "quest": "The Artist By the Moon's Side (II)",
+      "lines": 15
+    },
+    {
+      "quest": "Stories Make the Best Pastries",
+      "lines": 14
+    },
+    {
+      "quest": "Homecoming's Faint Glow",
+      "lines": 13
+    },
+    {
+      "quest": "Where the White Dove Rests",
+      "lines": 13
+    },
+    {
+      "quest": "Pioneers",
+      "lines": 12
+    },
+    {
+      "quest": "A Garden Gathering",
+      "lines": 9
+    },
+    {
+      "quest": "Friends... In the Aquarium?",
+      "lines": 8
+    },
+    {
+      "quest": "A Superstar... In the Aquarium?",
+      "lines": 4
+    },
+    {
+      "quest": "An Actor... In the Aquarium?",
+      "lines": 2
+    },
+    {
+      "quest": "Tea Party Re-Invitation: Columbina",
+      "lines": 2
+    },
+    {
+      "quest": "Just Like Old Times",
+      "lines": 1
+    }
+  ],
+  "interaction_windows": 2129
+}

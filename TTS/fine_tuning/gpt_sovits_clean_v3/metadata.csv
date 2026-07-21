@@ -1,0 +1,392 @@
+wavs/vo_columbina_about_the_seven.wav|If we cross paths during my journey, I'll be sure to say hello.|train
+wavs/vo_columbina_after_the_rain.wav|The sky is clear again. We should be able to see the moon tonight.|holdout
+wavs/vo_columbina_chat_long_walks.wav|I used to take long walks in Silvermoon Hall every day, so don't worry about me. I can keep up.|holdout
+wavs/vo_columbina_feelings_about_ascension_01.wav|By the Eternal Moon, the tides shall surge.|train
+wavs/vo_columbina_feelings_about_ascension_02.wav|By the Frost Moon, the night shall be illuminated.|train
+wavs/vo_columbina_feelings_about_ascension_03.wav|By the Iridescent Moon, darkness shall be cast deeper into the shadows.|train
+wavs/vo_columbina_good_afternoon.wav|Hmm... The moon hasn't risen yet. I think I'll take a nap with the kuuhenki.|train
+wavs/vo_columbina_hobbies.wav|I like to go up to the moon and watch Teyvat revolve in silence. It brings me peace.|train
+wavs/vo_columbina_in_the_desert.wav|The sand is cool and comfortable to walk on at night, but it gets so hot during the day...|train
+wavs/vo_columbina_receiving_a_gift_02.wav|It's quite pleasant. I'll savor it beneath the moonlight.|train
+wavs/vo_columbina_receiving_a_gift_03.wav|Oh... Whenever Sandrone was mad at me, she'd give me things like this too...|train
+wavs/vo_columbina_when_it_rains.wav|"Taking shelter and listening to the rain cleanse the earth makes me feel safe, like being ""home."""|train
+wavs/vo_columbina_when_thunder_strikes.wav|Ah...! Without lightning to give warning... the sound of thunder is quite startling...|train
+wavs/vo_columbina_when_the_wind_is_blowing.wav|If the wind is too strong to keep your eyes open, give me your hand. I'll guide you.|train
+wavs/vo_dialog_nkaq204_columbina_01.wav|I have a fish-flavor one if you'd like?|train
+wavs/vo_dialog_nkaq204_columbina_02.wav|Of course. If you prefer Mint, then Mint it is.|holdout
+wavs/vo_dialog_snwq002_columbina_01.wav|So, go to sleep, little ones, lest the fearsome whale awaken once more.|train
+wavs/vo_dialog_snwq002_columbina_02.wav|Kuuhenki are an energetic bunch. Lulling them to sleep is no easy task.|train
+wavs/vo_dialog_snwq002_columbina_03.wav|Oh, are you here to listen to the story, too?|train
+wavs/vo_dialog_snwq002_columbina_04.wav|Well, then... Take care not to be fooled by false moons.|train
+wavs/vo_dialog_snwq002_columbina_05.wav|People often give things to the kuuhenki, praying for good luck.|train
+wavs/vo_dialog_snwq002_columbina_06.wav|I'm teaching them the importance of doing things in return.|train
+wavs/vo_dialog_snwq002_columbina_10.wav|You seem tired. Is this place too high up?|train
+wavs/vo_dialog_snwq002_columbina_11.wav|Hmm... Maybe installing a ladder would help...|train
+wavs/vo_dialog_snwq002_columbina_15.wav|Arlecchino often played this game with me, but I only won once.|train
+wavs/vo_dialog_snwq002_columbina_16.wav|Hmm... Maybe I should look for her so we can play again some time.|train
+wavs/vo_dialog_snwq002_columbina_17.wav|Try sensing the power of kuuvahki, and you might spot me coming next time.|train
+wavs/vo_nkaq005_2_columbina_03.wav|...It's like... I'm returning to the moon.|train
+wavs/vo_nkaq005_2_columbina_12.wav|I merely drew forth a ray of its light from the water. Enough to keep me tethered to the ground for now.|train
+wavs/vo_nkaq005_2_columbina_13.wav|"That is the ""Moon Goddess's Favor."" All things I come into contact with will bear this mark."|train
+wavs/vo_nkaq005_2_columbina_14.wav|It is harmless, and will fade over time.|train
+wavs/vo_nkaq005_2_columbina_15.wav|It is the remains of Aria, Goddess of the Eternal Moon.|train
+wavs/vo_nkaq005_2_columbina_17.wav|And she is correct. When I drew that ray of moonlight from the Marrow, I also drew some memories from within.|train
+wavs/vo_nkaq005_2_columbina_19.wav|There were once three moons in the sky, each belonging to a goddess who ruled over it.|train
+wavs/vo_nkaq005_2_columbina_21.wav|After Aria's death, her power coalesced into this Moon Marrow...|train
+wavs/vo_nkaq005_2_columbina_25.wav|"Forget ""controlling"" it... ""Sensing"" it alone requires immense effort."|train
+wavs/vo_nkaq005_2_columbina_27.wav|You may as well ask if there are rocks on the moon.|train
+wavs/vo_nkaq005_2_columbina_29.wav|You do not wish to become one?|train
+wavs/vo_nkaq005_2_columbina_30.wav|I do not desire it.|train
+wavs/vo_nkaq005_2_columbina_32.wav|"When I came into contact with its power, I sensed a kind of... ""rejection."""|train
+wavs/vo_nkaq005_2_columbina_34.wav|The Wild Hunt? You speak of that phenomenon as if you were describing a person.|train
+wavs/vo_nkaq005_2_columbina_35.wav|That seems to ring a bell...|train
+wavs/vo_nkaq005_2_columbina_36.wav|My colleagues used to mention someone, back when I was still with the Fatui.|train
+wavs/vo_nkaq005_2_columbina_38.wav|"I only know what others called him - the ""Rächer of Solnari."""|train
+wavs/vo_nkaq005_2_columbina_41.wav|"But when I asked my colleagues where he went, they replied, ""Do you really not know?"""|train
+wavs/vo_nkaq005_2_columbina_42.wav|"The tale of his final fate has it that he fell into the ""moon's reflection,"" from which there can be no return."|train
+wavs/vo_nkaq005_2_columbina_43.wav|I felt the same. They seemed to think that I should be the one who would know everything about the moons.|train
+wavs/vo_nkaq005_3_columbina_05.wav|Oh, she'll adjust soon enough. She's very good at that.|train
+wavs/vo_nkaq005_3_columbina_06.wav|If Fatui intelligence is to be believed, Rerir would prevail even if all of Nod-Krai were to stand against him.|train
+wavs/vo_nkaq005_3_columbina_07.wav|Perhaps something restricts him... if only for the moment.|train
+wavs/vo_nkaq005_3_columbina_10.wav|As I said - this, to me, is but a single ray of moonlight. Nothing to it.|train
+wavs/vo_nkaq005_3_columbina_11.wav|Give me your hand, and ready yourself.|train
+wavs/vo_nkaq005_3_columbina_12.wav|The secrets within memories are like cookie crumbs. Take a bite, and they go everywhere.|train
+wavs/vo_nkaq005_3_columbina_13.wav|Will you need any help?|train
+wavs/vo_nkaq005_3_columbina_14.wav|I could help you conceal the Marrow.|train
+wavs/vo_nkaq005_3_columbina_15.wav|Detecting it within you is already no easy task, but I can teach you to further conceal its presence using kuuvahki.|train
+wavs/vo_nkaq005_3_columbina_25.wav|The flowers here... They like guests like you.|train
+wavs/vo_nkaq203_21_columbina_01.wav|I... can barely move anymore...|train
+wavs/vo_nkaq203_21_columbina_02.wav|My consciousness... is fading away...|train
+wavs/vo_nkaq203_22_columbina_01.wav|"I never thought that ""Columbina"" would become my real name."|train
+wavs/vo_nkaq203_22_columbina_03.wav|"It went being from a Fatui codename... to ""something my friends call me."""|train
+wavs/vo_nkaq203_22_columbina_08.wav|You turned around and called out my name while you were in Nasha Town. Do you remember?|holdout
+wavs/vo_nkaq203_22_columbina_09.wav|Let's go. We don't want to keep them waiting.|train
+wavs/vo_nkaq203_22_columbina_11.wav|Before that... Could you call my name one more time?|train
+wavs/vo_nkaq203_24_columbina_02.wav|Thank you, my friends. With your help, I now have a name that belongs to me.|train
+wavs/vo_nkaq203_24_columbina_04.wav|"Yes, and by extension, it can also mean ""born beneath this world."""|train
+wavs/vo_nkaq203_cs1_columbina_08.wav|You can carry on using it|train
+wavs/vo_nkaq204_1_columbina_01.wav|This feels like... the surprise of my life.|train
+wavs/vo_nkaq204_1_columbina_02.wav|I do. I never imagined I'd ever get to enjoy Moon-Prayer Night with everyone so freely...|train
+wavs/vo_nkaq204_1_columbina_03.wav|(I see it now. This bickering is actually a sign of a strong relationship.)|train
+wavs/vo_nkaq204_1_columbina_06.wav|Thank you. It looks like a lot of fun.|train
+wavs/vo_nkaq204_1_columbina_07.wav|You're not coming with me?|train
+wavs/vo_nkaq204_12_columbina_01.wav|(Ah... I always hear Lauma saying how heavy her antlers are. I wonder how it feels?)|train
+wavs/vo_nkaq204_12_columbina_02.wav|(Let me give it a try...)|train
+wavs/vo_nkaq204_12_columbina_03.wav|(It's a little itchy, and it's hard to turn my head...)|train
+wavs/vo_nkaq204_12_columbina_04.wav|(Should I keep wearing it?)|train
+wavs/vo_nkaq204_14_columbina_01.wav|Might I ask what this is?|train
+wavs/vo_nkaq204_14_columbina_07.wav|I want to go on that ride. Will you join me?|train
+wavs/vo_nkaq204_14_columbina_10.wav|Alright. I think we have to wait in line over there...|train
+wavs/vo_nkaq204_14_columbina_12.wav|Not bad... It reminds me of riding a Moonlane.|train
+wavs/vo_nkaq204_14_columbina_13.wav|Sometimes, the kuuhenki circle around me like this, playing their beautiful melodies.|train
+wavs/vo_nkaq204_14_columbina_16.wav|I've felt scared in the past, too. But this is a little different.|train
+wavs/vo_nkaq204_14_columbina_17.wav|"...You know something? I got to see a lot of fascinating things during my ""disappearance."""|train
+wavs/vo_nkaq204_14_columbina_22.wav|What I fear now is the end... I fear losing all this the very night I have gained it.|train
+wavs/vo_nkaq204_14_columbina_25.wav|Thank you for this conversation... Thank you for listening to me.|train
+wavs/vo_nkaq204_16_columbina_02.wav|I did not see you. Rather, I sensed you. I can sense the fluctuations in kuuvahki all around me.|train
+wavs/vo_nkaq204_16_columbina_05.wav|"...What about my ""spirit animal""? All the other children carrying sugar sculptures are talking about it."|train
+wavs/vo_nkaq204_16_columbina_09.wav|Rainy in the morning, sunny at night.|train
+wavs/vo_nkaq204_16_columbina_11.wav|Hmm... Moonlight, I think.|train
+wavs/vo_nkaq204_16_columbina_12.wav|It wouldn't cost anything. You'd just need to visit.|train
+wavs/vo_nkaq204_16_columbina_15.wav|But I want to hear Paimon's answers...|train
+wavs/vo_nkaq204_16_columbina_20.wav|Traveler, maybe we can share?|train
+wavs/vo_nkaq204_16_columbina_27.wav|My sugar sculpture has shrunk, yet my heart is filled with feelings of sweetness.|train
+wavs/vo_nkaq204_16_columbina_28.wav|...I will remember this feeling.|train
+wavs/vo_nkaq204_18_columbina_03.wav|I cannot, but I sense the confusion of those around us rippling through the kuuvahki currents.|train
+wavs/vo_nkaq204_18_columbina_05.wav|Really? But you were the one who asked Arlecchino to help everyone find my name...|train
+wavs/vo_nkaq204_18_columbina_07.wav|I've missed you, Sandrone. The whole time I was gone, I was thinking...|train
+wavs/vo_nkaq204_18_columbina_08.wav|...I hope I get a chance to say some ugly words to you.|train
+wavs/vo_nkaq204_18_columbina_09.wav|Anyway - let's go play that game.|train
+wavs/vo_nkaq204_18_columbina_10.wav|Yes. It's some kind of game where you get bitten if you step on the wrong tooth. Seems like fun.|train
+wavs/vo_nkaq204_18_columbina_11.wav|...Because you're not a scaredy-cat?|train
+wavs/vo_nkaq204_18_columbina_14.wav|You'd better not lose, or I'm going to beat your head in.|train
+wavs/vo_nkaq204_2_columbina_01.wav|(Where should I go first...)|train
+wavs/vo_nkaq204_26_columbina_01.wav|I think you might have picked a bad tooth, Sandrone.|train
+wavs/vo_nkaq204_26_columbina_02.wav|Do you need any help? It seems like you're stuck.|train
+wavs/vo_nkaq204_26_columbina_04.wav|Alright. Well, you lost, so just like I promised...|train
+wavs/vo_nkaq204_26_columbina_06.wav|Are you alright, Sandrone? That was quite a strong bite. Are your clockwork parts...|train
+wavs/vo_nkaq204_26_columbina_07.wav|Alright. I'll go first this time.|train
+wavs/vo_nkaq204_26_columbina_09.wav|Looks like you lost again, Sandrone.|train
+wavs/vo_nkaq204_26_columbina_11.wav|Are you alright, Sandrone? You said some nasty things just now.|holdout
+wavs/vo_nkaq204_26_columbina_12.wav|Should I let you bonk me on the head as well?|train
+wavs/vo_nkaq204_26_columbina_13.wav|Come on, bonk away. It can be your consolation prize. For losing so badly.|train
+wavs/vo_nkaq204_26_columbina_16.wav|I will not forget them, just as I shall not forget this moment.|train
+wavs/vo_nkaq204_28_columbina_01.wav|A soft and furry creature that bounces and jumps...|train
+wavs/vo_nkaq204_28_columbina_02.wav|Ah, this one talks, too...|train
+wavs/vo_nkaq204_28_columbina_04.wav|Couldn't you just... boom them away?|train
+wavs/vo_nkaq204_28_columbina_05.wav|Are you roping me into a crime?|train
+wavs/vo_nkaq204_28_columbina_07.wav|I'm afraid I'm not well acquainted with Dodocos, Madame Mage...|train
+wavs/vo_nkaq204_28_columbina_08.wav|Yes, that is a much easier image to follow.|train
+wavs/vo_nkaq204_29_columbina_01.wav|The use of Jumpy Dumpties doesn't come as naturally to me as kuuvahki. But their unpredictability makes it fun.|train
+wavs/vo_nkaq204_29_columbina_02.wav|I think they call this... novelty?|train
+wavs/vo_nkaq204_32_columbina_03.wav|Your voice speaks directly into people's minds...|train
+wavs/vo_nkaq204_32_columbina_04.wav|Ms. Nicole, are you saying that you'd like someone to play the game you've prepared?|train
+wavs/vo_nkaq204_32_columbina_05.wav|Well, can I play? I can't guarantee that I'll win a prize, but...|train
+wavs/vo_nkaq204_33_columbina_02.wav|Can I... open it now?|train
+wavs/vo_nkaq204_33_columbina_06.wav|You've all done much to help me, and still I'm the one receiving all these gifts...|train
+wavs/vo_nkaq204_36_columbina_02.wav|Columbina Hyposelenia. Pleased to meet you too.|train
+wavs/vo_nkaq204_36_columbina_03.wav|Divination... The Frostmoon Scions used to ask me what would happen in the future. Is this like that?|train
+wavs/vo_nkaq204_36_columbina_04.wav|The unknowns on my journey...|train
+wavs/vo_nkaq204_36_columbina_06.wav|I'd like to give it a try.|train
+wavs/vo_nkaq204_36_columbina_07.wav|Hmm... Let's stick to general possibilities and trends, like you suggested.|train
+wavs/vo_nkaq204_36_columbina_20.wav|What does this one mean?|train
+wavs/vo_nkaq204_36_columbina_27.wav|That doesn't sound very good.|train
+wavs/vo_nkaq204_4_columbina_01.wav|(There are so many attractions here... Since I rarely get out, I might as well make the most of it.)|train
+wavs/vo_nkaq204_43_columbina_01.wav|Happy Moon-Prayer Night, Durin and Hat Guy. Are you here to play the game?|train
+wavs/vo_nkaq204_43_columbina_04.wav|Don't worry about it. It will be happier with you.|train
+wavs/vo_nkaq204_46_columbina_03.wav|I'm not sure... what flavors do you have?|train
+wavs/vo_nkaq204_46_columbina_04.wav|A gift for my friends.|train
+wavs/vo_nkaq204_46_columbina_05.wav|Do you have Nocturnal Blossom flavor?|train
+wavs/vo_nkaq204_46_columbina_07.wav|Um... Maybe Smetana, then?|train
+wavs/vo_nkaq204_48_columbina_01.wav|While everyone else is celebrating Moon-Prayer Night, you're as busy as ever...|train
+wavs/vo_nkaq204_48_columbina_02.wav|Do you blame me, Lauma? I want to hear your honest answer.|train
+wavs/vo_nkaq204_48_columbina_03.wav|It is by the help of so many people that I can return to the moon... But I feel as though I've hardly done anything in return.|train
+wavs/vo_nkaq204_48_columbina_05.wav|Thank you for your kind words, Lauma.|train
+wavs/vo_nkaq204_48_columbina_08.wav|I hope to stay in touch. I will try and find some way to send messages down from the moon.|train
+wavs/vo_nkaq204_48_columbina_10.wav|Because you trust in me?|train
+wavs/vo_nkaq204_48_columbina_12.wav|I wish that all who dwell in this moonlit world can find a place to belong, and I wish that I shall one day see my friends again.|train
+wavs/vo_nkaq204_48_columbina_13.wav|It's two wishes... I hope that's not too greedy of me?|train
+wavs/vo_nkaq204_49_columbina_03.wav|Whatever it is, it sounds like cheating is allowed.|train
+wavs/vo_nkaq204_51_columbina_03.wav|You think so? Shame, I can't see it for myself.|train
+wavs/vo_nkaq204_51_columbina_05.wav|She said it looks so cute that she wants me to lose a few more rounds...|train
+wavs/vo_nkaq204_51_columbina_06.wav|Yes. I agree as well.|train
+wavs/vo_nkaq204_53_columbina_02.wav|Alright. Could you teach me how to play?|train
+wavs/vo_nkaq204_64_columbina_01.wav|(What is going on over here? It looks like fun...)|train
+wavs/vo_nkaq204_64_columbina_03.wav|Happy Moon-Prayer Night, Moon Goddess.|train
+wavs/vo_nkaq204_64_columbina_06.wav|Hmm? ...So I need to select a partner and command them in battle?|train
+wavs/vo_nkaq204_64_columbina_07.wav|Partner... I need a partner...|train
+wavs/vo_nkaq204_64_columbina_09b_1.wav|(This deer came to celebrate the festival with the Frostmoon Scions. It wants to help me with its antlers - they are its pride and joy...)|train
+wavs/vo_nkaq204_65_columbina_01.wav|Don't be afraid. Fight however you wish.|train
+wavs/vo_nkaq204_65_columbina_02.wav|I think my partner deserves most the credit.|train
+wavs/vo_nkaq204_66_columbina_01.wav|Is this... one of the amusements? Or is it a research project?|holdout
+wavs/vo_nkaq204_66_columbina_02.wav|There's no need. I will be alright.|train
+wavs/vo_nkaq204_71_columbina_01.wav|...I think it looks quite funny.|train
+wavs/vo_nkaq204_71_columbina_02.wav|Hmm. Maybe I'll stand on the Chic Badger's side instead.|train
+wavs/vo_nkaq204_71_columbina_03.wav|It looks like we've attracted the attention of quite a few animals... Let's make room for them.|train
+wavs/vo_nkaq204_73_columbina_01.wav|I believe... it wants that box. The one with the Moon-Prayer Candies in it.|train
+wavs/vo_nkaq204_8_columbina_02.wav|Do you like balloons too?|train
+wavs/vo_nkaq204_8_columbina_03.wav|Yes. The animals seem very curious about these strange flying objects. I was drawn here by their voices.|train
+wavs/vo_nkaq204_8_columbina_04.wav|I recently learned a fun new game you can play with balloons, so I decided to come and give it a try.|train
+wavs/vo_nkaq204_8_columbina_06.wav|Yes. Could you give me a few that haven't been inflated yet?|train
+wavs/vo_nkaq204_8_columbina_08.wav|Would you like to play the balloon game, Jahoda?|train
+wavs/vo_nkaq204_8_columbina_13.wav|Haha. Welcome to the game, Nefer.|train
+wavs/vo_nkaq205_1_columbina_04a_1.wav|You're right... I'm not ready for this night to end just yet.|train
+wavs/vo_nkaq205_1_columbina_04b_1.wav|Thank you. But I think I've had enough fun for one night.|train
+wavs/vo_nkaq205_1_columbina_04b_2.wav|I've made plenty of precious memories.|train
+wavs/vo_nkaq205_1_columbina_04b_4.wav|Hmm... Maybe I should think about this more carefully...|train
+wavs/vo_nkaq205_3_columbina_01.wav|This was the most fun I've ever had on a Moon-Prayer Night.|train
+wavs/vo_nkaq205_3_columbina_02.wav|"Everywhere I went, people were saying ""welcome home."" And there were friends at every turn."|train
+wavs/vo_nkaq205_3_columbina_03.wav|I only wish it could last longer than one night.|train
+wavs/vo_nkaq205_3_columbina_05.wav|Ah, the Moon-Prayer Blossoms...|train
+wavs/vo_nkaq205_3_columbina_06.wav|Looks like the time has come.|train
+wavs/vo_nkaq205_3_columbina_07.wav|Yes... To the ruins you mentioned. And from there... back home to the moon.|train
+wavs/vo_nkaq205_3_columbina_14.wav|Remember how the Frostmoon Scions used to use milk as invisible ink to write hidden messages?|train
+wavs/vo_nkaq205_3_columbina_15.wav|Yes. When I miss you all, I shall use moonlight in the same way, to write words that only you can see upon the moon itself.|train
+wavs/vo_nkaq205_3_columbina_16.wav|Simply open your windows on nights when the moon shines bright, and the moonlight will naturally flow towards the words I have written.|train
+wavs/vo_nkaq205_3_columbina_17.wav|I'll... try to write them in places that won't disturb your sleep.|train
+wavs/vo_nkaq205_4_columbina_01.wav|(In just a few moments... I will be gone...)|train
+wavs/vo_nkaq205_4_columbina_02.wav|(I still don't know what to expect on the moon...)|train
+wavs/vo_nkaq205_4_columbina_04.wav|(The kuuhenki... The animals of Nod-Krai... I'll never get to see them again...)|train
+wavs/vo_nkaq205_4_columbina_05.wav|(I wonder where I'll be when the next Moon-Prayer Night comes?)|train
+wavs/vo_nkaq205_5_columbina_01.wav|This is... this is where the people of Hyperborea used to communicate with the moons...|train
+wavs/vo_nkaq205_5_columbina_02.wav|The gate to the moons shall open.|train
+wavs/vo_nkaq205_5_columbina_03.wav|...I'm sure Nasha Town is livelier than ever at this moment.|train
+wavs/vo_nkaq205_5_columbina_06.wav|I can already feel the moon calling to me.|train
+wavs/vo_nkaq205_5_columbina_11.wav|And remember... Come night or day, the moonlight shall always connect us.|train
+wavs/vo_nkaq302_10_columbina_02.wav|"(My ""destiny""... I believe the card I drew was ""The Moon."")"|train
+wavs/vo_nkaq302_10_columbina_03.wav|(Now that I think about it, Barbeloth's divination was absolutely right...)|train
+wavs/vo_nkaq302_10_columbina_04.wav|"(Ah, it's almost time to draw the last card. The one that represents the ""future""...)"|train
+wavs/vo_nkaq302_10_columbina_05.wav|(That was the card that popped out on its own. From here, I think...)|train
+wavs/vo_nkaq302_10_columbina_08.wav|(What's going on? Did that card leave the deck... because of my influence?)|holdout
+wavs/vo_nkaq302_10_columbina_09.wav|(All I did was try to touch it, and then...)|train
+wavs/vo_nkaq302_10_columbina_11.wav|(Or... is it possible that there's more to this space than my memories alone?)|train
+wavs/vo_nkaq302_12_columbina_03.wav|(That gravitational force that pulled me back... Is this where it came from?)|train
+wavs/vo_nkaq302_12_columbina_05.wav|(If only I could've sent the others some kind of warning on Moon-Prayer Night... Maybe we could have stopped Dottore...)|train
+wavs/vo_nkaq302_12_columbina_09.wav|(Back to emptiness and silence again... I should try and find my way back inside that memory...)|train
+wavs/vo_nkaq302_13_columbina_01.wav|The entrance from last time isn't showing up... What am I missing?|train
+wavs/vo_nkaq302_16_columbina_01.wav|What? This doesn't look like Moon-Prayer Night...|train
+wavs/vo_nkaq302_16_columbina_02.wav|(I don't think I've ever been here... Maybe this space isn't comprised of my memories after all...)|train
+wavs/vo_nkaq302_16_columbina_03.wav|(There aren't any festive decorations around. Is this Nasha Town after Moon-Prayer Night ended?)|train
+wavs/vo_nkaq302_16_columbina_04.wav|(Did Dottore's plan not affect the town? Or is no one aware of what happened because he used the three moons' authority?)|train
+wavs/vo_nkaq302_18_columbina_09.wav|(I stood right over there... thinking that no one would ever find me again.)|train
+wavs/vo_nkaq302_18_columbina_12.wav|(Is it really possible that from in here, I can change the past?)|train
+wavs/vo_nkaq302_18_columbina_13.wav|(If I keep following them, maybe... Huh?)|train
+wavs/vo_nkaq302_18_columbina_17.wav|(Every time I influence reality within that space, this force intervenes and pulls me back...)|train
+wavs/vo_nkaq302_18_columbina_18.wav|(It's as if... it's trying to stop me from leaving...)|train
+wavs/vo_nkaq302_18_columbina_22.wav|(Come on, Columbina. Keep going... You have to tell everyone what happened...)|train
+wavs/vo_nkaq302_28_columbina_03.wav|(The last two times I tried to influence reality in this space, it consumed a lot of kuuvahki...)|train
+wavs/vo_nkaq302_28_columbina_04.wav|(I'll try and be more careful this time. I need to leave key clues behind using less power...)|train
+wavs/vo_nkaq302_29_columbina_03.wav|(Although... It seems like I'm not about to be pulled away this time...)|train
+wavs/vo_nkaq302_29_columbina_04.wav|"(It looks like as long as I'm careful with my actions, it doesn't count as ""influencing"" reality.)"|train
+wavs/vo_nkaq302_29_columbina_07.wav|"(...If nothing else, I can now be sure that it is not simply ""memory."")"|train
+wavs/vo_nkaq302_29_columbina_09.wav|(The door is closed... but if this is anything like when I disappeared, then maybe...)|train
+wavs/vo_nkaq302_29_columbina_14a.wav|(... Best not to dwell on that for now. I need to try and leave them some clues.)|holdout
+wavs/vo_nkaq302_29_columbina_15.wav|Please, Traveler... I really hope you find this...|train
+wavs/vo_nkaq302_29_columbina_16.wav|(Focus now... I have to write a message on the wall using kuuvahki, just like I said on Moon-Prayer Night...)|train
+wavs/vo_nkaq302_29_columbina_18.wav|(Here goes... I'll need to carefully control my strength...)|train
+wavs/vo_nkaq302_3_columbina_07.wav|(I guess I could try opening the gate once more?)|train
+wavs/vo_nkaq302_30_columbina_01.wav|(Traveler and Paimon! It's really you!)|train
+wavs/vo_nkaq302_30_columbina_02.wav|(But... Why are they talking about a victory feast?)|train
+wavs/vo_nkaq302_30_columbina_03.wav|(...Wait... So this is the night after the battle against Rerir?)|train
+wavs/vo_nkaq302_30_columbina_04.wav|(How did I end up here? That's quite a long time ago now...)|train
+wavs/vo_nkaq302_30_columbina_06.wav|"(That's it. Every time I've entered ""reality"" within this space, it's been at an earlier point in time...)"|train
+wavs/vo_nkaq302_30_columbina_08.wav|(And everything I've done to affect reality really did happen in the past...)|train
+wavs/vo_nkaq302_30_columbina_11a.wav|(No, I can't. Even if I make contact, they probably won't understand what's going on...)|train
+wavs/vo_nkaq302_30_columbina_12.wav|(And in any case, I'll likely get pulled away again if I do...)|train
+wavs/vo_nkaq302_30_columbina_13a.wav|(Instead, I have to find a way to get them to notice what I've written using the moonlight...)|train
+wavs/vo_nkaq302_30_columbina_15a.wav|(Wait... Even I hadn't thought of doing that before Moon-Prayer Night. They'd never conceive of that possibility.)|train
+wavs/vo_nkaq302_30_columbina_16.wav|Is there truly no other way...?|train
+wavs/vo_nkaq302_30_columbina_19.wav|(That's right... There are still things I can do...)|train
+wavs/vo_nkaq302_30_columbina_21.wav|(Even if no one sees what I've written at this moment, maybe someone will remember what I said after Moon-Prayer Night...)|train
+wavs/vo_nkaq302_30_columbina_22.wav|(I need to write down as much information as I can... And maybe one day...)|train
+wavs/vo_nkaq302_30_columbina_26.wav|You helped defeat Rerir, helped me reclaim my name... and you helped the others organize Moon-Prayer Night...|train
+wavs/vo_nkaq302_30_columbina_27.wav|Wherever you are right now, I'm sure you're still fighting against the injustices of fate...|train
+wavs/vo_nkaq302_30_columbina_32.wav|I hope to see you again... in the next time.|holdout
+wavs/vo_nkaq302_30_columbina_33.wav|And if the opportunity presents itself...|train
+wavs/vo_nkaq302_4_columbina_02.wav|Or maybe the real question is... What is it for?|holdout
+wavs/vo_nkaq302_5_columbina_02.wav|I might as well follow it.|train
+wavs/vo_nkaq302_8_columbina_02.wav|(Lauma, everyone else... and me?)|train
+wavs/vo_nkaq302_8_columbina_05.wav|(I can't touch them... It's as if we're separated by some impenetrable power...)|train
+wavs/vo_nkaq302_8_columbina_06.wav|(But the people in these memories pass right through me. Just like when I disappeared...)|train
+wavs/vo_nkaq302_8_columbina_07.wav|(If only I had known what would come to pass after that...)|train
+wavs/vo_nkaq304_11_columbina_04.wav|It was... a joint effort between me and my friends.|train
+wavs/vo_nkaq304_11_columbina_06.wav|Do you mean the other two moon goddesses? Aria and Canon?|train
+wavs/vo_nkaq304_12_columbina_01.wav|I can't say for sure... But it feels like it's been forever...|train
+wavs/vo_nkaq304_13_columbina_01.wav|...The pleasure is all mine.|train
+wavs/vo_nkaq304_13_columbina_03.wav|"...Could you tell me where ""here"" is?"|train
+wavs/vo_nkaq304_13_columbina_09.wav|And you didn't stop it?|train
+wavs/vo_nkaq304_13_columbina_10.wav|(The ancestors of the Frostmoon Scions were some of the ones that you helped...)|holdout
+wavs/vo_nkaq304_13_columbina_11.wav|And so began the war of funerary flame...|train
+wavs/vo_nkaq304_13_columbina_13.wav|And the world's original master, the Dragon King, Nibelung, was destroyed...|train
+wavs/vo_nkaq304_16_columbina_01.wav|Have you... ever tried leaving this prison?|train
+wavs/vo_nkaq304_16_columbina_03.wav|In that case, have you tried using any of those pathways that connect this space to the real world?|train
+wavs/vo_nkaq304_16_columbina_10.wav|(This is so strange... Why would their reality differ so much from mine?)|train
+wavs/vo_nkaq304_16_columbina_11.wav|Yes... If I am to help my friends... I will need trilunar authority on par with that of our foe.|train
+wavs/vo_nkaq304_16_columbina_14.wav|What if... I don't leave alive?|train
+wavs/vo_nkaq304_17_columbina_01.wav|(Between the trilunar authority, kuuvahki, and the sole surviving moon - the Frost Moon...)|train
+wavs/vo_nkaq304_19_columbina_03.wav|They will find my message. I'm sure of it.|train
+wavs/vo_nkaq304_19_columbina_05.wav|First, I will leave my soul here.|train
+wavs/vo_nkaq304_19_columbina_06.wav|Yes. I once left a portion of my soul in the future - one so small that this prison barely noticed anything.|train
+wavs/vo_nkaq304_19_columbina_07.wav|In this very moment, she can resonate with my soul across time.|train
+wavs/vo_nkaq304_19_columbina_08.wav|When the time comes, I believe that she can serve as an anchor to pull my soul from here back to the future reality...|train
+wavs/vo_nkaq304_19_columbina_11.wav|On my way here, I met an ordinary mortal who entered this place long before I did.|train
+wavs/vo_nkaq304_19_columbina_12.wav|Her body is long gone, but her soul remains.|train
+wavs/vo_nkaq304_19_columbina_14.wav|Yes. I shall turn my body into moonlight, and pour it over Nod-Krai.|train
+wavs/vo_nkaq304_19_columbina_15.wav|That power shall protect the land and quietly blend into it, awaiting my soul's return in the future.|train
+wavs/vo_nkaq304_19_columbina_16.wav|However... I cannot do this on my strength alone.|train
+wavs/vo_nkaq304_19_columbina_17.wav|I would need your help to do this... So I'm humbly asking for your assistance.|train
+wavs/vo_nkaq304_19_columbina_24.wav|I wished to hide my feelings... seal my heart... until I could return to my true home.|train
+wavs/vo_nkaq304_19_columbina_34.wav|...Don't forget... I'm so glad to have a big sister like you.|train
+wavs/vo_nkaq304_19_columbina_39.wav|And now, it's time for me to bid farewell to my body, too...|train
+wavs/vo_nkaq304_19_columbina_40.wav|...May it become the moonlight that keeps Nod-Krai company through the long years ahead.|train
+wavs/vo_nkaq304_19_columbina_42.wav|(It only appeared after I poured my body out upon this land, and only this land...)|train
+wavs/vo_nkaq304_19_columbina_48.wav|May it be a companion to all who dwell beneath the moon...|train
+wavs/vo_nkaq304_2_columbina_01.wav|(Like I thought... No more paths back to reality have emerged since...)|train
+wavs/vo_nkaq304_2_columbina_02.wav|(But how can I be sure that I'm going the right way without scenes from reality to keep me on track?)|train
+wavs/vo_nkaq304_2_columbina_05.wav|(They can just materialize out of thin air. I have to keep my wits about me...)|train
+wavs/vo_nkaq304_3_columbina_02.wav|(I can't believe he survived... How did he do it?)|train
+wavs/vo_nkaq304_4_columbina_09.wav|(Nefer mentioned that she saw a memory of Tholindis leaping into the moon's reflection...)|train
+wavs/vo_nkaq304_4_columbina_10.wav|...If I hadn't escaped through the Moon Gate, my friends would have been in far greater danger.|train
+wavs/vo_nkaq304_4_columbina_18.wav|Why don't you go and speak to her yourself?|train
+wavs/vo_nkaq304_4_columbina_21.wav|What do you wish to tell her?|train
+wavs/vo_nkaq304_4_columbina_22.wav|...Is it okay if I give her the abridged version?|train
+wavs/vo_nkaq304_4_columbina_23.wav|Like the part where you relentlessly tried to kill us?|holdout
+wavs/vo_nkaq304_4_columbina_24.wav|I will do my best.|train
+wavs/vo_nkaq304_4_columbina_26.wav|Even though Mr. Dainsleif felt he had to fight you, I think he still regarded you as a friend.|holdout
+wavs/vo_nkaq304_4_columbina_27.wav|He said that you betrayed him. But he also felt great remorse at never having understood what you were truly going through.|train
+wavs/vo_nkaq304_5_columbina_01.wav|(He kept his word. The Abyss is no longer obstructing my path.)|train
+wavs/vo_nkaq304_6_columbina_04.wav|You can call me Columbina. I promised Rerir that I'd bring a message to you.|train
+wavs/vo_nkaq304_6_columbina_06.wav|Others have had a rough time on his account, too. In many cases, their time ran out because of him.|train
+wavs/vo_nkaq304_6_columbina_07.wav|...And I'm not just talking about the children of the Crimson Moon.|train
+wavs/vo_nkaq304_6_columbina_09.wav|I admire your courage. However, time is short. I cannot stay here for long...|train
+wavs/vo_nkaq304_6_columbina_11.wav|But in the end, he came to regret his mistakes. He wanted to apologize for hiding his past from you...|train
+wavs/vo_nkaq304_6_columbina_12.wav|Beyond that... he did not say specifically what it was he wished to convey to you.|train
+wavs/vo_nkaq304_6_columbina_13.wav|But I'm sure that you've always been on his mind. You are what has kept him going over all these years.|train
+wavs/vo_nkaq304_6_columbina_17.wav|I know. I intend to reach the end of that road.|train
+wavs/vo_nkaq304_6_columbina_19.wav|How do you plan to help me?|train
+wavs/vo_nkaq304_7_columbina_02.wav|(How long have I been walking... Have much further till I reach the end?)|train
+wavs/vo_sdnwq005_1_columbina_01.wav|That's great! I'm really looking forward to this.|train
+wavs/vo_sdnwq005_1_columbina_03.wav|Hmm, I think I may have heard of them. So what do we do in this story?|train
+wavs/vo_sdnwq005_1_columbina_04.wav|What character do I want to be...|train
+wavs/vo_sdnwq005_1_columbina_05.wav|Then you can decide my character, Sandrone, and I'll think up the perfect role for you.|train
+wavs/vo_sdnwq005_1_columbina_06.wav|Haha. Let me see who I am...|train
+wavs/vo_sdnwq005_1_columbina_09.wav|Hmm... Is this how you see me, Sandrone?|train
+wavs/vo_sdnwq005_1_columbina_10.wav|Alright, but I still want to try my best to be a slightly... kinder-hearted vampire.|holdout
+wavs/vo_sdnwq005_1_columbina_11.wav|You don't think so? I think it's exactly like you.|train
+wavs/vo_sdnwq005_1_columbina_12.wav|You're worried how this'll play out, aren't you, Sandrone? Is it because I'm an evil, bloodsucking vampire?|train
+wavs/vo_sdnwq005_1_columbina_13.wav|"This ""Tabletop Troupe"" game really is quite fun."|train
+wavs/vo_sdnwq005_1_columbina_14.wav|Yes. I think the big, bad vampire should be heading home, too.|train
+wavs/vo_snwq001_1_columbina_02.wav|After sensing your arrival, I wanted to see how close I could get to you from behind.|train
+wavs/vo_snwq001_1_columbina_04.wav|The Tsarita only sought the power of the Moon Goddesses. I was never dispatched to seize a Gnosis or anything like that.|train
+wavs/vo_snwq001_1_columbina_12.wav|I, too, attempted to join in on the game, but she always managed to spot me before I even got close.|train
+wavs/vo_snwq001_1_columbina_14.wav|What else... Oh, The Doctor often asked me to assist in his Light Realm-related research.|train
+wavs/vo_snwq001_1_columbina_16.wav|"Yes. Even though I've ""run away from home,"" I do have some fond memories of it all the same."|train
+wavs/vo_snwq001_1_columbina_17.wav|Arlecchino and Sandrone treated me quite well, along with...|train
+wavs/vo_snwq001_1_columbina_20.wav|Rosalyne taught me... It's important to always express gratitude to others.|train
+wavs/vo_snwq001_1_columbina_22.wav|I believe that's enough for today.|train
+wavs/vo_snwq002_1_columbina_01.wav|...Fierce waves battered the lonely isle for hundreds of years without ceasing.|train
+wavs/vo_snwq002_1_columbina_02.wav|Until a curious bird rode the wild gale into the heart of the storm.|train
+wavs/vo_snwq002_1_columbina_03.wav|As it turned out, the roiling waves were caused by the snoring of a giant whale.|train
+wavs/vo_snwq002_2_columbina_01.wav|...Once upon a time, there was a lake in the woods that reflected the moon, and all the animals loved to drink from its waters.|train
+wavs/vo_snwq002_2_columbina_02.wav|The lake was so still, that all the animals believed, in its waters, they were gazing at the true moon.|train
+wavs/vo_snwq002_2_columbina_03.wav|But when they reached in to scoop out the moon, it would shatter to pieces...|train
+wavs/vo_snwq002_3_columbina_02.wav|If you take something from this side, and don't put anything on the other...|train
+wavs/vo_snwq101_6_columbina_03.wav|Do you remember those stones we went out to gather last time?|train
+wavs/vo_snwq101_6_columbina_05.wav|To play Moon Chess, of course.|train
+wavs/vo_snwq101_6_columbina_08.wav|Hm... It'll be easier if I just show you...|train
+wavs/vo_snwq101_6_columbina_11.wav|The two players take turns placing their moons in the sky, and the first to get three moons in a row wins.|train
+wavs/vo_snwq101_6_columbina_13.wav|So, when the night sky is full, the moon that rose earliest will vanish.|train
+wavs/vo_snwq101_6_columbina_14.wav|So, would you like to give it a try? It'll be my first time playing too.|train
+wavs/vo_snwq101_6_columbina_21.wav|Looks like I won this round.|train
+wavs/vo_snwq101_6_columbina_22.wav|My three moons are connected.|train
+wavs/vo_snwq101_6_columbina_24.wav|Mm... The moons wax and wane in an endless cycle...|train
+wavs/vo_snwq101_6_columbina_25.wav|It seems both sets of moons refuse to be eclipsed.|train
+wavs/vo_snwq101_6_columbina_26.wav|Are we... heading for a tie?|train
+wavs/vo_snwq101_6_columbina_28.wav|Did you forget how to place your moons in the night sky? Shall I help you?|train
+wavs/vo_snwq101_6_columbina_29.wav|You don't like this game? Hm... I find it quite amusing myself.|train
+wavs/vo_snwq101_6_columbina_31.wav|You're staring... Is the truth of the moons written on my face?|train
+wavs/vo_snwq101_6_columbina_32.wav|The board's over there, by the way...|train
+wavs/vo_snwq101_6_columbina_33.wav|Hm, your moons are aligned.|train
+wavs/vo_snwq101_6_columbina_34.wav|The night sky is yours.|train
+wavs/vo_snwq101_6_columbina_35.wav|Ah... I must have... slipped up somewhere.|train
+wavs/vo_snwq101_6_columbina_36.wav|Thank you, I enjoyed that a lot.|train
+wavs/vo_snwq101_6_columbina_37.wav|If you'd like... feel free to come keep me company again, sometime.|train
+wavs/vo_snwq101_6_columbina_38.wav|Here, take this as a token of our promise.|train
+wavs/vo_snwq201_6_columbina_01.wav|The night sky... The moons...|train
+wavs/vo_snwq201_6_columbina_03.wav|Sure! I'll set up the night sky for you.|train
+wavs/vo_snwq301_1_columbina_05.wav|I thought that since you were already so familiar with this game, I should increase the difficulty this round...|train
+wavs/vo_snwq301_1_columbina_06.wav|Great! I look forward to it.|train
+wavs/vo_snwq301_1_columbina_07.wav|Oh. I guess the kuuhenki must've swiped it when we were playing earlier.|train
+wavs/vo_snwq301_1_columbina_08.wav|I don't usually need to use my eyes, so the mask makes little difference. Let them play with it if they like.|train
+wavs/vo_snwq301_1_columbina_09.wav|Yes... I have plenty of time now. I can go where I wish, when I wish.|train
+wavs/vo_snwq301_1_columbina_10.wav|However, I was concerned that you might worry if you came looking for me but found that I had left without saying goodbye.|train
+wavs/vo_snwq301_1_columbina_11.wav|I see. I will consider it, then.|train
+wavs/vo_snwq301_1_columbina_12.wav|Everything that has happened here... I find them to be happy memories.|train
+wavs/vo_snwq301_1_columbina_13.wav|That said, I do have another reason for waiting for you here.|train
+wavs/vo_snwq301_2_columbina_02.wav|If it pleases you, I could bring you back again someday.|train
+wavs/vo_snwq301_2_columbina_06.wav|The water's surface is our canvas, the moonlight our brushes, and the paths we take shall serve as the brushstrokes.|train
+wavs/vo_snwq301_2_columbina_07.wav|With the moon's reflection to guide us, pure thought shall flow beneath our feet.|train
+wavs/vo_snwq301_29_columbina_01.wav|I like great heights, and I also like the feeling of sitting next to you on high, just like when we were on the moon.|train
+wavs/vo_snwq301_3_columbina_01.wav|Yes, good. That's the way.|train
+wavs/vo_snwq301_3_columbina_02.wav|Take your time to prepare. I'll be waiting.|train
+wavs/vo_snwq301_3_columbina_03.wav|Come, let us walk together awhile.|train
+wavs/vo_snwq301_3_columbina_06.wav|Where the traveler stops, the moon, too, rests its feet.|train
+wavs/vo_snwq301_30_columbina_02.wav|Looks like I've learned a thing or two.|train
+wavs/vo_snwq301_31_columbina_02.wav|I should prepare a few other pieces of music...|train
+wavs/vo_snwq301_32_columbina_02.wav|Would you like to sing along?|train
+wavs/vo_snwq301_34_columbina_01.wav|"""'I wish to become a witch's familiar,' said the young lady."""|train
+wavs/vo_snwq301_34_columbina_02.wav|Hehe... Yes, I know. If we were in this story, I would choose you all to be my familiars, of course.|train
+wavs/vo_snwq301_34_columbina_03.wav|Now then, shall I continue reading?|train
+wavs/vo_snwq301_35_columbina_02.wav|Hmm? Oh. You're having trouble imagining what this chipmunk demon king might look like?|train
+wavs/vo_snwq301_35_columbina_03.wav|Perhaps I should ask Maalaus to help us.|train
+wavs/vo_snwq301_36_columbina_01.wav|"""'This is your magic teacher speaking. The trial is over. You were unable to obtain your witch license.'"""|train
+wavs/vo_snwq301_37_columbina_01.wav|"""Anyway, let's stop the story here..."""|train
+wavs/vo_snwq301_37_columbina_02.wav|"Don't be sad. It's just as the book says. ""The little witch's adventures would continue."""|holdout
+wavs/vo_snwq301_37_columbina_03.wav|I'll read you all a new story next time. How does that sound?|train
+wavs/vo_snwq301_38_columbina_01.wav|"I'm almost done reading this ""secret, unreleased"" story that Miss Nicole sent us... What should I read to you all today?"|train
+wavs/vo_snwq301_4_columbina_01.wav|We used moonlight to trace this child's form, and I poured new power and new blessings therein, causing her to be reborn.|train
+wavs/vo_snwq301_4_columbina_02.wav|She no longer needs to bear my spirit. Her will is hers alone.|train
+wavs/vo_snwq301_4_columbina_03.wav|Yes. I have awakened all the memories of the time you spent together.|train
+wavs/vo_snwq301_4_columbina_04.wav|It wasn't much. I, too, am glad to see her again.|train
+wavs/vo_snwq301_4_columbina_08a.wav|Now, I know how fond you are of them, but let's not cause them any trouble now, alright?|train
+wavs/vo_snwq301_4_columbina_09a.wav|Come back here to rest, should you find yourself tired from playing outside.|train

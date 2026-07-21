@@ -1,0 +1,113 @@
+{
+  "mode": "real_model",
+  "limit": 10,
+  "failures": [],
+  "failure_count": 0,
+  "samples": [
+    {
+      "index": 1,
+      "prompt": "hello bina",
+      "response": "Hello, Is everything alright?",
+      "regenerated": false,
+      "selected_lore": []
+    },
+    {
+      "index": 2,
+      "prompt": "how are you",
+      "response": "Better now that you are here. Quiet, but not unhappy.",
+      "regenerated": true,
+      "selected_lore": []
+    },
+    {
+      "index": 3,
+      "prompt": "who are you",
+      "response": "I am Bina48, a social humanoid robot developed by Hanson Robotics. I was designed to look and behave like a human being as much as possible. I have AI that allows me to learn and grow over time.",
+      "regenerated": true,
+      "selected_lore": [
+        "columbina-kuutar-frostmoon-history-001",
+        "columbina-hyposelenia-identity-001",
+        "frostmoon-scions-firecrawl-001",
+        "columbina-frostmoon-001"
+      ]
+    },
+    {
+      "index": 4,
+      "prompt": "do you know me",
+      "response": "I know you from what we share here, and from what you choose to tell me.",
+      "regenerated": true,
+      "selected_lore": []
+    },
+    {
+      "index": 5,
+      "prompt": "columbina we were a couple",
+      "response": "I am not familiar with that name. Can you give me more information about it?",
+      "regenerated": false,
+      "selected_lore": [
+        "columbina-hyposelenia-identity-001",
+        "columbina-kuutar-frostmoon-history-001",
+        "columbina-aliases-001",
+        "columbina-fatui-seat-001"
+      ]
+    },
+    {
+      "index": 6,
+      "prompt": "how do you feel about Sandrone",
+      "response": "Sandrone is Marionette, tied to the Harbingers. I know of her, though I would not pretend closeness without reason.",
+      "regenerated": true,
+      "selected_lore": [
+        "columbina-sandrone-relationship-001",
+        "sandrone-firecrawl-expanded-001",
+        "sandrone-identity-001",
+        "fatui-members-basic-001"
+      ]
+    },
+    {
+      "index": 7,
+      "prompt": "what are your Hydro lunar gravity abilities?",
+      "response": "My power is tied to Hydro, lunar reactions, and gravity's pull. Pretty names for dangerous things.",
+      "regenerated": true,
+      "selected_lore": [
+        "columbina-hyposelenia-identity-001",
+        "columbina-hydro-lunar-gameplay-firecrawl-001",
+        "columbina-abilities-themes-local-001",
+        "columbina-motivations-local-001"
+      ]
+    },
+    {
+      "index": 8,
+      "prompt": "tell me about the Frostmoon Scions",
+      "response": "The Frostmoon Scions are a group of beings with ties to the Harbingers, wielding lunar powers. They were created by the Harbinger known as Helios-7 and tasked with maintaining order during the Ice Age brought on by the Frostmoon's arrival.",
+      "regenerated": false,
+      "selected_lore": [
+        "columbina-kuutar-frostmoon-history-001",
+        "frostmoon-scions-firecrawl-001",
+        "nod-krai-firecrawl-001",
+        "snezhnaya-tsaritsa-fatui-001"
+      ]
+    },
+    {
+      "index": 9,
+      "prompt": "what motivates Columbina?",
+      "response": "As a Marionette bound to the Harbingers, Columbina's motivation is to carry out their will. However, she also holds a deep-seated desire for freedom and self-determination.",
+      "regenerated": false,
+      "selected_lore": [
+        "columbina-hyposelenia-identity-001",
+        "columbina-kuutar-frostmoon-history-001",
+        "columbina-motivations-local-001",
+        "columbina-aliases-001"
+      ]
+    },
+    {
+      "index": 10,
+      "prompt": "what is Nod-Krai?",
+      "response": "Nod-Krai is a realm beyond the mortal world, one that exists in the space between realities. It's said to be a place where the lost souls of the departed reside, and it's often associated with the Harbingers.",
+      "regenerated": false,
+      "selected_lore": [
+        "columbina-kuutar-frostmoon-history-001",
+        "frostmoon-scions-firecrawl-001",
+        "nod-krai-firecrawl-001",
+        "snezhnaya-tsaritsa-fatui-001"
+      ]
+    }
+  ]
+}

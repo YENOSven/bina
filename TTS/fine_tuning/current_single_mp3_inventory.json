@@ -1,0 +1,20 @@
+{
+  "source": "C:\\Users\\alanl\\OneDrive\\Documents\\Columbina\\TTS\\columbina_voice.mp3",
+  "recursive": true,
+  "file_count": 1,
+  "total_seconds": 12.288,
+  "total_minutes": 0.205,
+  "readiness": "not_enough_for_finetune",
+  "ready_segment_count": 0,
+  "long_file_count": 0,
+  "recommendation": "Collect at least 30 minutes of clean, single-speaker Columbina audio before LoRA fine-tuning.",
+  "files": [
+    {
+      "path": "C:\\Users\\alanl\\OneDrive\\Documents\\Columbina\\TTS\\columbina_voice.mp3",
+      "duration_seconds": 12.288,
+      "sample_rate": 48000,
+      "channels": 2,
+      "warning": null
+    }
+  ]
+}

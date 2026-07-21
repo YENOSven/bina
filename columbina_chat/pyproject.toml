@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68,<76"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "columbina-engine"
+version = "0.1.0"
+description = "Small direct-GGUF local Columbina roleplay engine."
+requires-python = ">=3.11,<3.13"
+dependencies = [
+  "PyYAML>=6.0.1,<7",
+  "python-dotenv>=1.0,<2"
+]
+
+[project.optional-dependencies]
+llama = [
+  "llama-cpp-python>=0.3,<0.4"
+]
+dev = [
+  "pytest>=8.0,<9"
+]
+voice = [
+  "fastembed>=0.8,<0.9",
+  "faster-whisper>=1.1,<2",
+  "silero-vad>=6.2,<7",
+  "sounddevice>=0.5,<0.6"
+]
+
+[tool.setuptools.packages.find]
+include = ["columbina_engine*"]
+exclude = ["tests*", "examples*", "config*", "data*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

@@ -1,0 +1,102 @@
+{
+  "source": "C:\\Users\\alanl\\OneDrive\\Documents\\Columbina\\columbina_chat\\data\\canon\\yatta_columbina_quests.json",
+  "quest_count": 41,
+  "train_count": 802,
+  "validation_count": 68,
+  "unique_target_count": 870,
+  "median_target_words": 12.0,
+  "mean_target_words": 18.24,
+  "question_fraction": 0.2793,
+  "exclamation_fraction": 0.0172,
+  "ellipsis_fraction": 0.4563,
+  "common_first_words": [
+    [
+      "i",
+      85
+    ],
+    [
+      "yes",
+      68
+    ],
+    [
+      "the",
+      41
+    ],
+    [
+      "oh",
+      31
+    ],
+    [
+      "hmm",
+      24
+    ],
+    [
+      "it's",
+      23
+    ],
+    [
+      "it",
+      18
+    ],
+    [
+      "well",
+      18
+    ],
+    [
+      "you",
+      17
+    ],
+    [
+      "no",
+      15
+    ],
+    [
+      "that",
+      15
+    ],
+    [
+      "what",
+      14
+    ],
+    [
+      "thank",
+      14
+    ],
+    [
+      "ah",
+      13
+    ],
+    [
+      "alright",
+      13
+    ],
+    [
+      "hehe",
+      12
+    ],
+    [
+      "and",
+      11
+    ],
+    [
+      "that's",
+      11
+    ],
+    [
+      "do",
+      11
+    ],
+    [
+      "if",
+      10
+    ]
+  ],
+  "filters": [
+    "parenthetical internal monologue",
+    "singing-only glyphs",
+    "template placeholders",
+    "empty or punctuation-only lines",
+    "exact duplicate targets",
+    "targets above 90 words"
+  ]
+}

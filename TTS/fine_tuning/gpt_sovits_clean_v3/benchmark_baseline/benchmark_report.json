@@ -1,0 +1,111 @@
+{
+  "architecture": "GPT-SoVITS v2ProPlus",
+  "runtime_compute_change": "none",
+  "reference": "C:\\Users\\alanl\\OneDrive\\Documents\\Columbina\\TTS\\voice_refs\\columbina_core_10s.wav",
+  "test_lines": [
+    "The moon is quiet tonight. Stay with me for a little while.",
+    "I wondered when you would return. You always find me eventually.",
+    "Sandrone would pretend not to worry, but her clockwork key always betrayed her.",
+    "Take my hand. There is no need to hurry beneath this sky."
+  ],
+  "rankings": [
+    {
+      "pair": "columbina_v2proplus-e8__columbina_v2clean2_e5_s1885",
+      "score": 0.90323,
+      "speaker_similarity": 0.82322,
+      "asr_similarity": 0.98654,
+      "synthesis_seconds": 1.9614,
+      "first_byte_seconds": 1.9602,
+      "real_time_factor": 0.3837,
+      "rms_dbfs": -25.812,
+      "peak_dbfs": -11.933,
+      "clipping_fraction": 0.0,
+      "high_frequency_ratio": 0.0016291,
+      "spectral_flatness": 4.9e-06
+    }
+  ],
+  "winner": {
+    "pair": "columbina_v2proplus-e8__columbina_v2clean2_e5_s1885",
+    "score": 0.90323,
+    "speaker_similarity": 0.82322,
+    "asr_similarity": 0.98654,
+    "synthesis_seconds": 1.9614,
+    "first_byte_seconds": 1.9602,
+    "real_time_factor": 0.3837,
+    "rms_dbfs": -25.812,
+    "peak_dbfs": -11.933,
+    "clipping_fraction": 0.0,
+    "high_frequency_ratio": 0.0016291,
+    "spectral_flatness": 4.9e-06
+  },
+  "samples": [
+    {
+      "pair": "columbina_v2proplus-e8__columbina_v2clean2_e5_s1885",
+      "text": "The moon is quiet tonight. Stay with me for a little while.",
+      "path": "C:\\Users\\alanl\\OneDrive\\Documents\\Columbina\\TTS\\fine_tuning\\gpt_sovits_clean_v3\\benchmark_baseline\\columbina_v2proplus-e8__columbina_v2clean2_e5_s1885\\line_01.wav",
+      "first_byte_seconds": 1.185409300000174,
+      "synthesis_seconds": 1.1860390999936499,
+      "audio_seconds": 4.38,
+      "real_time_factor": 0.270785182646952,
+      "rms_dbfs": -24.45896715524537,
+      "peak_dbfs": -13.11422737525142,
+      "clipping_fraction": 0.0,
+      "high_frequency_ratio": 0.00122265178946467,
+      "spectral_flatness": 3.501375260839268e-07,
+      "asr_text": "The moon is quiet tonight. Stay with me for a little while.",
+      "asr_similarity": 1.0,
+      "speaker_similarity": 0.8520548343658447
+    },
+    {
+      "pair": "columbina_v2proplus-e8__columbina_v2clean2_e5_s1885",
+      "text": "I wondered when you would return. You always find me eventually.",
+      "path": "C:\\Users\\alanl\\OneDrive\\Documents\\Columbina\\TTS\\fine_tuning\\gpt_sovits_clean_v3\\benchmark_baseline\\columbina_v2proplus-e8__columbina_v2clean2_e5_s1885\\line_02.wav",
+      "first_byte_seconds": 1.6741579000081401,
+      "synthesis_seconds": 1.675496399999247,
+      "audio_seconds": 5.18,
+      "real_time_factor": 0.32345490347475814,
+      "rms_dbfs": -26.16288601501331,
+      "peak_dbfs": -12.35645687338553,
+      "clipping_fraction": 0.0,
+      "high_frequency_ratio": 0.001673843998631785,
+      "spectral_flatness": 7.331453616643557e-06,
+      "asr_text": "I wondered when you would return. You always find me eventually.",
+      "asr_similarity": 1.0,
+      "speaker_similarity": 0.7916586995124817
+    },
+    {
+      "pair": "columbina_v2proplus-e8__columbina_v2clean2_e5_s1885",
+      "text": "Sandrone would pretend not to worry, but her clockwork key always betrayed her.",
+      "path": "C:\\Users\\alanl\\OneDrive\\Documents\\Columbina\\TTS\\fine_tuning\\gpt_sovits_clean_v3\\benchmark_baseline\\columbina_v2proplus-e8__columbina_v2clean2_e5_s1885\\line_03.wav",
+      "first_byte_seconds": 2.5413045000022976,
+      "synthesis_seconds": 2.542675799995777,
+      "audio_seconds": 5.3,
+      "real_time_factor": 0.4797501509425995,
+      "rms_dbfs": -26.4028580351474,
+      "peak_dbfs": -10.913227950895582,
+      "clipping_fraction": 0.0,
+      "high_frequency_ratio": 0.0015823385212866388,
+      "spectral_flatness": 1.5430828170792665e-06,
+      "asr_text": "Sandra would pretend not to worry, but her clockwork key always betrayed her.",
+      "asr_similarity": 0.9736842105263158,
+      "speaker_similarity": 0.7952184081077576
+    },
+    {
+      "pair": "columbina_v2proplus-e8__columbina_v2clean2_e5_s1885",
+      "text": "Take my hand. There is no need to hurry beneath this sky.",
+      "path": "C:\\Users\\alanl\\OneDrive\\Documents\\Columbina\\TTS\\fine_tuning\\gpt_sovits_clean_v3\\benchmark_baseline\\columbina_v2proplus-e8__columbina_v2clean2_e5_s1885\\line_04.wav",
+      "first_byte_seconds": 2.4400868999946397,
+      "synthesis_seconds": 2.44130170000426,
+      "audio_seconds": 5.3,
+      "real_time_factor": 0.46062296226495475,
+      "rms_dbfs": -26.222265334883804,
+      "peak_dbfs": -11.348568036372287,
+      "clipping_fraction": 0.0,
+      "high_frequency_ratio": 0.002037701315331398,
+      "spectral_flatness": 1.0339621439925395e-05,
+      "asr_text": "Take my hand. There is no need to hurry beneath the sky.",
+      "asr_similarity": 0.9724770642201835,
+      "speaker_similarity": 0.8539311289787292
+    }
+  ]
+}

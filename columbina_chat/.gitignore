@@ -1,0 +1,32 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+.env
+
+# Local model files
+*.gguf
+*.safetensors
+*.bin
+*.pt
+*.pth
+
+# Generated/private outputs
+debug_prompts/
+transcripts/
+logs/
+outputs/
+dist/
+*.zip
+*.db
+*.sqlite
+*.sqlite3
+data/feedback.jsonl
+data/columbina.sqlite3
+data/future_training/
+data/training_review_queue.jsonl
+evals/evaluation_results.jsonl
+evals/evaluation_results.md
+evals/casual_variation_results.json
+evals/pairwise_judgments.jsonl

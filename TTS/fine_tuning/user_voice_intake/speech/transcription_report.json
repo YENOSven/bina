@@ -1,0 +1,1580 @@
+{
+  "warning": "These are draft ASR transcripts. Review and correct them before using this metadata for final TTS fine-tuning.",
+  "input": "C:\\Users\\alanl\\OneDrive\\Documents\\Columbina\\TTS\\fine_tuning\\user_voice_intake\\speech\\metadata_needs_transcripts.csv",
+  "output": "C:\\Users\\alanl\\OneDrive\\Documents\\Columbina\\TTS\\fine_tuning\\user_voice_intake\\speech\\metadata_whisper_draft.csv",
+  "clip_count": 224,
+  "device": "cuda",
+  "compute_type": "float16",
+  "model": "small.en",
+  "wall_seconds": 47.737,
+  "items": [
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0001.wav",
+      "duration_seconds": 3.533,
+      "transcript": "This is your garden, so it is my turn to greet you first.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.305
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0002.wav",
+      "duration_seconds": 1.049,
+      "transcript": "Not really.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.131
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0003.wav",
+      "duration_seconds": 2.187,
+      "transcript": "No, that's not the issue.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.155
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0004.wav",
+      "duration_seconds": 2.651,
+      "transcript": "You've been my guest so often up till now.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.165
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0005.wav",
+      "duration_seconds": 4.485,
+      "transcript": "Now that I am suddenly the guest, I find myself unused to it.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.187
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0006.wav",
+      "duration_seconds": 1.118,
+      "transcript": "What should I do?",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.135
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0007.wav",
+      "duration_seconds": 3.022,
+      "transcript": "Chat with you, or perhaps play games together.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.197
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0008.wav",
+      "duration_seconds": 1.931,
+      "transcript": "Hmm, in that case...",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.184
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0009.wav",
+      "duration_seconds": 2.558,
+      "transcript": "Can I stroll about singing as I do?",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.166
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0010.wav",
+      "duration_seconds": 4.601,
+      "transcript": "Can I take a nap anywhere I choose? Should I wish to rest? And...",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.205
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0011.wav",
+      "duration_seconds": 3.092,
+      "transcript": "Would it be all right to pick some of the plants you've planted?",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.206
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0012.wav",
+      "duration_seconds": 6.273,
+      "transcript": "As you sometimes do with Moonfall Silver at Silvermoon Hall, only a jest.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.212
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0013.wav",
+      "duration_seconds": 4.137,
+      "transcript": "So long as they will help you on your journey, I would never object.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.227
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0014.wav",
+      "duration_seconds": 2.86,
+      "transcript": "You've created a very pleasant environment here.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.159
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0015.wav",
+      "duration_seconds": 2.883,
+      "transcript": "I'm already satisfied to just enjoy it in peace.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.203
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0016.wav",
+      "duration_seconds": 1.165,
+      "transcript": "I wonder...",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.13
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0017.wav",
+      "duration_seconds": 3.115,
+      "transcript": "Should I try decorating Silvermoon Hall as well?",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.19
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0018.wav",
+      "duration_seconds": 12.055,
+      "transcript": "I might need you to start us off, though. I don't usually chat with others. Even when I was with the Fatui, I mostly sat in a corner during meetings and refrained from participating in debates.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.316
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0019.wav",
+      "duration_seconds": 2.279,
+      "transcript": "Most of the topics were boring anyway.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.162
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0020.wav",
+      "duration_seconds": 2.605,
+      "transcript": "Someone wants this, or to fight for that.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.198
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0021.wav",
+      "duration_seconds": 1.885,
+      "transcript": "Hence, nobody would give an inch.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.162
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0022.wav",
+      "duration_seconds": 3.603,
+      "transcript": "More vaccine was how they would sometimes seek out my opinion.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.182
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0023.wav",
+      "duration_seconds": 4.88,
+      "transcript": "My eyes were always closed, and so they assumed that I was listening in silence.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.199
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0024.wav",
+      "duration_seconds": 2.163,
+      "transcript": "Most of the time I was either sleeping,",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.185
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0025.wav",
+      "duration_seconds": 2.442,
+      "transcript": "Or simply not thinking about anything at all.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.178
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0026.wav",
+      "duration_seconds": 7.086,
+      "transcript": "But responding was not an issue. At times like those, I would pick one of the questioners and indicate that they were right.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.268
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0027.wav",
+      "duration_seconds": 5.553,
+      "transcript": "That always did the trick. If Regrader or the Rooster were arguing, hindsight with the latter.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.23
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0028.wav",
+      "duration_seconds": 2.86,
+      "transcript": "And if the doctor and Arlecchino were locked in a debate?",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.201
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0029.wav",
+      "duration_seconds": 1.374,
+      "transcript": "I'd pick Arlechino.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.155
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0030.wav",
+      "duration_seconds": 4.346,
+      "transcript": "The captain was always in the right, and while Sandrone could be quite stubborn,",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.209
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0031.wav",
+      "duration_seconds": 1.885,
+      "transcript": "She was generally right as well.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.175
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0032.wav",
+      "duration_seconds": 3.464,
+      "transcript": "And if the captain and Sandrone were to ask me at the same time?",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.198
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0033.wav",
+      "duration_seconds": 1.374,
+      "transcript": "That was quite rare.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.141
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0034.wav",
+      "duration_seconds": 1.815,
+      "transcript": "And were it to actually happen?",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.165
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0035.wav",
+      "duration_seconds": 4.996,
+      "transcript": "I'd say that both sides had a point. They're both very independent-minded.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.227
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0036.wav",
+      "duration_seconds": 2.279,
+      "transcript": "My opinions would not alter their judgment.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.155
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0037.wav",
+      "duration_seconds": 3.603,
+      "transcript": "What did you want to talk to me about again?",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.192
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0038.wav",
+      "duration_seconds": 1.42,
+      "transcript": "Is that so?",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.135
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0039.wav",
+      "duration_seconds": 3.255,
+      "transcript": "Well, I'm glad you're enjoying yourself.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.167
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0040.wav",
+      "duration_seconds": 9.036,
+      "transcript": "I prefer speaking with kuuhenki rather than humans. Their thinking is pure and simple, and they do not hide their thoughts. Let's play!",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.306
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0041.wav",
+      "duration_seconds": 1.304,
+      "transcript": "Tell me a story.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.154
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0042.wav",
+      "duration_seconds": 1.095,
+      "transcript": "I want to sleep.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.162
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0043.wav",
+      "duration_seconds": 1.653,
+      "transcript": "There's something nice over there.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.148
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0044.wav",
+      "duration_seconds": 1.351,
+      "transcript": "Seen through their eyes.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.134
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0045.wav",
+      "duration_seconds": 2.674,
+      "transcript": "The world is simple and beautiful.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.157
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0046.wav",
+      "duration_seconds": 3.835,
+      "transcript": "Um, I'm already here as your guest.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.166
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0047.wav",
+      "duration_seconds": 4.183,
+      "transcript": "Would it really be appropriate to have you fulfill my requests as well?",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.206
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0048.wav",
+      "duration_seconds": 1.838,
+      "transcript": "Very well then.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.163
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0049.wav",
+      "duration_seconds": 2.349,
+      "transcript": "I do have something I need help with.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.151
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0050.wav",
+      "duration_seconds": 7.481,
+      "transcript": "Lauma said that she would introduce me to the Frost Moon science of today, in the hope that I might integrate into this family.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.268
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0051.wav",
+      "duration_seconds": 2.674,
+      "transcript": "I'm glad she said so, but...",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.184
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0052.wav",
+      "duration_seconds": 1.653,
+      "transcript": "Also a little worried.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.155
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0053.wav",
+      "duration_seconds": 3.069,
+      "transcript": "I rarely interact much with strangers.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.163
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0054.wav",
+      "duration_seconds": 4.044,
+      "transcript": "So I worry that I may not be capable of keeping up the conversation.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.197
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0055.wav",
+      "duration_seconds": 2.837,
+      "transcript": "I do not wish to make them feel uncomfortable.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.166
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0056.wav",
+      "duration_seconds": 1.42,
+      "transcript": "Could you help me?",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.14
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0057.wav",
+      "duration_seconds": 2.628,
+      "transcript": "Simulate situations I might encounter.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.174
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0058.wav",
+      "duration_seconds": 4.067,
+      "transcript": "Ask me questions that the science might ask, and I will answer.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.191
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0059.wav",
+      "duration_seconds": 1.838,
+      "transcript": "If my reply is inappropriate...",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.146
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0060.wav",
+      "duration_seconds": 3.162,
+      "transcript": "I know. This is a rare opportunity.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.159
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0061.wav",
+      "duration_seconds": 3.533,
+      "transcript": "And I wish to get along better with them, so, then...",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.174
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0062.wav",
+      "duration_seconds": 1.049,
+      "transcript": "I will.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.135
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0063.wav",
+      "duration_seconds": 2.001,
+      "transcript": "Hmm? I'll travel, won't I?",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.162
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0064.wav",
+      "duration_seconds": 1.049,
+      "transcript": "That means I'll leave.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.138
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0065.wav",
+      "duration_seconds": 2.488,
+      "transcript": "If your child happens to be a Rhymehorn deer...",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.176
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0066.wav",
+      "duration_seconds": 3.371,
+      "transcript": "Sandrone of the Fatui, and Arlechino too.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.207
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0067.wav",
+      "duration_seconds": 2.396,
+      "transcript": "They are quite curious as to my life here.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.162
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0068.wav",
+      "duration_seconds": 1.513,
+      "transcript": "Huh? They mustn't see?",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.153
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0069.wav",
+      "duration_seconds": 1.351,
+      "transcript": "Would they not approve?",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.164
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0070.wav",
+      "duration_seconds": 1.374,
+      "transcript": "In that case...",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.134
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0071.wav",
+      "duration_seconds": 6.831,
+      "transcript": "I'd like to invite Malaus, Mr. Albedo, and Miss Nicole. Malaus and Mr. Albedo are talented artists.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.297
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0072.wav",
+      "duration_seconds": 2.001,
+      "transcript": "While Miss Nicole is a gifted writer.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.17
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0073.wav",
+      "duration_seconds": 3.998,
+      "transcript": "I'd like them to chronicle the happy lives that the Frost Moon scions lead today.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.21
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0074.wav",
+      "duration_seconds": 2.21,
+      "transcript": "And as for Sandrone and Arlechino,",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.17
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0075.wav",
+      "duration_seconds": 2.999,
+      "transcript": "I shall sneak them in when the opportunity presents itself.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.17
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0076.wav",
+      "duration_seconds": 2.279,
+      "transcript": "And I will not.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.168
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0077.wav",
+      "duration_seconds": 2.512,
+      "transcript": "My answers are not yet good enough, are they?",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.174
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0078.wav",
+      "duration_seconds": 1.931,
+      "transcript": "We should practice more if we have the chance.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.183
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0079.wav",
+      "duration_seconds": 2.442,
+      "transcript": "May you find success in your journey today.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.169
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0080.wav",
+      "duration_seconds": 1.606,
+      "transcript": "So the moon has now hidden.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.145
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0081.wav",
+      "duration_seconds": 2.581,
+      "transcript": "This blessing will stay with you on my behalf.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.163
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_2_0082.wav",
+      "duration_seconds": 2.419,
+      "transcript": "I'll do my best not to sing while you are asleep.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.185
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0001.wav",
+      "duration_seconds": 6.622,
+      "transcript": "I don't sing for anyone in particular.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.156
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0002.wav",
+      "duration_seconds": 3.208,
+      "transcript": "Still, if someone stops to listen...",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.157
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0003.wav",
+      "duration_seconds": 3.394,
+      "transcript": "I hope it provides a moment of peace, all the same.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.173
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0004.wav",
+      "duration_seconds": 12.566,
+      "transcript": "Would you like to go moon-gazing? You can sit in my rocking chair and admire the view. Or, we could go to the moon and gaze down at the fat. Whatever you prefer.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.336
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0005.wav",
+      "duration_seconds": 7.666,
+      "transcript": "I used to take long walks in Silvermoon Hall every day, so don't worry about me, I can keep up.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.274
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0006.wav",
+      "duration_seconds": 1.722,
+      "transcript": "Thank you for watching!",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.164
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0007.wav",
+      "duration_seconds": 4.532,
+      "transcript": "You can call me Columbina, or Kuutar, or Moon Goddess.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.213
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0008.wav",
+      "duration_seconds": 11.219,
+      "transcript": "Whatever you prefer, I'm used to having many names. The Moon's blessing is yours, whenever you might find yourself in need.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.266
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0009.wav",
+      "duration_seconds": 6.807,
+      "transcript": "Taking shelter and listening to the rain cleanse the earth makes me feel safe, like being home.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.208
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0010.wav",
+      "duration_seconds": 5.739,
+      "transcript": "The sky is clear again. We should be able to see the moon tonight.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.176
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0011.wav",
+      "duration_seconds": 12.148,
+      "transcript": "Without lightning to give warning, the sound of thunder is quite startling. I love the snow.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.226
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0012.wav",
+      "duration_seconds": 8.758,
+      "transcript": "It's so beautiful and peaceful. And I can have snowball fights with the kuuhenki. Shall we have one now?",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.248
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0013.wav",
+      "duration_seconds": 5.623,
+      "transcript": "If the wind is too strong to keep your eyes open, give me your hand.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.208
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0014.wav",
+      "duration_seconds": 6.25,
+      "transcript": "I'll guide you. The sand is cool and comfortable to walk on at night.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.236
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0015.wav",
+      "duration_seconds": 2.419,
+      "transcript": "But it gets so hot during the day.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.177
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0016.wav",
+      "duration_seconds": 4.741,
+      "transcript": "Good morning. Have you seen my hair tie?",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.177
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0017.wav",
+      "duration_seconds": 6.018,
+      "transcript": "Hm? My hair looks messy? Which part? Could you brush it for me?",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.209
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0018.wav",
+      "duration_seconds": 11.823,
+      "transcript": "Hmm. The moon hasn't risen yet. I think I'll take a nap with the kuuhenki.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.224
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0019.wav",
+      "duration_seconds": 11.01,
+      "transcript": "Nightfall. Quite an interesting expression, don't you think? It's as if night tumbles in each evening, tripping over the moon.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.293
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0020.wav",
+      "duration_seconds": 12.31,
+      "transcript": "Can't sleep? Hmm... The kuuhenki have that problem too sometimes. When that happens, I usually sing to them or tell them stories.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.258
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0021.wav",
+      "duration_seconds": 1.745,
+      "transcript": "Would you like me to do that for you?",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.151
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0022.wav",
+      "duration_seconds": 1.536,
+      "transcript": "Kuuhenki, Nod-Krai, Silvermoon Hall, Paimon.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.205
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0023.wav",
+      "duration_seconds": 12.984,
+      "transcript": "I'm used to sensing things with kuuvahki. It reveals the truth of things better than seeing does. Still, curiosity does sometimes get the better of me, and I open my eyes to take a peek.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.333
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0024.wav",
+      "duration_seconds": 3.951,
+      "transcript": "That's the nice thing about having an eye mask with holes.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.199
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0025.wav",
+      "duration_seconds": 11.103,
+      "transcript": "I used to think I would forever be a stranger to this land, that the moon was my true home...now.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.271
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0026.wav",
+      "duration_seconds": 5.948,
+      "transcript": "I have an additional place to call home, and both my homes are now closer by.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.216
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0027.wav",
+      "duration_seconds": 2.396,
+      "transcript": "I heard about you long before we met.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.174
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0028.wav",
+      "duration_seconds": 5.136,
+      "transcript": "Back when I was with the Fatui, I remember the other harbingers talking about your deeds.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.211
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0029.wav",
+      "duration_seconds": 4.253,
+      "transcript": "But... you have so many titles, I...",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.169
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0030.wav",
+      "duration_seconds": 12.914,
+      "transcript": "Fell asleep before they even got to your name. Could you give me some tips for traveling? Like, how to talk to people from other nations? Hm?",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.31
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0031.wav",
+      "duration_seconds": 8.108,
+      "transcript": "I should focus more on fire-building skills, hunting techniques, and... transport? Huh.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.222
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0032.wav",
+      "duration_seconds": 3.371,
+      "transcript": "Couldn't I just use kuuvahki for all that?",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.211
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0033.wav",
+      "duration_seconds": 10.987,
+      "transcript": "The three goddesses bestowed their powers upon me, which converged into a force that is both dazzling and gentle. Through it.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.267
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0034.wav",
+      "duration_seconds": 8.502,
+      "transcript": "I can feel their attachment to this place, and I can sense the hopes and wishes they offered to this world in their final moments.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.252
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0035.wav",
+      "duration_seconds": 5.368,
+      "transcript": "I will inherit their moonlight and use it to illuminate the world beneath the moon.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.209
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0036.wav",
+      "duration_seconds": 11.358,
+      "transcript": "The place we all call... home. Back in Svesh, Naya, being third of the Fatui harbingers came with a lot of perks.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.276
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0037.wav",
+      "duration_seconds": 12.101,
+      "transcript": "I didn't need to purchase a ticket for the train, or stand in line for the Korolevsky Troop. Huh. And when I dined at a restaurant, I could get...reimbursed.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.385
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0038.wav",
+      "duration_seconds": 8.549,
+      "transcript": "That was a bit too complicated for me to understand, though, so I just tagged along with Sandrone or Arlecchino instead.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.261
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0039.wav",
+      "duration_seconds": 3.394,
+      "transcript": "The moon is more beautiful than I could have imagined.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.168
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0040.wav",
+      "duration_seconds": 10.314,
+      "transcript": "Blue kuuvahki flowing like an endless ocean. Magnificent jellyfish drifting across the sea. Pink frostfin whales coming from places unknown.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.285
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0041.wav",
+      "duration_seconds": 2.279,
+      "transcript": "Enormous kuuhenki.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.179
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0042.wav",
+      "duration_seconds": 10.453,
+      "transcript": "It's magnificent. Once I've made my home a bit more presentable, I'll invite my friends up to visit.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.225
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0043.wav",
+      "duration_seconds": 10.894,
+      "transcript": "Gaming a beam of moonlight at Lauma's head makes their antlers grow taller, and if you get the angle just right, you can even get them to stab a piece of fruit that's too high to reach.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.341
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0044.wav",
+      "duration_seconds": 9.06,
+      "transcript": "Hm? What then? Oh, um... You get scolded.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.266
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0045.wav",
+      "duration_seconds": 7.875,
+      "transcript": "Oh, we kept in touch until a short while ago. I asked her to recommend some books for me to read to the kuuhenki.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.242
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0046.wav",
+      "duration_seconds": 5.809,
+      "transcript": "She sent a whole lot and even gave me detailed explanations about the inspiration and setting for each one.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.224
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0047.wav",
+      "duration_seconds": 11.451,
+      "transcript": "I asked her when I might be able to read a book she had authored herself, but then I suddenly stopped hearing from her. Perhaps she went off to write one.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.288
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0048.wav",
+      "duration_seconds": 6.204,
+      "transcript": "The Hydrodragon who serves as the eudex of Fontaine.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.186
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0049.wav",
+      "duration_seconds": 8.665,
+      "transcript": "Hmm, another dragon who puts people in prison. I'm not sure I'd want to meet him.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.239
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0050.wav",
+      "duration_seconds": 12.845,
+      "transcript": "If we cross paths during my journey, I'll be sure to say hello. The first time I sang in the gardens of Sepolarni Palace, the Tsaritsa happened to pass by.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.314
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0051.wav",
+      "duration_seconds": 9.826,
+      "transcript": "She stood there, silent and motionless, like a statue with no expression carved onto the face. For a moment,",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.241
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0052.wav",
+      "duration_seconds": 9.71,
+      "transcript": "I felt as if she wanted to say something to me, but she never did. She seals her emotions beneath thick sheets of ice.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.287
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0053.wav",
+      "duration_seconds": 5.344,
+      "transcript": "The outside world sees but one side of who she is, that of the Tsaritsa.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.235
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0054.wav",
+      "duration_seconds": 6.993,
+      "transcript": "If the answers I saw dressed on the moon, perhaps hers lie buried in snow and ice.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.213
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0055.wav",
+      "duration_seconds": 1.536,
+      "transcript": "Nod-Krai.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.163
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0056.wav",
+      "duration_seconds": 12.125,
+      "transcript": "He's quite the opposite of his codename, and that seems to be intentional. Although he's known as the Jester, his tone is stern and serious, and he speaks in confusing riddles.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.312
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0057.wav",
+      "duration_seconds": 6.389,
+      "transcript": "The mask he wears depicts a grin that mocks the world, but he himself never smiles.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.217
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0058.wav",
+      "duration_seconds": 11.01,
+      "transcript": "Many respect him, but just as many fear him. Hmm? Is that too confusing? Well, you see.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.282
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0059.wav",
+      "duration_seconds": 10.778,
+      "transcript": "Creatures accustomed to living in darkness will never choose to get close to the light. It's too dangerous, for light would only lengthen their own shadow.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.272
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0060.wav",
+      "duration_seconds": 6.459,
+      "transcript": "There was a time when the doctor took care of me, even claiming to think of me as his sister.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.242
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0061.wav",
+      "duration_seconds": 7.016,
+      "transcript": "It was only later that I discovered. The closer you are to him, the more freely he uses you.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.225
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0062.wav",
+      "duration_seconds": 4.903,
+      "transcript": "What's a little discomfort among family? We endure for each other, surely.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.194
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0063.wav",
+      "duration_seconds": 7.272,
+      "transcript": "That's how he thought of things, and I could tell he meant it, but I didn't want to have to endure.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.265
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0064.wav",
+      "duration_seconds": 1.885,
+      "transcript": "Expectations like that.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.162
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0065.wav",
+      "duration_seconds": 2.419,
+      "transcript": "They took me back to my first home.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.184
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0066.wav",
+      "duration_seconds": 3.022,
+      "transcript": "And the eyes staring up at me from beneath the altar.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.172
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0067.wav",
+      "duration_seconds": 9.408,
+      "transcript": "So full of greed. The House of the Hearth is home to many children, and it can get quite noisy.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.237
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0068.wav",
+      "duration_seconds": 5.507,
+      "transcript": "The first time I heard them call Arlechino father, I thought it was a rule that had to be followed there.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.242
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0069.wav",
+      "duration_seconds": 4.857,
+      "transcript": "So, the next time she passed by, I used that title as well.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.196
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0070.wav",
+      "duration_seconds": 13.0,
+      "transcript": "That's when I learned just how quiet the house of the hearth could become. I can teach you to talk just like him. All you have to do is combine the words money, that darned Pantolone.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.331
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0071.wav",
+      "duration_seconds": 10.848,
+      "transcript": "And mark my words. Here, I'll show you. Where's the money? Mark my words. I'm going to kill that darn Pantalone. Or, that-",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.258
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0072.wav",
+      "duration_seconds": 3.812,
+      "transcript": "Darn Pandolone is going to cough up the money. Mark my words.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.187
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0073.wav",
+      "duration_seconds": 3.022,
+      "transcript": "See? Isn't that fascinating?",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.192
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0074.wav",
+      "duration_seconds": 12.798,
+      "transcript": "I wonder, does the key on her back ever stop turning? Does it change direction? Does she remove it when she sleeps? How does she roll over?",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.32
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0075.wav",
+      "duration_seconds": 11.707,
+      "transcript": "I've been curious about that key ever since I first met her, but since we weren't close then, it didn't seem right to just go up and touch it, so whenever I had the chance...",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.327
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0076.wav",
+      "duration_seconds": 4.346,
+      "transcript": "I would follow behind her, trying to figure out the pattern of its movement.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.188
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0077.wav",
+      "duration_seconds": 12.473,
+      "transcript": "But one day, she suddenly turned around and demanded to know why I kept following her. After I told her the reason, she said, If you're that curious, why don't I put one on your back?",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.368
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0078.wav",
+      "duration_seconds": 1.861,
+      "transcript": "And you can see for yourself.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.149
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0079.wav",
+      "duration_seconds": 13.0,
+      "transcript": "So I lived with Aki on my back for a few days, and it was quite the challenge. Sandrone doesn't have it easy, so I've looked out for her even more since then.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.32
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0080.wav",
+      "duration_seconds": 12.937,
+      "transcript": "I'm not sure what counts as death for a puppet. All I know is, Sandrone isn't moving, and I can't feel her operating. Her key is just\u2026 stopped.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.315
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0081.wav",
+      "duration_seconds": 10.221,
+      "transcript": "And all because of the technique she used to bring me back. She said she was going to get back at me that one time. How I wish that's all this was.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.299
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0082.wav",
+      "duration_seconds": 2.79,
+      "transcript": "Just an attempt to scare me.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.163
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0083.wav",
+      "duration_seconds": 7.736,
+      "transcript": "In his eyes, everything and everyone has a price tag, and he gets to decide their value.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.23
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0084.wav",
+      "duration_seconds": 5.066,
+      "transcript": "We're all just bargaining chips he can use to expand his ever-increasing empire of wealth.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.221
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0085.wav",
+      "duration_seconds": 11.73,
+      "transcript": "But who would want to visit a boring empire like that? Not me, that's for sure. Hmm... If he saw me now...",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.268
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0086.wav",
+      "duration_seconds": 6.227,
+      "transcript": "I'm sure his smile would hide even more contempt than before. I can almost hear it now.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.221
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0087.wav",
+      "duration_seconds": 8.084,
+      "transcript": "Congratulations, Ms. Columbina. Your value has appreciated.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.185
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0088.wav",
+      "duration_seconds": 10.569,
+      "transcript": "If Metamorphosis ends in one's wings being engulfed in flame, perhaps remaining in the cocoon is how one survives. But...",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.305
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0089.wav",
+      "duration_seconds": 12.914,
+      "transcript": "I doubt Rosalina ever considered making that choice, or perhaps she had determined her own end from the very beginning, whether it was love, hate.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.31
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0090.wav",
+      "duration_seconds": 11.521,
+      "transcript": "For a simple dance, she gave her whole self to her pursuits, and left others to sing her dirge after her departure.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.246
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0091.wav",
+      "duration_seconds": 12.032,
+      "transcript": "I've heard he has a good relationship with his family. They go camping together and have barbecues by the lake. Sandrone says he's the harbinger who lives most like an ordinary person.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.319
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0092.wav",
+      "duration_seconds": 8.247,
+      "transcript": "I don't really understand ordinary people, but that kind of life sounds nice to me.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.197
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0093.wav",
+      "duration_seconds": 4.555,
+      "transcript": "Huh? My story?",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.155
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0094.wav",
+      "duration_seconds": 4.323,
+      "transcript": "Um, that might take quite a while to tell.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.173
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0095.wav",
+      "duration_seconds": 2.883,
+      "transcript": "Oh, you brought tea and snacks?",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.168
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0096.wav",
+      "duration_seconds": 11.753,
+      "transcript": "Well then, I suppose I could share a bit more in return. I used to spend a lot of time learning how to interact with people and go about life in this world.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.299
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0097.wav",
+      "duration_seconds": 12.868,
+      "transcript": "But looking back now, perhaps my experiences with the Frostmoon Scions and the Fatui weren't the best teachers. For a long time, I thought relationships were transactional.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.319
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0098.wav",
+      "duration_seconds": 3.371,
+      "transcript": "Their only purpose being figuring out what you can take.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.185
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0099.wav",
+      "duration_seconds": 4.462,
+      "transcript": "And what it might cost you in return.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.196
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0100.wav",
+      "duration_seconds": 5.205,
+      "transcript": "I love telling stories to the kuuhenki, and I love to sing.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.194
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0101.wav",
+      "duration_seconds": 5.089,
+      "transcript": "There's a blank space in my life that has existed since before I was born.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.218
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0102.wav",
+      "duration_seconds": 12.728,
+      "transcript": "And I shadowed me since. My story was incomplete from the start, so I've learned to use other stories to fill in the gaps. It's like... painting a picture.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.35
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0103.wav",
+      "duration_seconds": 5.461,
+      "transcript": "I sketch the outline with words and color it in with song.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.188
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0104.wav",
+      "duration_seconds": 6.041,
+      "transcript": "On moon prayer night, I received a name that belongs to me.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.181
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0105.wav",
+      "duration_seconds": 11.149,
+      "transcript": "Columbina Hyposylenia, I used to think the name was nothing more than an alias, something separate from oneself. But after that night...",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.266
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0106.wav",
+      "duration_seconds": 12.984,
+      "transcript": "I realized my name is what connects me to this world and the people within it. It is all that is intangible. Their friendship, love, and support manifested for the world to see.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.304
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0107.wav",
+      "duration_seconds": 4.3,
+      "transcript": "I will cherish it forever.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.171
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0108.wav",
+      "duration_seconds": 3.533,
+      "transcript": "My story is like an opera played in reverse.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.17
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0109.wav",
+      "duration_seconds": 12.659,
+      "transcript": "The ending came first, and I was left searching for the wise and wherefores, but if I could go back and do it all over again, I wouldn't change a thing.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.302
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0110.wav",
+      "duration_seconds": 1.861,
+      "transcript": "I quite like it as it is now.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.172
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0111.wav",
+      "duration_seconds": 11.01,
+      "transcript": "Without this journey, I never would have known that being born in Nod-Krai was my own choice. My friends never would have helped me connect with my true family.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.299
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0112.wav",
+      "duration_seconds": 4.81,
+      "transcript": "And you never would have followed Luanitar into Silvermoon Hall that night.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.192
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0113.wav",
+      "duration_seconds": 10.244,
+      "transcript": "My story would have been empty in a very different way, I don't like that version one bit.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.242
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0114.wav",
+      "duration_seconds": 7.225,
+      "transcript": "I like to go up to the moon and watch Devat revolve in silence. It brings me peace.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.258
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0115.wav",
+      "duration_seconds": 12.961,
+      "transcript": "I wish I could take a stroll in Noshitown like a normal person, but I keep getting recognized. Is it my outfit, or the fact that I talk to the kuuhenki in town?",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.356
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0116.wav",
+      "duration_seconds": 3.301,
+      "transcript": "Do normal people not do that?",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.163
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0117.wav",
+      "duration_seconds": 12.937,
+      "transcript": "Fresh fruit and vegetables paired with fragrant bread. Hmm? Oh, well, I suppose it is a bit plain, but...",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.286
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0118.wav",
+      "duration_seconds": 11.103,
+      "transcript": "I'm used to it. It's what the Frostmoon Scions gave me when I was first born in Nod-Krai. The little animals often shared their forged berries with me too.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.343
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0119.wav",
+      "duration_seconds": 2.883,
+      "transcript": "I prefer food in its most natural state.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.166
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0120.wav",
+      "duration_seconds": 3.185,
+      "transcript": "It allows you to get a glimpse of the world as it's meant to be.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.193
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0121.wav",
+      "duration_seconds": 3.487,
+      "transcript": "Firewater and other strong spirits.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.173
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0122.wav",
+      "duration_seconds": 2.976,
+      "transcript": "Snazhinaya has a lot of drinks like that.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.176
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0123.wav",
+      "duration_seconds": 11.196,
+      "transcript": "I was there for a long time, but... I never got used to them. The world starts to spin, and you feel like your insides are on fire.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.296
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0124.wav",
+      "duration_seconds": 3.301,
+      "transcript": "I just don't understand why people enjoy that feeling.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.173
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0125.wav",
+      "duration_seconds": 7.458,
+      "transcript": "Unless... do they want to float up to the moon too?",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.18
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0126.wav",
+      "duration_seconds": 12.566,
+      "transcript": "More, please? Hm? Oh, was that all? I'll have to remember to save some next time.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.228
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0127.wav",
+      "duration_seconds": 1.397,
+      "transcript": "It's quite pleasant.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.136
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0128.wav",
+      "duration_seconds": 3.951,
+      "transcript": "I'll savor it beneath the moonlight.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.166
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0129.wav",
+      "duration_seconds": 6.598,
+      "transcript": "Oh, whenever Sandrone was mad at me, she'd give me things like this too.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.213
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0130.wav",
+      "duration_seconds": 7.202,
+      "transcript": "Your birthday is on the same day every year? Wow, that's easy to remember.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.227
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0131.wav",
+      "duration_seconds": 6.738,
+      "transcript": "Moon prayer night is held at different times each year, so I can only estimate my birthday by sensing the moon.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.279
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0132.wav",
+      "duration_seconds": 10.592,
+      "transcript": "A birthday is such a joyous occasion, isn't it? Everyone gathers to dance while people make delicious offerings to give you. Huh?",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.271
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0133.wav",
+      "duration_seconds": 2.605,
+      "transcript": "Regular people's birthdays aren't like that.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.168
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0134.wav",
+      "duration_seconds": 3.905,
+      "transcript": "Gifts, Cake, and Friends?",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.152
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0135.wav",
+      "duration_seconds": 5.461,
+      "transcript": "Oh, that works too. Let's invite your friends to celebrate.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.198
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0136.wav",
+      "duration_seconds": 6.784,
+      "transcript": "I can sing you a song, and we can even ask Malos to paint a picture for you.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.225
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0137.wav",
+      "duration_seconds": 4.578,
+      "transcript": "By the Eternal Moon, the tides shall surge.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.161
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0138.wav",
+      "duration_seconds": 1.467,
+      "transcript": "Vroom, vroom, vroom, vroom, vroom.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.182
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0139.wav",
+      "duration_seconds": 3.626,
+      "transcript": "By the Frost Moon, the night shall be illuminated.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.164
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0140.wav",
+      "duration_seconds": 6.807,
+      "transcript": "By the iridescent moon, darkness shall be cast deeper into the shadows.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.225
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0141.wav",
+      "duration_seconds": 10.267,
+      "transcript": "I now hold the threads of fate in my hands. From now on, the new moon shall watch over and illuminate the world below.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.238
+    },
+    {
+      "relative_file": "wavs/columbina_voicelines_0142.wav",
+      "duration_seconds": 3.231,
+      "transcript": "Nod-Krai.",
+      "language_probability": 1.0,
+      "elapsed_seconds": 0.175
+    }
+  ]
+}

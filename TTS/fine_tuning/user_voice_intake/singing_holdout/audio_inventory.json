@@ -1,0 +1,90 @@
+{
+  "source": "C:\\Users\\alanl\\OneDrive\\Documents\\Columbina\\TTS\\fine_tuning\\user_voice_intake\\singing_holdout\\wavs",
+  "recursive": true,
+  "file_count": 11,
+  "total_seconds": 97.447,
+  "total_minutes": 1.624,
+  "readiness": "not_enough_for_finetune",
+  "ready_segment_count": 7,
+  "long_file_count": 0,
+  "recommendation": "Collect at least 30 minutes of clean, single-speaker Columbina audio before LoRA fine-tuning.",
+  "files": [
+    {
+      "path": "C:\\Users\\alanl\\OneDrive\\Documents\\Columbina\\TTS\\fine_tuning\\user_voice_intake\\singing_holdout\\wavs\\columbina_singing_0001.wav",
+      "duration_seconds": 5.252,
+      "sample_rate": 22050,
+      "channels": 1,
+      "warning": null
+    },
+    {
+      "path": "C:\\Users\\alanl\\OneDrive\\Documents\\Columbina\\TTS\\fine_tuning\\user_voice_intake\\singing_holdout\\wavs\\columbina_singing_0002.wav",
+      "duration_seconds": 5.066,
+      "sample_rate": 22050,
+      "channels": 1,
+      "warning": null
+    },
+    {
+      "path": "C:\\Users\\alanl\\OneDrive\\Documents\\Columbina\\TTS\\fine_tuning\\user_voice_intake\\singing_holdout\\wavs\\columbina_singing_0003.wav",
+      "duration_seconds": 5.182,
+      "sample_rate": 22050,
+      "channels": 1,
+      "warning": null
+    },
+    {
+      "path": "C:\\Users\\alanl\\OneDrive\\Documents\\Columbina\\TTS\\fine_tuning\\user_voice_intake\\singing_holdout\\wavs\\columbina_singing_0004.wav",
+      "duration_seconds": 16.049,
+      "sample_rate": 22050,
+      "channels": 1,
+      "warning": null
+    },
+    {
+      "path": "C:\\Users\\alanl\\OneDrive\\Documents\\Columbina\\TTS\\fine_tuning\\user_voice_intake\\singing_holdout\\wavs\\columbina_singing_0005.wav",
+      "duration_seconds": 12.171,
+      "sample_rate": 22050,
+      "channels": 1,
+      "warning": null
+    },
+    {
+      "path": "C:\\Users\\alanl\\OneDrive\\Documents\\Columbina\\TTS\\fine_tuning\\user_voice_intake\\singing_holdout\\wavs\\columbina_singing_0006.wav",
+      "duration_seconds": 10.94,
+      "sample_rate": 22050,
+      "channels": 1,
+      "warning": null
+    },
+    {
+      "path": "C:\\Users\\alanl\\OneDrive\\Documents\\Columbina\\TTS\\fine_tuning\\user_voice_intake\\singing_holdout\\wavs\\columbina_singing_0007.wav",
+      "duration_seconds": 5.786,
+      "sample_rate": 22050,
+      "channels": 1,
+      "warning": null
+    },
+    {
+      "path": "C:\\Users\\alanl\\OneDrive\\Documents\\Columbina\\TTS\\fine_tuning\\user_voice_intake\\singing_holdout\\wavs\\columbina_singing_0008.wav",
+      "duration_seconds": 4.416,
+      "sample_rate": 22050,
+      "channels": 1,
+      "warning": null
+    },
+    {
+      "path": "C:\\Users\\alanl\\OneDrive\\Documents\\Columbina\\TTS\\fine_tuning\\user_voice_intake\\singing_holdout\\wavs\\columbina_singing_0009.wav",
+      "duration_seconds": 18.0,
+      "sample_rate": 22050,
+      "channels": 1,
+      "warning": null
+    },
+    {
+      "path": "C:\\Users\\alanl\\OneDrive\\Documents\\Columbina\\TTS\\fine_tuning\\user_voice_intake\\singing_holdout\\wavs\\columbina_singing_0010.wav",
+      "duration_seconds": 5.897,
+      "sample_rate": 22050,
+      "channels": 1,
+      "warning": null
+    },
+    {
+      "path": "C:\\Users\\alanl\\OneDrive\\Documents\\Columbina\\TTS\\fine_tuning\\user_voice_intake\\singing_holdout\\wavs\\columbina_singing_0011.wav",
+      "duration_seconds": 8.688,
+      "sample_rate": 22050,
+      "channels": 1,
+      "warning": null
+    }
+  ]
+}

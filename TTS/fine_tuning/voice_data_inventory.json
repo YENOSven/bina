@@ -1,0 +1,12 @@
+{
+  "source": "C:\\Users\\alanl\\OneDrive\\Documents\\Columbina\\TTS\\fine_tuning\\raw_audio",
+  "recursive": true,
+  "file_count": 0,
+  "total_seconds": 0.0,
+  "total_minutes": 0.0,
+  "readiness": "not_enough_for_finetune",
+  "ready_segment_count": 0,
+  "long_file_count": 0,
+  "recommendation": "Collect at least 30 minutes of clean, single-speaker Columbina audio before LoRA fine-tuning.",
+  "files": []
+}

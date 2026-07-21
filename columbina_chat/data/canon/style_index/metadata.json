@@ -1,0 +1,6 @@
+{
+  "signature": "c69aff11d5702dd467d8b82a08033e9e0d3ddb073b786b6ae7cf0e4877f18416",
+  "model": "BAAI/bge-small-en-v1.5",
+  "record_count": 246,
+  "dimensions": 384
+}

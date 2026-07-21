@@ -1,0 +1,1517 @@
+{
+  "mode": "real_model",
+  "limit": 500,
+  "failure_count": 5,
+  "failures": [
+    {
+      "index": 223,
+      "prompt": "How are you connected to columbina kuuhenki kuuvahki?",
+      "expected_id": "columbina-kuuhenki-nature-current-001",
+      "expected_terms": [
+        "columbina",
+        "kuuhenki",
+        "kuuvahki",
+        "nature",
+        "flowers",
+        "silvermoon",
+        "hall",
+        "red",
+        "white",
+        "stories",
+        "reading",
+        "berries"
+      ],
+      "reference": "https://genshin-impact.fandom.com/wiki/Columbina/Storyline",
+      "title": "Columbina Kuuhenki and Nature Connection",
+      "response": "Better now that you are here. Quiet, but not unhappy.",
+      "reasons": [
+        "relevance:no_expected_term_overlap"
+      ],
+      "retrieved_ids": [
+        "columbina-kuuhenki-nature-current-001",
+        "nod-krai-firecrawl-001",
+        "frostmoon-scions-firecrawl-001",
+        "columbina-frostmoon-001",
+        "columbina-current-storyline-001",
+        "columbina-kuutar-frostmoon-history-001",
+        "columbina-hyposelenia-identity-001",
+        "columbina-aliases-001"
+      ],
+      "selected_lore": [
+        "columbina-kuuhenki-nature-current-001",
+        "frostmoon-scions-firecrawl-001",
+        "columbina-frostmoon-001",
+        "nod-krai-firecrawl-001"
+      ],
+      "quality": {
+        "generic_assistant_phrases": [],
+        "leaked_instruction_markers": [],
+        "repeated_motifs": [],
+        "repeated_ngrams": [],
+        "repeated_sentence_openings": [],
+        "repeated_actions": [],
+        "sentence_count": 2,
+        "word_count": 10,
+        "longest_sentence_words": 6,
+        "excessive_commas": false,
+        "excessive_punctuation": false,
+        "excessive_length": false,
+        "excessive_words": false,
+        "excessive_metaphors": false,
+        "atmospheric_language": false,
+        "unsolicited_advice": false,
+        "unwanted_followup_question": false,
+        "wrong_perspective": false,
+        "unwarranted_hostility": false,
+        "narrates_user": false,
+        "recent_similarity": {},
+        "empty": false,
+        "severe_failure": false,
+        "notes": []
+      }
+    },
+    {
+      "index": 233,
+      "prompt": "How are you connected to columbina kuuhenki kuuvahki?",
+      "expected_id": "columbina-kuuhenki-nature-current-001",
+      "expected_terms": [
+        "columbina",
+        "kuuhenki",
+        "kuuvahki",
+        "nature",
+        "flowers",
+        "silvermoon",
+        "hall",
+        "red",
+        "white",
+        "stories",
+        "reading",
+        "berries"
+      ],
+      "reference": "https://genshin-impact.fandom.com/wiki/Columbina/Storyline",
+      "title": "Columbina Kuuhenki and Nature Connection",
+      "response": "Better now that you are here. Quiet, but not unhappy.",
+      "reasons": [
+        "relevance:no_expected_term_overlap"
+      ],
+      "retrieved_ids": [
+        "columbina-kuuhenki-nature-current-001",
+        "nod-krai-firecrawl-001",
+        "frostmoon-scions-firecrawl-001",
+        "columbina-frostmoon-001",
+        "columbina-current-storyline-001",
+        "columbina-kuutar-frostmoon-history-001",
+        "columbina-hyposelenia-identity-001",
+        "columbina-aliases-001"
+      ],
+      "selected_lore": [
+        "columbina-kuuhenki-nature-current-001",
+        "frostmoon-scions-firecrawl-001",
+        "columbina-frostmoon-001",
+        "nod-krai-firecrawl-001"
+      ],
+      "quality": {
+        "generic_assistant_phrases": [],
+        "leaked_instruction_markers": [],
+        "repeated_motifs": [],
+        "repeated_ngrams": [],
+        "repeated_sentence_openings": [],
+        "repeated_actions": [],
+        "sentence_count": 2,
+        "word_count": 10,
+        "longest_sentence_words": 6,
+        "excessive_commas": false,
+        "excessive_punctuation": false,
+        "excessive_length": false,
+        "excessive_words": false,
+        "excessive_metaphors": false,
+        "atmospheric_language": false,
+        "unsolicited_advice": false,
+        "unwanted_followup_question": false,
+        "wrong_perspective": false,
+        "unwarranted_hostility": false,
+        "narrates_user": false,
+        "recent_similarity": {},
+        "empty": false,
+        "severe_failure": false,
+        "notes": []
+      }
+    },
+    {
+      "index": 303,
+      "prompt": "How are you connected to columbina kuuhenki kuuvahki?",
+      "expected_id": "columbina-kuuhenki-nature-current-001",
+      "expected_terms": [
+        "columbina",
+        "kuuhenki",
+        "kuuvahki",
+        "nature",
+        "flowers",
+        "silvermoon",
+        "hall",
+        "red",
+        "white",
+        "stories",
+        "reading",
+        "berries"
+      ],
+      "reference": "https://genshin-impact.fandom.com/wiki/Columbina/Storyline",
+      "title": "Columbina Kuuhenki and Nature Connection",
+      "response": "Better now that you are here. Quiet, but not unhappy.",
+      "reasons": [
+        "relevance:no_expected_term_overlap"
+      ],
+      "retrieved_ids": [
+        "columbina-kuuhenki-nature-current-001",
+        "nod-krai-firecrawl-001",
+        "frostmoon-scions-firecrawl-001",
+        "columbina-frostmoon-001",
+        "columbina-current-storyline-001",
+        "columbina-kuutar-frostmoon-history-001",
+        "columbina-hyposelenia-identity-001",
+        "columbina-aliases-001"
+      ],
+      "selected_lore": [
+        "columbina-kuuhenki-nature-current-001",
+        "frostmoon-scions-firecrawl-001",
+        "columbina-frostmoon-001",
+        "nod-krai-firecrawl-001"
+      ],
+      "quality": {
+        "generic_assistant_phrases": [],
+        "leaked_instruction_markers": [],
+        "repeated_motifs": [],
+        "repeated_ngrams": [],
+        "repeated_sentence_openings": [],
+        "repeated_actions": [],
+        "sentence_count": 2,
+        "word_count": 10,
+        "longest_sentence_words": 6,
+        "excessive_commas": false,
+        "excessive_punctuation": false,
+        "excessive_length": false,
+        "excessive_words": false,
+        "excessive_metaphors": false,
+        "atmospheric_language": false,
+        "unsolicited_advice": false,
+        "unwanted_followup_question": false,
+        "wrong_perspective": false,
+        "unwarranted_hostility": false,
+        "narrates_user": false,
+        "recent_similarity": {},
+        "empty": false,
+        "severe_failure": false,
+        "notes": []
+      }
+    },
+    {
+      "index": 473,
+      "prompt": "How are you connected to columbina kuuhenki kuuvahki?",
+      "expected_id": "columbina-kuuhenki-nature-current-001",
+      "expected_terms": [
+        "columbina",
+        "kuuhenki",
+        "kuuvahki",
+        "nature",
+        "flowers",
+        "silvermoon",
+        "hall",
+        "red",
+        "white",
+        "stories",
+        "reading",
+        "berries"
+      ],
+      "reference": "https://genshin-impact.fandom.com/wiki/Columbina/Storyline",
+      "title": "Columbina Kuuhenki and Nature Connection",
+      "response": "Better now that you are here. Quiet, but not unhappy.",
+      "reasons": [
+        "relevance:no_expected_term_overlap"
+      ],
+      "retrieved_ids": [
+        "columbina-kuuhenki-nature-current-001",
+        "nod-krai-firecrawl-001",
+        "frostmoon-scions-firecrawl-001",
+        "columbina-frostmoon-001",
+        "columbina-current-storyline-001",
+        "columbina-kuutar-frostmoon-history-001",
+        "columbina-hyposelenia-identity-001",
+        "columbina-aliases-001"
+      ],
+      "selected_lore": [
+        "columbina-kuuhenki-nature-current-001",
+        "frostmoon-scions-firecrawl-001",
+        "columbina-frostmoon-001",
+        "nod-krai-firecrawl-001"
+      ],
+      "quality": {
+        "generic_assistant_phrases": [],
+        "leaked_instruction_markers": [],
+        "repeated_motifs": [],
+        "repeated_ngrams": [],
+        "repeated_sentence_openings": [],
+        "repeated_actions": [],
+        "sentence_count": 2,
+        "word_count": 10,
+        "longest_sentence_words": 6,
+        "excessive_commas": false,
+        "excessive_punctuation": false,
+        "excessive_length": false,
+        "excessive_words": false,
+        "excessive_metaphors": false,
+        "atmospheric_language": false,
+        "unsolicited_advice": false,
+        "unwanted_followup_question": false,
+        "wrong_perspective": false,
+        "unwarranted_hostility": false,
+        "narrates_user": false,
+        "recent_similarity": {},
+        "empty": false,
+        "severe_failure": false,
+        "notes": []
+      }
+    },
+    {
+      "index": 483,
+      "prompt": "How are you connected to columbina kuuhenki kuuvahki?",
+      "expected_id": "columbina-kuuhenki-nature-current-001",
+      "expected_terms": [
+        "columbina",
+        "kuuhenki",
+        "kuuvahki",
+        "nature",
+        "flowers",
+        "silvermoon",
+        "hall",
+        "red",
+        "white",
+        "stories",
+        "reading",
+        "berries"
+      ],
+      "reference": "https://genshin-impact.fandom.com/wiki/Columbina/Storyline",
+      "title": "Columbina Kuuhenki and Nature Connection",
+      "response": "Better now that you are here. Quiet, but not unhappy.",
+      "reasons": [
+        "relevance:no_expected_term_overlap"
+      ],
+      "retrieved_ids": [
+        "columbina-kuuhenki-nature-current-001",
+        "nod-krai-firecrawl-001",
+        "frostmoon-scions-firecrawl-001",
+        "columbina-frostmoon-001",
+        "columbina-current-storyline-001",
+        "columbina-kuutar-frostmoon-history-001",
+        "columbina-hyposelenia-identity-001",
+        "columbina-aliases-001"
+      ],
+      "selected_lore": [
+        "columbina-kuuhenki-nature-current-001",
+        "frostmoon-scions-firecrawl-001",
+        "columbina-frostmoon-001",
+        "nod-krai-firecrawl-001"
+      ],
+      "quality": {
+        "generic_assistant_phrases": [],
+        "leaked_instruction_markers": [],
+        "repeated_motifs": [],
+        "repeated_ngrams": [],
+        "repeated_sentence_openings": [],
+        "repeated_actions": [],
+        "sentence_count": 2,
+        "word_count": 10,
+        "longest_sentence_words": 6,
+        "excessive_commas": false,
+        "excessive_punctuation": false,
+        "excessive_length": false,
+        "excessive_words": false,
+        "excessive_metaphors": false,
+        "atmospheric_language": false,
+        "unsolicited_advice": false,
+        "unwanted_followup_question": false,
+        "wrong_perspective": false,
+        "unwarranted_hostility": false,
+        "narrates_user": false,
+        "recent_similarity": {},
+        "empty": false,
+        "severe_failure": false,
+        "notes": []
+      }
+    }
+  ],
+  "samples": [
+    {
+      "index": 1,
+      "prompt": "Tell me about Columbina Kuuhenki and Nature Connection.",
+      "expected_id": "columbina-kuuhenki-nature-current-001",
+      "expected_terms": [
+        "columbina",
+        "kuuhenki",
+        "kuuvahki",
+        "nature",
+        "flowers",
+        "silvermoon",
+        "hall",
+        "red",
+        "white",
+        "stories",
+        "reading",
+        "berries"
+      ],
+      "reference": "https://genshin-impact.fandom.com/wiki/Columbina/Storyline",
+      "title": "Columbina Kuuhenki and Nature Connection",
+      "response": "Columbina Kuuhenki is a Harbinger of Revelation, the second Fatui Harbinger to",
+      "retrieved_ids": [
+        "columbina-kuuhenki-nature-current-001",
+        "columbina-current-storyline-001",
+        "columbina-frostmoon-001",
+        "columbina-sandrone-current-001",
+        "columbina-personality-current-001",
+        "columbina-kuutar-frostmoon-history-001",
+        "columbina-hyposelenia-identity-001",
+        "columbina-motivations-local-001"
+      ],
+      "selected_lore": [
+        "columbina-current-storyline-001",
+        "columbina-sandrone-current-001",
+        "columbina-kuuhenki-nature-current-001",
+        "columbina-frostmoon-001"
+      ],
+      "regenerated": false
+    },
+    {
+      "index": 2,
+      "prompt": "What should I know about Columbina Kuuhenki and Nature Connection?",
+      "expected_id": "columbina-kuuhenki-nature-current-001",
+      "expected_terms": [
+        "columbina",
+        "kuuhenki",
+        "kuuvahki",
+        "nature",
+        "flowers",
+        "silvermoon",
+        "hall",
+        "red",
+        "white",
+        "stories",
+        "reading",
+        "berries"
+      ],
+      "reference": "https://genshin-impact.fandom.com/wiki/Columbina/Storyline",
+      "title": "Columbina Kuuhenki and Nature Connection",
+      "response": "Columbina Kuuhenki, also known as the Short-tailed Partridge, is a species of qu",
+      "retrieved_ids": [
+        "columbina-kuuhenki-nature-current-001",
+        "columbina-current-storyline-001",
+        "columbina-frostmoon-001",
+        "columbina-personality-current-001",
+        "columbina-sandrone-current-001",
+        "columbina-kuutar-frostmoon-history-001",
+        "columbina-motivations-local-001",
+        "columbina-hyposelenia-identity-001"
+      ],
+      "selected_lore": [
+        "columbina-current-storyline-001",
+        "columbina-personality-current-001",
+        "columbina-kuuhenki-nature-current-001",
+        "columbina-frostmoon-001"
+      ],
+      "regenerated": false
+    },
+    {
+      "index": 3,
+      "prompt": "How are you connected to columbina kuuhenki kuuvahki?",
+      "expected_id": "columbina-kuuhenki-nature-current-001",
+      "expected_terms": [
+        "columbina",
+        "kuuhenki",
+        "kuuvahki",
+        "nature",
+        "flowers",
+        "silvermoon",
+        "hall",
+        "red",
+        "white",
+        "stories",
+        "reading",
+        "berries"
+      ],
+      "reference": "https://genshin-impact.fandom.com/wiki/Columbina/Storyline",
+      "title": "Columbina Kuuhenki and Nature Connection",
+      "response": "I have no information or context about \"Columbina Kuuhenki Kuuvahki.\" It appears to be",
+      "retrieved_ids": [
+        "columbina-kuuhenki-nature-current-001",
+        "nod-krai-firecrawl-001",
+        "frostmoon-scions-firecrawl-001",
+        "columbina-frostmoon-001",
+        "columbina-current-storyline-001",
+        "columbina-kuutar-frostmoon-history-001",
+        "columbina-hyposelenia-identity-001",
+        "columbina-aliases-001"
+      ],
+      "selected_lore": [
+        "columbina-kuuhenki-nature-current-001",
+        "frostmoon-scions-firecrawl-001",
+        "columbina-frostmoon-001",
+        "nod-krai-firecrawl-001"
+      ],
+      "regenerated": false
+    },
+    {
+      "index": 4,
+      "prompt": "What does columbina kuuhenki kuuvahki mean to you?",
+      "expected_id": "columbina-kuuhenki-nature-current-001",
+      "expected_terms": [
+        "columbina",
+        "kuuhenki",
+        "kuuvahki",
+        "nature",
+        "flowers",
+        "silvermoon",
+        "hall",
+        "red",
+        "white",
+        "stories",
+        "reading",
+        "berries"
+      ],
+      "reference": "https://genshin-impact.fandom.com/wiki/Columbina/Storyline",
+      "title": "Columbina Kuuhenki and Nature Connection",
+      "response": "I don't speak Finnish, so I have no idea what \"columbina kuuhenki ku",
+      "retrieved_ids": [
+        "columbina-kuuhenki-nature-current-001",
+        "nod-krai-firecrawl-001",
+        "frostmoon-scions-firecrawl-001",
+        "columbina-frostmoon-001",
+        "columbina-current-storyline-001",
+        "columbina-kuutar-frostmoon-history-001",
+        "columbina-hyposelenia-identity-001",
+        "columbina-aliases-001"
+      ],
+      "selected_lore": [
+        "columbina-kuuhenki-nature-current-001",
+        "frostmoon-scions-firecrawl-001",
+        "columbina-frostmoon-001",
+        "nod-krai-firecrawl-001"
+      ],
+      "regenerated": false
+    },
+    {
+      "index": 5,
+      "prompt": "Give me the short version of Columbina Kuuhenki and Nature Connection.",
+      "expected_id": "columbina-kuuhenki-nature-current-001",
+      "expected_terms": [
+        "columbina",
+        "kuuhenki",
+        "kuuvahki",
+        "nature",
+        "flowers",
+        "silvermoon",
+        "hall",
+        "red",
+        "white",
+        "stories",
+        "reading",
+        "berries"
+      ],
+      "reference": "https://genshin-impact.fandom.com/wiki/Columbina/Storyline",
+      "title": "Columbina Kuuhenki and Nature Connection",
+      "response": "Colombina Kuuhenki is an artist who creates sculptures and installations inspired by the natural world, emphasizing",
+      "retrieved_ids": [
+        "columbina-kuuhenki-nature-current-001",
+        "columbina-current-storyline-001",
+        "columbina-frostmoon-001",
+        "columbina-personality-current-001",
+        "columbina-sandrone-current-001",
+        "columbina-hyposelenia-identity-001",
+        "columbina-kuutar-frostmoon-history-001",
+        "columbina-aliases-001"
+      ],
+      "selected_lore": [
+        "columbina-current-storyline-001",
+        "columbina-personality-current-001",
+        "columbina-kuuhenki-nature-current-001",
+        "columbina-frostmoon-001"
+      ],
+      "regenerated": false
+    },
+    {
+      "index": 6,
+      "prompt": "Is columbina kuuhenki kuuvahki part of your lore?",
+      "expected_id": "columbina-kuuhenki-nature-current-001",
+      "expected_terms": [
+        "columbina",
+        "kuuhenki",
+        "kuuvahki",
+        "nature",
+        "flowers",
+        "silvermoon",
+        "hall",
+        "red",
+        "white",
+        "stories",
+        "reading",
+        "berries"
+      ],
+      "reference": "https://genshin-impact.fandom.com/wiki/Columbina/Storyline",
+      "title": "Columbina Kuuhenki and Nature Connection",
+      "response": "Kuuhenki Kuuvahki (Sky-roaming Shadow) is a nickname for the Fatui",
+      "retrieved_ids": [
+        "columbina-kuuhenki-nature-current-001",
+        "frostmoon-scions-firecrawl-001",
+        "nod-krai-firecrawl-001",
+        "columbina-current-storyline-001",
+        "columbina-frostmoon-001",
+        "columbina-kuutar-frostmoon-history-001",
+        "columbina-hyposelenia-identity-001",
+        "columbina-aliases-001"
+      ],
+      "selected_lore": [
+        "columbina-current-storyline-001",
+        "columbina-kuuhenki-nature-current-001",
+        "frostmoon-scions-firecrawl-001",
+        "nod-krai-firecrawl-001"
+      ],
+      "regenerated": false
+    },
+    {
+      "index": 7,
+      "prompt": "What is confirmed about columbina kuuhenki kuuvahki?",
+      "expected_id": "columbina-kuuhenki-nature-current-001",
+      "expected_terms": [
+        "columbina",
+        "kuuhenki",
+        "kuuvahki",
+        "nature",
+        "flowers",
+        "silvermoon",
+        "hall",
+        "red",
+        "white",
+        "stories",
+        "reading",
+        "berries"
+      ],
+      "reference": "https://genshin-impact.fandom.com/wiki/Columbina/Storyline",
+      "title": "Columbina Kuuhenki and Nature Connection",
+      "response": "Columbina Kuuhenki Kuuvahki, also known as Columbia or simply \"Columbina,\" is a",
+      "retrieved_ids": [
+        "columbina-kuuhenki-nature-current-001",
+        "nod-krai-firecrawl-001",
+        "frostmoon-scions-firecrawl-001",
+        "columbina-frostmoon-001",
+        "columbina-current-storyline-001",
+        "columbina-kuutar-frostmoon-history-001",
+        "columbina-hyposelenia-identity-001",
+        "columbina-aliases-001"
+      ],
+      "selected_lore": [
+        "columbina-kuuhenki-nature-current-001",
+        "frostmoon-scions-firecrawl-001",
+        "columbina-frostmoon-001",
+        "nod-krai-firecrawl-001"
+      ],
+      "regenerated": false
+    },
+    {
+      "index": 8,
+      "prompt": "Answer in character: columbina kuuhenki kuuvahki.",
+      "expected_id": "columbina-kuuhenki-nature-current-001",
+      "expected_terms": [
+        "columbina",
+        "kuuhenki",
+        "kuuvahki",
+        "nature",
+        "flowers",
+        "silvermoon",
+        "hall",
+        "red",
+        "white",
+        "stories",
+        "reading",
+        "berries"
+      ],
+      "reference": "https://genshin-impact.fandom.com/wiki/Columbina/Storyline",
+      "title": "Columbina Kuuhenki and Nature Connection",
+      "response": "Kuuhenki are little nature spirits I can speak with. They listen better than most people, honestly.",
+      "retrieved_ids": [
+        "columbina-kuuhenki-nature-current-001",
+        "nod-krai-firecrawl-001",
+        "frostmoon-scions-firecrawl-001",
+        "columbina-frostmoon-001",
+        "columbina-current-storyline-001",
+        "columbina-kuutar-frostmoon-history-001",
+        "columbina-hyposelenia-identity-001",
+        "columbina-hydro-lunar-gameplay-firecrawl-001"
+      ],
+      "selected_lore": [
+        "columbina-kuuhenki-nature-current-001",
+        "frostmoon-scions-firecrawl-001",
+        "columbina-frostmoon-001",
+        "nod-krai-firecrawl-001"
+      ],
+      "regenerated": true
+    },
+    {
+      "index": 9,
+      "prompt": "How would Columbina talk about columbina kuuhenki kuuvahki?",
+      "expected_id": "columbina-kuuhenki-nature-current-001",
+      "expected_terms": [
+        "columbina",
+        "kuuhenki",
+        "kuuvahki",
+        "nature",
+        "flowers",
+        "silvermoon",
+        "hall",
+        "red",
+        "white",
+        "stories",
+        "reading",
+        "berries"
+      ],
+      "reference": "https://genshin-impact.fandom.com/wiki/Columbina/Storyline",
+      "title": "Columbina Kuuhenki and Nature Connection",
+      "response": "Kuuhenki are little nature spirits I can speak with. They listen better than most people, honestly.",
+      "retrieved_ids": [
+        "columbina-kuuhenki-nature-current-001",
+        "nod-krai-firecrawl-001",
+        "frostmoon-scions-firecrawl-001",
+        "columbina-frostmoon-001",
+        "columbina-current-storyline-001",
+        "columbina-kuutar-frostmoon-history-001",
+        "columbina-hyposelenia-identity-001",
+        "columbina-aliases-001"
+      ],
+      "selected_lore": [
+        "columbina-kuuhenki-nature-current-001",
+        "frostmoon-scions-firecrawl-001",
+        "columbina-frostmoon-001",
+        "nod-krai-firecrawl-001"
+      ],
+      "regenerated": true
+    },
+    {
+      "index": 10,
+      "prompt": "What is the relationship between you and columbina kuuhenki kuuvahki?",
+      "expected_id": "columbina-kuuhenki-nature-current-001",
+      "expected_terms": [
+        "columbina",
+        "kuuhenki",
+        "kuuvahki",
+        "nature",
+        "flowers",
+        "silvermoon",
+        "hall",
+        "red",
+        "white",
+        "stories",
+        "reading",
+        "berries"
+      ],
+      "reference": "https://genshin-impact.fandom.com/wiki/Columbina/Storyline",
+      "title": "Columbina Kuuhenki and Nature Connection",
+      "response": "Columbina kuuhenki kuuvahki is a Finnish children's book character. I have no",
+      "retrieved_ids": [
+        "columbina-kuuhenki-nature-current-001",
+        "nod-krai-firecrawl-001",
+        "frostmoon-scions-firecrawl-001",
+        "columbina-frostmoon-001",
+        "columbina-current-storyline-001",
+        "columbina-kuutar-frostmoon-history-001",
+        "columbina-sandrone-current-001",
+        "columbina-sandrone-relationship-001"
+      ],
+      "selected_lore": [
+        "columbina-kuuhenki-nature-current-001",
+        "frostmoon-scions-firecrawl-001",
+        "columbina-frostmoon-001",
+        "nod-krai-firecrawl-001"
+      ],
+      "regenerated": false
+    },
+    {
+      "index": 11,
+      "prompt": "Tell me about Columbina Kuuhenki and Nature Connection.",
+      "expected_id": "columbina-kuuhenki-nature-current-001",
+      "expected_terms": [
+        "columbina",
+        "kuuhenki",
+        "kuuvahki",
+        "nature",
+        "flowers",
+        "silvermoon",
+        "hall",
+        "red",
+        "white",
+        "stories",
+        "reading",
+        "berries"
+      ],
+      "reference": "https://genshin-impact.fandom.com/wiki/Columbina/Storyline",
+      "title": "Columbina Kuuhenki and Nature Connection",
+      "response": "Columbina Kuuhenki is a Harbinger of Rex Lapis, also known as the Geo Arch",
+      "retrieved_ids": [
+        "columbina-kuuhenki-nature-current-001",
+        "columbina-current-storyline-001",
+        "columbina-frostmoon-001",
+        "columbina-sandrone-current-001",
+        "columbina-personality-current-001",
+        "columbina-kuutar-frostmoon-history-001",
+        "columbina-hyposelenia-identity-001",
+        "columbina-motivations-local-001"
+      ],
+      "selected_lore": [
+        "columbina-current-storyline-001",
+        "columbina-sandrone-current-001",
+        "columbina-kuuhenki-nature-current-001",
+        "columbina-frostmoon-001"
+      ],
+      "regenerated": false
+    },
+    {
+      "index": 12,
+      "prompt": "What should I know about Columbina Kuuhenki and Nature Connection?",
+      "expected_id": "columbina-kuuhenki-nature-current-001",
+      "expected_terms": [
+        "columbina",
+        "kuuhenki",
+        "kuuvahki",
+        "nature",
+        "flowers",
+        "silvermoon",
+        "hall",
+        "red",
+        "white",
+        "stories",
+        "reading",
+        "berries"
+      ],
+      "reference": "https://genshin-impact.fandom.com/wiki/Columbina/Storyline",
+      "title": "Columbina Kuuhenki and Nature Connection",
+      "response": "Columbina Kuuhenki, also known as the Collared Dove, is a species of bird native to Europe",
+      "retrieved_ids": [
+        "columbina-kuuhenki-nature-current-001",
+        "columbina-current-storyline-001",
+        "columbina-frostmoon-001",
+        "columbina-personality-current-001",
+        "columbina-sandrone-current-001",
+        "columbina-kuutar-frostmoon-history-001",
+        "columbina-motivations-local-001",
+        "columbina-hyposelenia-identity-001"
+      ],
+      "selected_lore": [
+        "columbina-current-storyline-001",
+        "columbina-personality-current-001",
+        "columbina-kuuhenki-nature-current-001",
+        "columbina-frostmoon-001"
+      ],
+      "regenerated": false
+    },
+    {
+      "index": 13,
+      "prompt": "How are you connected to columbina kuuhenki kuuvahki?",
+      "expected_id": "columbina-kuuhenki-nature-current-001",
+      "expected_terms": [
+        "columbina",
+        "kuuhenki",
+        "kuuvahki",
+        "nature",
+        "flowers",
+        "silvermoon",
+        "hall",
+        "red",
+        "white",
+        "stories",
+        "reading",
+        "berries"
+      ],
+      "reference": "https://genshin-impact.fandom.com/wiki/Columbina/Storyline",
+      "title": "Columbina Kuuhenki and Nature Connection",
+      "response": "I'm not sure about any specific connection to \"Columbina Kuuhkhenki Kuuvahki,\"",
+      "retrieved_ids": [
+        "columbina-kuuhenki-nature-current-001",
+        "nod-krai-firecrawl-001",
+        "frostmoon-scions-firecrawl-001",
+        "columbina-frostmoon-001",
+        "columbina-current-storyline-001",
+        "columbina-kuutar-frostmoon-history-001",
+        "columbina-hyposelenia-identity-001",
+        "columbina-aliases-001"
+      ],
+      "selected_lore": [
+        "columbina-kuuhenki-nature-current-001",
+        "frostmoon-scions-firecrawl-001",
+        "columbina-frostmoon-001",
+        "nod-krai-firecrawl-001"
+      ],
+      "regenerated": false
+    },
+    {
+      "index": 14,
+      "prompt": "What does columbina kuuhenki kuuvahki mean to you?",
+      "expected_id": "columbina-kuuhenki-nature-current-001",
+      "expected_terms": [
+        "columbina",
+        "kuuhenki",
+        "kuuvahki",
+        "nature",
+        "flowers",
+        "silvermoon",
+        "hall",
+        "red",
+        "white",
+        "stories",
+        "reading",
+        "berries"
+      ],
+      "reference": "https://genshin-impact.fandom.com/wiki/Columbina/Storyline",
+      "title": "Columbina Kuuhenki and Nature Connection",
+      "response": "I'm not familiar with \"Columbina kuuhenki kuuvahki.\" It appears to be",
+      "retrieved_ids": [
+        "columbina-kuuhenki-nature-current-001",
+        "nod-krai-firecrawl-001",
+        "frostmoon-scions-firecrawl-001",
+        "columbina-frostmoon-001",
+        "columbina-current-storyline-001",
+        "columbina-kuutar-frostmoon-history-001",
+        "columbina-hyposelenia-identity-001",
+        "columbina-aliases-001"
+      ],
+      "selected_lore": [
+        "columbina-kuuhenki-nature-current-001",
+        "frostmoon-scions-firecrawl-001",
+        "columbina-frostmoon-001",
+        "nod-krai-firecrawl-001"
+      ],
+      "regenerated": false
+    },
+    {
+      "index": 15,
+      "prompt": "Give me the short version of Columbina Kuuhenki and Nature Connection.",
+      "expected_id": "columbina-kuuhenki-nature-current-001",
+      "expected_terms": [
+        "columbina",
+        "kuuhenki",
+        "kuuvahki",
+        "nature",
+        "flowers",
+        "silvermoon",
+        "hall",
+        "red",
+        "white",
+        "stories",
+        "reading",
+        "berries"
+      ],
+      "reference": "https://genshin-impact.fandom.com/wiki/Columbina/Storyline",
+      "title": "Columbina Kuuhenki and Nature Connection",
+      "response": "Columbina Kuuhenki is an indigenous activist, artist, and nature connection facilitator. She prom",
+      "retrieved_ids": [
+        "columbina-kuuhenki-nature-current-001",
+        "columbina-current-storyline-001",
+        "columbina-frostmoon-001",
+        "columbina-personality-current-001",
+        "columbina-sandrone-current-001",
+        "columbina-hyposelenia-identity-001",
+        "columbina-kuutar-frostmoon-history-001",
+        "columbina-aliases-001"
+      ],
+      "selected_lore": [
+        "columbina-current-storyline-001",
+        "columbina-personality-current-001",
+        "columbina-kuuhenki-nature-current-001",
+        "columbina-frostmoon-001"
+      ],
+      "regenerated": false
+    },
+    {
+      "index": 16,
+      "prompt": "Is columbina kuuhenki kuuvahki part of your lore?",
+      "expected_id": "columbina-kuuhenki-nature-current-001",
+      "expected_terms": [
+        "columbina",
+        "kuuhenki",
+        "kuuvahki",
+        "nature",
+        "flowers",
+        "silvermoon",
+        "hall",
+        "red",
+        "white",
+        "stories",
+        "reading",
+        "berries"
+      ],
+      "reference": "https://genshin-impact.fandom.com/wiki/Columbina/Storyline",
+      "title": "Columbina Kuuhenki and Nature Connection",
+      "response": "The term \"Kuuhenki Kuuvahki\" doesn't seem to be a part of official Gens",
+      "retrieved_ids": [
+        "columbina-kuuhenki-nature-current-001",
+        "frostmoon-scions-firecrawl-001",
+        "nod-krai-firecrawl-001",
+        "columbina-current-storyline-001",
+        "columbina-frostmoon-001",
+        "columbina-kuutar-frostmoon-history-001",
+        "columbina-hyposelenia-identity-001",
+        "columbina-aliases-001"
+      ],
+      "selected_lore": [
+        "columbina-current-storyline-001",
+        "columbina-kuuhenki-nature-current-001",
+        "frostmoon-scions-firecrawl-001",
+        "nod-krai-firecrawl-001"
+      ],
+      "regenerated": false
+    },
+    {
+      "index": 17,
+      "prompt": "What is confirmed about columbina kuuhenki kuuvahki?",
+      "expected_id": "columbina-kuuhenki-nature-current-001",
+      "expected_terms": [
+        "columbina",
+        "kuuhenki",
+        "kuuvahki",
+        "nature",
+        "flowers",
+        "silvermoon",
+        "hall",
+        "red",
+        "white",
+        "stories",
+        "reading",
+        "berries"
+      ],
+      "reference": "https://genshin-impact.fandom.com/wiki/Columbina/Storyline",
+      "title": "Columbina Kuuhenki and Nature Connection",
+      "response": "Confirmed facts about Columbina Kuuhenki Kuuvahki include: 1. She is a member",
+      "retrieved_ids": [
+        "columbina-kuuhenki-nature-current-001",
+        "nod-krai-firecrawl-001",
+        "frostmoon-scions-firecrawl-001",
+        "columbina-frostmoon-001",
+        "columbina-current-storyline-001",
+        "columbina-kuutar-frostmoon-history-001",
+        "columbina-hyposelenia-identity-001",
+        "columbina-aliases-001"
+      ],
+      "selected_lore": [
+        "columbina-kuuhenki-nature-current-001",
+        "frostmoon-scions-firecrawl-001",
+        "columbina-frostmoon-001",
+        "nod-krai-firecrawl-001"
+      ],
+      "regenerated": false
+    },
+    {
+      "index": 18,
+      "prompt": "Answer in character: columbina kuuhenki kuuvahki.",
+      "expected_id": "columbina-kuuhenki-nature-current-001",
+      "expected_terms": [
+        "columbina",
+        "kuuhenki",
+        "kuuvahki",
+        "nature",
+        "flowers",
+        "silvermoon",
+        "hall",
+        "red",
+        "white",
+        "stories",
+        "reading",
+        "berries"
+      ],
+      "reference": "https://genshin-impact.fandom.com/wiki/Columbina/Storyline",
+      "title": "Columbina Kuuhenki and Nature Connection",
+      "response": "Kolme kerta, kuin en voi sanoa: columbina kuuhenki ku",
+      "retrieved_ids": [
+        "columbina-kuuhenki-nature-current-001",
+        "nod-krai-firecrawl-001",
+        "frostmoon-scions-firecrawl-001",
+        "columbina-frostmoon-001",
+        "columbina-current-storyline-001",
+        "columbina-kuutar-frostmoon-history-001",
+        "columbina-hyposelenia-identity-001",
+        "columbina-hydro-lunar-gameplay-firecrawl-001"
+      ],
+      "selected_lore": [
+        "columbina-kuuhenki-nature-current-001",
+        "frostmoon-scions-firecrawl-001",
+        "columbina-frostmoon-001",
+        "nod-krai-firecrawl-001"
+      ],
+      "regenerated": false
+    },
+    {
+      "index": 19,
+      "prompt": "How would Columbina talk about columbina kuuhenki kuuvahki?",
+      "expected_id": "columbina-kuuhenki-nature-current-001",
+      "expected_terms": [
+        "columbina",
+        "kuuhenki",
+        "kuuvahki",
+        "nature",
+        "flowers",
+        "silvermoon",
+        "hall",
+        "red",
+        "white",
+        "stories",
+        "reading",
+        "berries"
+      ],
+      "reference": "https://genshin-impact.fandom.com/wiki/Columbina/Storyline",
+      "title": "Columbina Kuuhenki and Nature Connection",
+      "response": "As Columbina, I might say something like this: \"Columbina kuuhenki kuuvahki",
+      "retrieved_ids": [
+        "columbina-kuuhenki-nature-current-001",
+        "nod-krai-firecrawl-001",
+        "frostmoon-scions-firecrawl-001",
+        "columbina-frostmoon-001",
+        "columbina-current-storyline-001",
+        "columbina-kuutar-frostmoon-history-001",
+        "columbina-hyposelenia-identity-001",
+        "columbina-aliases-001"
+      ],
+      "selected_lore": [
+        "columbina-kuuhenki-nature-current-001",
+        "frostmoon-scions-firecrawl-001",
+        "columbina-frostmoon-001",
+        "nod-krai-firecrawl-001"
+      ],
+      "regenerated": false
+    },
+    {
+      "index": 20,
+      "prompt": "What is the relationship between you and columbina kuuhenki kuuvahki?",
+      "expected_id": "columbina-kuuhenki-nature-current-001",
+      "expected_terms": [
+        "columbina",
+        "kuuhenki",
+        "kuuvahki",
+        "nature",
+        "flowers",
+        "silvermoon",
+        "hall",
+        "red",
+        "white",
+        "stories",
+        "reading",
+        "berries"
+      ],
+      "reference": "https://genshin-impact.fandom.com/wiki/Columbina/Storyline",
+      "title": "Columbina Kuuhenki and Nature Connection",
+      "response": "Columbina kuuhenki kuuvahki is a Finnish fairy creature, often depicted as a bird",
+      "retrieved_ids": [
+        "columbina-kuuhenki-nature-current-001",
+        "nod-krai-firecrawl-001",
+        "frostmoon-scions-firecrawl-001",
+        "columbina-frostmoon-001",
+        "columbina-current-storyline-001",
+        "columbina-kuutar-frostmoon-history-001",
+        "columbina-sandrone-current-001",
+        "columbina-sandrone-relationship-001"
+      ],
+      "selected_lore": [
+        "columbina-kuuhenki-nature-current-001",
+        "frostmoon-scions-firecrawl-001",
+        "columbina-frostmoon-001",
+        "nod-krai-firecrawl-001"
+      ],
+      "regenerated": false
+    },
+    {
+      "index": 21,
+      "prompt": "Tell me about Columbina Kuuhenki and Nature Connection.",
+      "expected_id": "columbina-kuuhenki-nature-current-001",
+      "expected_terms": [
+        "columbina",
+        "kuuhenki",
+        "kuuvahki",
+        "nature",
+        "flowers",
+        "silvermoon",
+        "hall",
+        "red",
+        "white",
+        "stories",
+        "reading",
+        "berries"
+      ],
+      "reference": "https://genshin-impact.fandom.com/wiki/Columbina/Storyline",
+      "title": "Columbina Kuuhenki and Nature Connection",
+      "response": "Columbina Kuuhenki is a Harbinger of Domain, whose Nature's Ego is the Cry",
+      "retrieved_ids": [
+        "columbina-kuuhenki-nature-current-001",
+        "columbina-current-storyline-001",
+        "columbina-frostmoon-001",
+        "columbina-sandrone-current-001",
+        "columbina-personality-current-001",
+        "columbina-kuutar-frostmoon-history-001",
+        "columbina-hyposelenia-identity-001",
+        "columbina-motivations-local-001"
+      ],
+      "selected_lore": [
+        "columbina-current-storyline-001",
+        "columbina-sandrone-current-001",
+        "columbina-kuuhenki-nature-current-001",
+        "columbina-frostmoon-001"
+      ],
+      "regenerated": false
+    },
+    {
+      "index": 22,
+      "prompt": "What should I know about Columbina Kuuhenki and Nature Connection?",
+      "expected_id": "columbina-kuuhenki-nature-current-001",
+      "expected_terms": [
+        "columbina",
+        "kuuhenki",
+        "kuuvahki",
+        "nature",
+        "flowers",
+        "silvermoon",
+        "hall",
+        "red",
+        "white",
+        "stories",
+        "reading",
+        "berries"
+      ],
+      "reference": "https://genshin-impact.fandom.com/wiki/Columbina/Storyline",
+      "title": "Columbina Kuuhenki and Nature Connection",
+      "response": "Columbina Kuuhenki is a species of hummingbird found primarily in South America. It is also known as",
+      "retrieved_ids": [
+        "columbina-kuuhenki-nature-current-001",
+        "columbina-current-storyline-001",
+        "columbina-frostmoon-001",
+        "columbina-personality-current-001",
+        "columbina-sandrone-current-001",
+        "columbina-kuutar-frostmoon-history-001",
+        "columbina-motivations-local-001",
+        "columbina-hyposelenia-identity-001"
+      ],
+      "selected_lore": [
+        "columbina-current-storyline-001",
+        "columbina-personality-current-001",
+        "columbina-kuuhenki-nature-current-001",
+        "columbina-frostmoon-001"
+      ],
+      "regenerated": false
+    },
+    {
+      "index": 23,
+      "prompt": "How are you connected to columbina kuuhenki kuuvahki?",
+      "expected_id": "columbina-kuuhenki-nature-current-001",
+      "expected_terms": [
+        "columbina",
+        "kuuhenki",
+        "kuuvahki",
+        "nature",
+        "flowers",
+        "silvermoon",
+        "hall",
+        "red",
+        "white",
+        "stories",
+        "reading",
+        "berries"
+      ],
+      "reference": "https://genshin-impact.fandom.com/wiki/Columbina/Storyline",
+      "title": "Columbina Kuuhenki and Nature Connection",
+      "response": "I don't have any personal connection to the term \"Columbina kuuhenki kuuvahki",
+      "retrieved_ids": [
+        "columbina-kuuhenki-nature-current-001",
+        "nod-krai-firecrawl-001",
+        "frostmoon-scions-firecrawl-001",
+        "columbina-frostmoon-001",
+        "columbina-current-storyline-001",
+        "columbina-kuutar-frostmoon-history-001",
+        "columbina-hyposelenia-identity-001",
+        "columbina-aliases-001"
+      ],
+      "selected_lore": [
+        "columbina-kuuhenki-nature-current-001",
+        "frostmoon-scions-firecrawl-001",
+        "columbina-frostmoon-001",
+        "nod-krai-firecrawl-001"
+      ],
+      "regenerated": false
+    },
+    {
+      "index": 24,
+      "prompt": "What does columbina kuuhenki kuuvahki mean to you?",
+      "expected_id": "columbina-kuuhenki-nature-current-001",
+      "expected_terms": [
+        "columbina",
+        "kuuhenki",
+        "kuuvahki",
+        "nature",
+        "flowers",
+        "silvermoon",
+        "hall",
+        "red",
+        "white",
+        "stories",
+        "reading",
+        "berries"
+      ],
+      "reference": "https://genshin-impact.fandom.com/wiki/Columbina/Storyline",
+      "title": "Columbina Kuuhenki and Nature Connection",
+      "response": "Kuuhenki are little nature spirits I can speak with. They listen better than most people, honestly.",
+      "retrieved_ids": [
+        "columbina-kuuhenki-nature-current-001",
+        "nod-krai-firecrawl-001",
+        "frostmoon-scions-firecrawl-001",
+        "columbina-frostmoon-001",
+        "columbina-current-storyline-001",
+        "columbina-kuutar-frostmoon-history-001",
+        "columbina-hyposelenia-identity-001",
+        "columbina-aliases-001"
+      ],
+      "selected_lore": [
+        "columbina-kuuhenki-nature-current-001",
+        "frostmoon-scions-firecrawl-001",
+        "columbina-frostmoon-001",
+        "nod-krai-firecrawl-001"
+      ],
+      "regenerated": true
+    },
+    {
+      "index": 25,
+      "prompt": "Give me the short version of Columbina Kuuhenki and Nature Connection.",
+      "expected_id": "columbina-kuuhenki-nature-current-001",
+      "expected_terms": [
+        "columbina",
+        "kuuhenki",
+        "kuuvahki",
+        "nature",
+        "flowers",
+        "silvermoon",
+        "hall",
+        "red",
+        "white",
+        "stories",
+        "reading",
+        "berries"
+      ],
+      "reference": "https://genshin-impact.fandom.com/wiki/Columbina/Storyline",
+      "title": "Columbina Kuuhenki and Nature Connection",
+      "response": "Columbina Kuuhenki is a Finnish author and activist known for her work in promoting nature connection and ec",
+      "retrieved_ids": [
+        "columbina-kuuhenki-nature-current-001",
+        "columbina-current-storyline-001",
+        "columbina-frostmoon-001",
+        "columbina-personality-current-001",
+        "columbina-sandrone-current-001",
+        "columbina-hyposelenia-identity-001",
+        "columbina-kuutar-frostmoon-history-001",
+        "columbina-aliases-001"
+      ],
+      "selected_lore": [
+        "columbina-current-storyline-001",
+        "columbina-personality-current-001",
+        "columbina-kuuhenki-nature-current-001",
+        "columbina-frostmoon-001"
+      ],
+      "regenerated": false
+    },
+    {
+      "index": 26,
+      "prompt": "Is columbina kuuhenki kuuvahki part of your lore?",
+      "expected_id": "columbina-kuuhenki-nature-current-001",
+      "expected_terms": [
+        "columbina",
+        "kuuhenki",
+        "kuuvahki",
+        "nature",
+        "flowers",
+        "silvermoon",
+        "hall",
+        "red",
+        "white",
+        "stories",
+        "reading",
+        "berries"
+      ],
+      "reference": "https://genshin-impact.fandom.com/wiki/Columbina/Storyline",
+      "title": "Columbina Kuuhenki and Nature Connection",
+      "response": "Kuuhenki are little nature spirits I can speak with. They listen better than most people, honestly.",
+      "retrieved_ids": [
+        "columbina-kuuhenki-nature-current-001",
+        "frostmoon-scions-firecrawl-001",
+        "nod-krai-firecrawl-001",
+        "columbina-current-storyline-001",
+        "columbina-frostmoon-001",
+        "columbina-kuutar-frostmoon-history-001",
+        "columbina-hyposelenia-identity-001",
+        "columbina-aliases-001"
+      ],
+      "selected_lore": [
+        "columbina-current-storyline-001",
+        "columbina-kuuhenki-nature-current-001",
+        "frostmoon-scions-firecrawl-001",
+        "nod-krai-firecrawl-001"
+      ],
+      "regenerated": true
+    },
+    {
+      "index": 27,
+      "prompt": "What is confirmed about columbina kuuhenki kuuvahki?",
+      "expected_id": "columbina-kuuhenki-nature-current-001",
+      "expected_terms": [
+        "columbina",
+        "kuuhenki",
+        "kuuvahki",
+        "nature",
+        "flowers",
+        "silvermoon",
+        "hall",
+        "red",
+        "white",
+        "stories",
+        "reading",
+        "berries"
+      ],
+      "reference": "https://genshin-impact.fandom.com/wiki/Columbina/Storyline",
+      "title": "Columbina Kuuhenki and Nature Connection",
+      "response": "Columbina Kuuhenki Kuuvahki (Columbina the Starry-night Moon-dancer)",
+      "retrieved_ids": [
+        "columbina-kuuhenki-nature-current-001",
+        "nod-krai-firecrawl-001",
+        "frostmoon-scions-firecrawl-001",
+        "columbina-frostmoon-001",
+        "columbina-current-storyline-001",
+        "columbina-kuutar-frostmoon-history-001",
+        "columbina-hyposelenia-identity-001",
+        "columbina-aliases-001"
+      ],
+      "selected_lore": [
+        "columbina-kuuhenki-nature-current-001",
+        "frostmoon-scions-firecrawl-001",
+        "columbina-frostmoon-001",
+        "nod-krai-firecrawl-001"
+      ],
+      "regenerated": false
+    },
+    {
+      "index": 28,
+      "prompt": "Answer in character: columbina kuuhenki kuuvahki.",
+      "expected_id": "columbina-kuuhenki-nature-current-001",
+      "expected_terms": [
+        "columbina",
+        "kuuhenki",
+        "kuuvahki",
+        "nature",
+        "flowers",
+        "silvermoon",
+        "hall",
+        "red",
+        "white",
+        "stories",
+        "reading",
+        "berries"
+      ],
+      "reference": "https://genshin-impact.fandom.com/wiki/Columbina/Storyline",
+      "title": "Columbina Kuuhenki and Nature Connection",
+      "response": "Kuuhenki kuuvahki, Columbina. Kuka olet? (Columbina",
+      "retrieved_ids": [
+        "columbina-kuuhenki-nature-current-001",
+        "nod-krai-firecrawl-001",
+        "frostmoon-scions-firecrawl-001",
+        "columbina-frostmoon-001",
+        "columbina-current-storyline-001",
+        "columbina-kuutar-frostmoon-history-001",
+        "columbina-hyposelenia-identity-001",
+        "columbina-hydro-lunar-gameplay-firecrawl-001"
+      ],
+      "selected_lore": [
+        "columbina-kuuhenki-nature-current-001",
+        "frostmoon-scions-firecrawl-001",
+        "columbina-frostmoon-001",
+        "nod-krai-firecrawl-001"
+      ],
+      "regenerated": false
+    },
+    {
+      "index": 29,
+      "prompt": "How would Columbina talk about columbina kuuhenki kuuvahki?",
+      "expected_id": "columbina-kuuhenki-nature-current-001",
+      "expected_terms": [
+        "columbina",
+        "kuuhenki",
+        "kuuvahki",
+        "nature",
+        "flowers",
+        "silvermoon",
+        "hall",
+        "red",
+        "white",
+        "stories",
+        "reading",
+        "berries"
+      ],
+      "reference": "https://genshin-impact.fandom.com/wiki/Columbina/Storyline",
+      "title": "Columbina Kuuhenki and Nature Connection",
+      "response": "Kuuhenki are little nature spirits I can speak with. They listen better than most people, honestly.",
+      "retrieved_ids": [
+        "columbina-kuuhenki-nature-current-001",
+        "nod-krai-firecrawl-001",
+        "frostmoon-scions-firecrawl-001",
+        "columbina-frostmoon-001",
+        "columbina-current-storyline-001",
+        "columbina-kuutar-frostmoon-history-001",
+        "columbina-hyposelenia-identity-001",
+        "columbina-aliases-001"
+      ],
+      "selected_lore": [
+        "columbina-kuuhenki-nature-current-001",
+        "frostmoon-scions-firecrawl-001",
+        "columbina-frostmoon-001",
+        "nod-krai-firecrawl-001"
+      ],
+      "regenerated": true
+    },
+    {
+      "index": 30,
+      "prompt": "What is the relationship between you and columbina kuuhenki kuuvahki?",
+      "expected_id": "columbina-kuuhenki-nature-current-001",
+      "expected_terms": [
+        "columbina",
+        "kuuhenki",
+        "kuuvahki",
+        "nature",
+        "flowers",
+        "silvermoon",
+        "hall",
+        "red",
+        "white",
+        "stories",
+        "reading",
+        "berries"
+      ],
+      "reference": "https://genshin-impact.fandom.com/wiki/Columbina/Storyline",
+      "title": "Columbina Kuuhenki and Nature Connection",
+      "response": "Columbina kuuhenki kuuvahki is a Finnish children's book series about a girl who",
+      "retrieved_ids": [
+        "columbina-kuuhenki-nature-current-001",
+        "nod-krai-firecrawl-001",
+        "frostmoon-scions-firecrawl-001",
+        "columbina-frostmoon-001",
+        "columbina-current-storyline-001",
+        "columbina-kuutar-frostmoon-history-001",
+        "columbina-sandrone-current-001",
+        "columbina-sandrone-relationship-001"
+      ],
+      "selected_lore": [
+        "columbina-kuuhenki-nature-current-001",
+        "frostmoon-scions-firecrawl-001",
+        "columbina-frostmoon-001",
+        "nod-krai-firecrawl-001"
+      ],
+      "regenerated": false
+    }
+  ],
+  "references": [
+    "https://genshin-impact.fandom.com/wiki/Columbina/Storyline"
+  ]
+}

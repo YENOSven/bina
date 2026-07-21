@@ -1,0 +1,75 @@
+{
+  "input": "TTS\\fine_tuning\\user_voice_intake\\speech\\metadata_whisper_draft.csv",
+  "output": "TTS\\fine_tuning\\user_voice_intake\\speech\\metadata_hybrid_review.csv",
+  "threshold": 0.92,
+  "row_count": 224,
+  "clean_transcript_replacements": 11,
+  "replacements": [
+    {
+      "file": "wavs/columbina_voicelines_0004.wav",
+      "score": 0.9806,
+      "asr": "Would you like to go moon-gazing? You can sit in my rocking chair and admire the view. Or, we could go to the moon and gaze down at the fat. Whatever you prefer.",
+      "clean": "Would you like to go moongazing? You can sit in my rocking chair and admire the view. Or we could go to the moon and gaze down at Teyvat. Whatever you prefer."
+    },
+    {
+      "file": "wavs/columbina_voicelines_0005.wav",
+      "score": 1.0,
+      "asr": "I used to take long walks in Silvermoon Hall every day, so don't worry about me, I can keep up.",
+      "clean": "I used to take long walks in Silvermoon Hall every day, so don't worry about me. I can keep up."
+    },
+    {
+      "file": "wavs/columbina_voicelines_0009.wav",
+      "score": 1.0,
+      "asr": "Taking shelter and listening to the rain cleanse the earth makes me feel safe, like being home.",
+      "clean": "Taking shelter and listening to the rain cleanse the earth makes me feel safe, like being \"home.\""
+    },
+    {
+      "file": "wavs/columbina_voicelines_0012.wav",
+      "score": 0.9266,
+      "asr": "It's so beautiful and peaceful. And I can have snowball fights with the kuuhenki. Shall we have one now?",
+      "clean": "I love the snow. It's so beautiful and peaceful, and I can have snowball fights with the kuuhenki. Shall we have one now?"
+    },
+    {
+      "file": "wavs/columbina_voicelines_0018.wav",
+      "score": 1.0,
+      "asr": "Hmm. The moon hasn't risen yet. I think I'll take a nap with the kuuhenki.",
+      "clean": "Hmm... The moon hasn't risen yet. I think I'll take a nap with the kuuhenki."
+    },
+    {
+      "file": "wavs/columbina_voicelines_0019.wav",
+      "score": 1.0,
+      "asr": "Nightfall. Quite an interesting expression, don't you think? It's as if night tumbles in each evening, tripping over the moon.",
+      "clean": "\"Nightfall\"... Quite an interesting expression, don't you think? It's as if night tumbles in each evening, tripping over the moon."
+    },
+    {
+      "file": "wavs/columbina_voicelines_0114.wav",
+      "score": 0.9816,
+      "asr": "I like to go up to the moon and watch Devat revolve in silence. It brings me peace.",
+      "clean": "I like to go up to the moon and watch Teyvat revolve in silence. It brings me peace."
+    },
+    {
+      "file": "wavs/columbina_voicelines_0126.wav",
+      "score": 0.9934,
+      "asr": "More, please? Hm? Oh, was that all? I'll have to remember to save some next time.",
+      "clean": "More please. Hmm? Oh, was that all? I'll have to remember to save some next time."
+    },
+    {
+      "file": "wavs/columbina_voicelines_0129.wav",
+      "score": 1.0,
+      "asr": "Oh, whenever Sandrone was mad at me, she'd give me things like this too.",
+      "clean": "Oh... Whenever Sandrone was mad at me, she'd give me things like this too..."
+    },
+    {
+      "file": "wavs/columbina_voicelines_0140.wav",
+      "score": 1.0,
+      "asr": "By the iridescent moon, darkness shall be cast deeper into the shadows.",
+      "clean": "By the Iridescent Moon, darkness shall be cast deeper into the shadows."
+    },
+    {
+      "file": "wavs/columbina_voicelines_0141.wav",
+      "score": 0.9312,
+      "asr": "I now hold the threads of fate in my hands. From now on, the new moon shall watch over and illuminate the world below.",
+      "clean": "I now hold the threads of fate in my hands. From now on, the new moon shall watch over and illuminate the world below. ==Combat== {{Combat VO"
+    }
+  ]
+}
