@@ -36,9 +36,18 @@ class MemoryBook:
         memories.sort(key=lambda item: int(item.get("priority", 0)), reverse=True)
         return memories[:limit]
 
-    def remember(self, fact: str, category: str = "other", memory_id: str | None = None, confidence: float = 0.75) -> str:
+    def remember(
+        self,
+        fact: str,
+        category: str = "other",
+        memory_id: str | None = None,
+        confidence: float = 0.75,
+        pinned: bool = False,
+    ) -> str:
         if self.store is not None:
-            return self.store.upsert_memory(fact, category=category, memory_id=memory_id, confidence=confidence)
+            return self.store.upsert_memory(
+                fact, category=category, memory_id=memory_id, confidence=confidence, pinned=pinned
+            )
         memory_id = memory_id or uuid.uuid4().hex
         self._disabled_session_ids.discard(memory_id)
         self._session_memories[memory_id] = {
@@ -46,7 +55,7 @@ class MemoryBook:
             "content": fact,
             "category": category,
             "confidence": confidence,
-            "priority": 5,
+            "priority": 10 if pinned else 5,
             "active": True,
         }
         return memory_id

@@ -343,18 +343,25 @@ class PersistentStore:
                 for row in rows
             ]
 
-    def upsert_memory(self, fact: str, category: str = "other", memory_id: str | None = None, confidence: float = 0.75) -> str:
+    def upsert_memory(
+        self,
+        fact: str,
+        category: str = "other",
+        memory_id: str | None = None,
+        confidence: float = 0.75,
+        pinned: bool = False,
+    ) -> str:
         memory_id = memory_id or uuid.uuid4().hex
         now = _now()
         with self.connect() as db:
             db.execute(
                 """
-                INSERT INTO long_term_memories (id, fact, category, confidence, created_at, updated_at)
-                VALUES (?, ?, ?, ?, ?, ?)
+                INSERT INTO long_term_memories (id, fact, category, confidence, pinned, created_at, updated_at)
+                VALUES (?, ?, ?, ?, ?, ?, ?)
                 ON CONFLICT(id) DO UPDATE SET fact=excluded.fact, category=excluded.category,
-                    confidence=excluded.confidence, updated_at=excluded.updated_at, enabled=1
+                    confidence=excluded.confidence, pinned=excluded.pinned, updated_at=excluded.updated_at, enabled=1
                 """,
-                (memory_id, fact, category, confidence, now, now),
+                (memory_id, fact, category, confidence, int(pinned), now, now),
             )
         return memory_id
 

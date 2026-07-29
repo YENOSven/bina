@@ -52,7 +52,7 @@ from columbina_engine.engine import (
 )
 from columbina_engine.exceptions import LocalModelGenerationError
 from columbina_engine.few_shots import FewShotLibrary
-from columbina_engine.memory import ConversationMemory, format_recalled_turns
+from columbina_engine.memory import ConversationMemory, MemoryBook, format_memory_context, format_recalled_turns
 from columbina_engine.quality import analyze_response, correction_instruction
 from columbina_engine.quest_canon import (
     QuestCanonStore,
@@ -2741,20 +2741,26 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--memory-recent-turns",
         type=int,
-        default=int(os.environ.get("MEMORY_RECENT_TURNS", "6")),
+        default=int(os.environ.get("MEMORY_RECENT_TURNS", "10")),
         help="Number of complete turns retained in the in-memory hot cache.",
     )
     parser.add_argument(
         "--memory-retrieval-limit",
         type=int,
-        default=int(os.environ.get("MEMORY_RETRIEVAL_LIMIT", "2")),
+        default=int(os.environ.get("MEMORY_RETRIEVAL_LIMIT", "3")),
         help="Maximum older FTS5 matches added to a prompt.",
     )
     parser.add_argument(
         "--memory-max-chars",
         type=int,
-        default=int(os.environ.get("MEMORY_MAX_CHARS", "500")),
+        default=int(os.environ.get("MEMORY_MAX_CHARS", "700")),
         help="Maximum recalled text characters added to a prompt.",
+    )
+    parser.add_argument(
+        "--memory-book-limit",
+        type=int,
+        default=int(os.environ.get("MEMORY_BOOK_LIMIT", "4")),
+        help="Maximum priority-ranked long-term facts (MemoryBook) added to a prompt.",
     )
     parser.add_argument("--llm-mode", default="fast", choices=["fast", "full"])
     parser.add_argument("--quality-mode", default="fast", choices=["fast", "auto", "quality"])
@@ -3249,6 +3255,7 @@ def main() -> int:
         return 1
 
     conversation_memory: ConversationMemory | None = None
+    memory_book: MemoryBook | None = None
     quest_canon: QuestCanonStore | None = None
     if args.quest_canon:
         try:
@@ -3273,6 +3280,18 @@ def main() -> int:
             )
         except (OSError, RuntimeError, ValueError) as exc:
             print(f"Conversation memory unavailable; using a bounded RAM-only history: {exc}")
+        try:
+            # Same database as conversation_memory -- priority-ranked facts
+            # ("the user's name is X", "the user is stressed about an exam
+            # next week") live alongside raw conversation turns in the same
+            # SQLite store, but are surfaced independently of recency or
+            # exact wording (see MemoryBook.active(), sorted by priority).
+            # Previously only ever seeded from config/memories.yaml and never
+            # wired into the realtime prompt path at all -- see
+            # _maybe_remember_fact for what actually populates it now.
+            memory_book = MemoryBook(database_path=args.memory_db)
+        except (OSError, RuntimeError, ValueError) as exc:
+            print(f"Long-term memory book unavailable: {exc}")
 
     history: list[dict] = (
         conversation_memory.recent_messages() if conversation_memory is not None else []
@@ -3368,6 +3387,7 @@ def main() -> int:
                 turn=turn,
                 speech=speech,
                 memory=conversation_memory,
+                memory_book=memory_book,
                 quest_canon=quest_canon,
                 transcript_uncertain_terms=transcript_repair.uncertain_terms,
             )
@@ -3407,6 +3427,14 @@ def main() -> int:
                     ]
                 )
                 history[:] = history[-history_message_cap:]
+            if memory_book is not None and _groq_is_available(args):
+                conversation_state_executor.submit(
+                    _maybe_remember_fact,
+                    user_text=user_text,
+                    reply_text=stats.text,
+                    args=args,
+                    memory_book=memory_book,
+                )
             voice_wait_seconds = 0.0
             voice_wait_mode = "none"
             if speech is not None:
@@ -3559,6 +3587,7 @@ def stream_reply(
     turn: int,
     speech: RealtimeSpeech | None,
     memory: ConversationMemory | None = None,
+    memory_book: MemoryBook | None = None,
     quest_canon: QuestCanonStore | None = None,
     transcript_confidence: float | None = None,
     transcript_uncertain_terms: list[str] | tuple[str, ...] | None = None,
@@ -3628,6 +3657,7 @@ def stream_reply(
         )
     memory_seconds = 0.0
     recalled_turns: list[dict] = []
+    remembered_facts: list[dict] = []
     prompt_build_seconds = 0.0
     if memory is not None:
         memory_started = time.perf_counter()
@@ -3636,6 +3666,8 @@ def stream_reply(
             exclude_recent_turns=max(1, generation.history_message_limit // 2),
         )
         memory_seconds = time.perf_counter() - memory_started
+    if memory_book is not None:
+        remembered_facts = memory_book.active(limit=max(0, int(getattr(args, "memory_book_limit", 4))))
 
     prompt_started = time.perf_counter()
     if args.llm_mode == "fast":
@@ -3644,6 +3676,7 @@ def stream_reply(
             history=history,
             lore_entries=selected_lore,
             memory_entries=recalled_turns,
+            memory_book_entries=remembered_facts,
             generation=generation,
             max_prompt_tokens=args.max_prompt_tokens,
             response_profile=profile.name,
@@ -4063,6 +4096,7 @@ def _build_fast_realtime_prompt(
     history: list[dict],
     lore_entries: list[dict],
     memory_entries: list[dict] | None = None,
+    memory_book_entries: list[dict] | None = None,
     generation: GenerationConfig,
     max_prompt_tokens: int,
     response_profile: str = "realtime",
@@ -4070,6 +4104,7 @@ def _build_fast_realtime_prompt(
 ) -> FastPromptBuild:
     lore_entries = (lore_entries or [])[:3]
     memory_entries = (memory_entries or [])[:2]
+    memory_book_entries = memory_book_entries or []
     lines = [FAST_SYSTEM_PROMPT]
     canon_context = format_quest_canon(lore_entries, query=user_input)
     if canon_context:
@@ -4080,6 +4115,14 @@ def _build_fast_realtime_prompt(
     memory_context = format_recalled_turns(memory_entries)
     if memory_context:
         lines.append(memory_context)
+    # Priority-ranked long-term facts (MemoryBook), independent of recency or
+    # exact wording -- see main()'s memory_book comment. Placed after recalled
+    # turns and protected even more aggressively in the trim cascade below,
+    # since a handful of explicitly-flagged-important facts are cheaper (and
+    # more valuable) to keep than a few extra recalled conversation turns.
+    memory_book_context = format_memory_context(memory_book_entries)
+    if memory_book_context:
+        lines.append(memory_book_context)
     lines.append(
         _fast_reply_instruction(
             response_profile,
@@ -4095,14 +4138,16 @@ def _build_fast_realtime_prompt(
     # is a nice-to-have style aid, so it is the first thing dropped under a
     # tight token budget. Recent verbatim history is dropped next, since it is
     # the most redundant with what's already been said this session -- recalled
-    # long-term memory (the whole point of "does she remember") is the last
-    # thing trimmed, not the first.
+    # long-term memory (the whole point of "does she remember") is trimmed
+    # after that, and explicitly-flagged-important facts (memory_book_entries)
+    # are the very last thing ever trimmed.
     if estimated > max_prompt_tokens and include_voice_reference:
         return _build_fast_realtime_prompt(
             user_input=user_input,
             history=history,
             lore_entries=lore_entries,
             memory_entries=memory_entries,
+            memory_book_entries=memory_book_entries,
             generation=generation,
             max_prompt_tokens=max_prompt_tokens,
             response_profile=response_profile,
@@ -4114,6 +4159,7 @@ def _build_fast_realtime_prompt(
             history=history,
             lore_entries=lore_entries,
             memory_entries=memory_entries,
+            memory_book_entries=memory_book_entries,
             generation=generation.merged({"history_message_limit": 2}),
             max_prompt_tokens=max_prompt_tokens,
             response_profile=response_profile,
@@ -4125,6 +4171,19 @@ def _build_fast_realtime_prompt(
             history=history,
             lore_entries=lore_entries,
             memory_entries=memory_entries[:1] if len(memory_entries) > 1 else [],
+            memory_book_entries=memory_book_entries,
+            generation=generation,
+            max_prompt_tokens=max_prompt_tokens,
+            response_profile=response_profile,
+            include_voice_reference=False,
+        )
+    if estimated > max_prompt_tokens and memory_book_entries:
+        return _build_fast_realtime_prompt(
+            user_input=user_input,
+            history=history,
+            lore_entries=lore_entries,
+            memory_entries=memory_entries,
+            memory_book_entries=memory_book_entries[:2] if len(memory_book_entries) > 2 else [],
             generation=generation,
             max_prompt_tokens=max_prompt_tokens,
             response_profile=response_profile,
@@ -4151,7 +4210,14 @@ def _fast_reply_instruction(
 
 
 def _fast_history(history: list[dict], limit: int) -> list[dict]:
-    limit = max(0, min(limit, 6))
+    # Was hardcapped at 6 (3 exchanges), silently overriding whatever
+    # generation.yaml's history_message_limit actually configured (16) --
+    # any conversation more than 3 exchanges deep lost everything past that
+    # regardless of config, well before the token-budget cascade in
+    # _build_fast_realtime_prompt (which already shrinks this properly under
+    # real budget pressure) ever got a say. Raised to a much higher ceiling
+    # so the configured value is what actually governs this in practice.
+    limit = max(0, min(limit, 24))
     if limit == 0:
         return []
     pair_safe_limit = limit if limit % 2 == 0 else limit - 1
@@ -5864,6 +5930,110 @@ def _check_conversation_ended(*, user_text: str, reply_text: str, args: argparse
     except (ValidationError, ValueError, TypeError):
         return False
     return verdict.conversation_ended and verdict.confidence >= 0.6
+
+
+if BaseModel is not None:
+
+    class MemorableFactVerdict(BaseModel):
+        """Verdict on whether an exchange contains something worth
+        remembering about the user well beyond this conversation."""
+
+        worth_remembering: bool = False
+        fact: str = ""
+        category: str = "other"
+
+else:
+    MemorableFactVerdict = None  # type: ignore[assignment, misc]
+
+
+_MEMORABLE_FACT_PIN_CATEGORIES = {"identity", "situation", "relationship"}
+
+
+def _extract_memorable_fact(*, user_text: str, reply_text: str, args: argparse.Namespace) -> "MemorableFactVerdict | None":
+    """Runs on a background thread after a turn's audio is already dispatched
+    (same timing as _check_conversation_ended, never the response-critical
+    path). Judges whether this specific exchange contains something durably
+    worth remembering about the user -- name, an ongoing situation, a stated
+    preference, an important relationship or date, real emotional context --
+    as opposed to ordinary small talk that doesn't need to outlive the
+    conversation it happened in.
+
+    Fails closed (returns None, meaning "nothing to remember") on any missing
+    dependency, timeout, request failure, or malformed response -- silently
+    not remembering something costs far less than writing a wrong or
+    hallucinated "fact" that would mislead every future conversation from
+    then on.
+    """
+    if MemorableFactVerdict is None:
+        return None
+    api_key = _groq_api_key("responder")
+    if not api_key:
+        return None
+    model = _cloud_model_for_key(api_key, str(getattr(args, "cloud_critique_model", "") or "openai/gpt-oss-20b"))
+    if not model:
+        return None
+    payload = {
+        "model": model,
+        "response_format": {"type": "json_object"},
+        "temperature": 0.0,
+        "max_tokens": 150,
+        "messages": [
+            {
+                "role": "system",
+                "content": (
+                    "You review one exchange between a user and a companion character named Columbina for "
+                    "anything durably worth remembering about the user specifically -- their name, an ongoing "
+                    "situation (a deadline, an illness, a trip), a stated preference or dislike, an important "
+                    "relationship or date, or real emotional context that would matter in a future "
+                    "conversation. Ordinary small talk, pleasantries, and anything already generic or clearly "
+                    "one-off is NOT worth remembering. When genuinely unsure, prefer worth_remembering=false "
+                    "-- a missed fact costs less than a wrong one. If worth remembering, state the fact "
+                    "plainly and specifically as a standalone note, not a quote, e.g. \"The user's name is "
+                    "Alex.\" or \"The user has a big exam next Thursday and is anxious about it.\" Reply with "
+                    "strict JSON only: {\"worth_remembering\": true/false, \"fact\": \"...\", "
+                    '"category": "identity|preference|situation|relationship|other"}.'
+                ),
+            },
+            {
+                "role": "user",
+                "content": f"User said: {user_text}\n\nColumbina replied: {reply_text}",
+            },
+        ],
+    }
+    result = _request_groq_chat(
+        model=model,
+        api_key=api_key,
+        payload=payload,
+        timeout=5.0,
+        failure_label=f"{_cloud_provider_label(api_key)} memory extraction",
+    )
+    if not result:
+        return None
+    try:
+        verdict = MemorableFactVerdict.model_validate_json(_extract_groq_text(result))
+    except (ValidationError, ValueError, TypeError):
+        return None
+    if not verdict.worth_remembering or not verdict.fact.strip():
+        return None
+    return verdict
+
+
+def _maybe_remember_fact(*, user_text: str, reply_text: str, args: argparse.Namespace, memory_book: MemoryBook) -> None:
+    """Submitted to conversation_state_executor after each turn -- see the
+    call site in main(). Extraction (a cloud call) and the MemoryBook write
+    both happen off the response-critical path, same as conversation-end
+    detection already does."""
+    verdict = _extract_memorable_fact(user_text=user_text, reply_text=reply_text, args=args)
+    if verdict is None:
+        return
+    try:
+        memory_book.remember(
+            verdict.fact.strip(),
+            category=verdict.category or "other",
+            pinned=verdict.category in _MEMORABLE_FACT_PIN_CATEGORIES,
+        )
+    except (OSError, RuntimeError, ValueError) as exc:
+        print(f"Failed to store extracted memory: {type(exc).__name__}: {exc}")
 
 
 if BaseModel is not None:
