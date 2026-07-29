@@ -183,7 +183,16 @@ switch ($Profile) {
         if (-not $PSBoundParameters.ContainsKey("MaxResponseChunks")) { $MaxResponseChunks = 4 }
         if (-not $PSBoundParameters.ContainsKey("LookaheadFirstChars")) { $LookaheadFirstChars = 48 }
         if (-not $PSBoundParameters.ContainsKey("LookaheadMaxWait")) { $LookaheadMaxWait = 0.20 }
-        if (-not $PSBoundParameters.ContainsKey("AudioJitterBufferMs")) { $AudioJitterBufferMs = 120.0 }
+        # Trimmed from 120ms/350ms 2026-07-28 as part of a latency pass.
+        # Both are fixed per-turn costs paid regardless of model/TTS speed --
+        # AudioJitterBufferMs delays the first byte ever written to the
+        # output device; SilenceMs is how long you must pause before
+        # end-of-speech is declared. Kept conservative (not pushed to the
+        # floor) since neither has been tested by ear for underrun/crackle
+        # (jitter) or clipped trailing words (silence) at more aggressive
+        # values -- revert toward 120.0/350 first if either shows up.
+        if (-not $PSBoundParameters.ContainsKey("AudioJitterBufferMs")) { $AudioJitterBufferMs = 80.0 }
+        if (-not $PSBoundParameters.ContainsKey("SilenceMs")) { $SilenceMs = 280 }
     }
     "fast" {
         if (-not $PSBoundParameters.ContainsKey("WhisperModel")) { $WhisperModel = "tiny.en" }
