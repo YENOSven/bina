@@ -1475,6 +1475,11 @@ class RealtimeSpeech:
         tts_emotion_switching_enabled: bool = True,
     ):
         self._avatar_bridge = avatar_bridge
+        # Wall-clock (time.perf_counter) schedule of when each turn's next
+        # take is expected to actually start being audible, used to delay
+        # that take's mouth-envelope broadcast to match -- see the comment
+        # at the broadcast site in _playback_loop for why this exists.
+        self._turn_avatar_ready_at: dict[int, float] = {}
         self.tts = tts
         self.tts_emotion_switching_enabled = tts_emotion_switching_enabled
         self.output_dir = output_dir
@@ -1895,6 +1900,7 @@ class RealtimeSpeech:
                 if job is None:
                     return
                 if job.finish:
+                    self._turn_avatar_ready_at.pop(job.turn, None)
                     if self.playback_engine != "wav":
                         try:
                             drain_seconds = self._pcm_player.flush(job.generation_id)
@@ -1958,14 +1964,43 @@ class RealtimeSpeech:
                 self._record_stat(job.turn, "playback_queue_wait_seconds", playback_queue_wait, add=True)
                 self._record_stat(job.turn, "playback_dispatch_seconds", playback_queue_wait, add=True)
                 if self._avatar_bridge is not None and job.audio is not None:
+                    # Lip-sync scheduling: this loop submits each take's audio
+                    # to the playback backend without blocking until it
+                    # finishes (WinMM queues buffers and returns immediately;
+                    # see WindowsWaveOutPlayer._submit -- the whole point is
+                    # gapless back-to-back audio across takes). That means a
+                    # multi-take reply's second, third, ... take is reached
+                    # here almost immediately after the first, well before
+                    # the first take's audio has actually finished playing
+                    # through the speaker. Broadcasting the envelope
+                    # immediately (as this used to do) sent the mouth through
+                    # an entire multi-take reply's worth of envelopes
+                    # back-to-back while the audio was still working through
+                    # take one -- badly desynced for any reply long enough to
+                    # split into multiple takes. Fixed by scheduling each
+                    # take's broadcast for its own estimated real start time
+                    # (previous takes' cumulative expected duration), without
+                    # touching the audio submission itself, which stays
+                    # immediate/pipelined exactly as before.
                     envelope = _compute_mouth_envelope(job.audio)
-                    if envelope:
-                        self._avatar_bridge.broadcast_mouth_envelope(
-                            turn=job.turn, envelope=envelope, frame_ms=_MOUTH_ENVELOPE_FRAME_MS
-                        )
                     expression = self._turn_expression.get(job.turn)
-                    if expression:
-                        self._avatar_bridge.broadcast_expression(turn=job.turn, expression=expression)
+                    ready_at = self._turn_avatar_ready_at.get(job.turn, started)
+                    delay = max(0.0, ready_at - started)
+
+                    def _broadcast_avatar_state(envelope=envelope, expression=expression, turn=job.turn) -> None:
+                        if envelope:
+                            self._avatar_bridge.broadcast_mouth_envelope(
+                                turn=turn, envelope=envelope, frame_ms=_MOUTH_ENVELOPE_FRAME_MS
+                            )
+                        if expression:
+                            self._avatar_bridge.broadcast_expression(turn=turn, expression=expression)
+
+                    if delay > 0.01:
+                        threading.Timer(delay, _broadcast_avatar_state).start()
+                    else:
+                        _broadcast_avatar_state()
+                    base = max(ready_at, started)
+                    self._turn_avatar_ready_at[job.turn] = base + (expected_audio_seconds or 0.0)
                 played_ok = True
                 if not self.no_playback:
                     if self.playback_engine == "wav" and job.path is not None:
