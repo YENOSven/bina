@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Columbina</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0b0d12; overflow: hidden; }
+  canvas { display: block; }
+  #status {
+    position: fixed; left: 12px; bottom: 10px;
+    font: 12px/1.4 system-ui, sans-serif; color: #8a93a6;
+    background: rgba(0,0,0,0.35); padding: 6px 10px; border-radius: 6px;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+<div id="status">Loading Columbina...</div>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.164.1/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.164.1/examples/jsm/",
+    "@pixiv/three-vrm": "https://unpkg.com/@pixiv/three-vrm@2.1.3/lib/three-vrm.module.js"
+  }
+}
+</script>
+<script type="module">
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { VRMLoaderPlugin, VRMUtils } from "@pixiv/three-vrm";
+
+window.THREE = THREE; // Exposed for headless diagnostic scripts only; harmless.
+
+const statusEl = document.getElementById("status");
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0b0d12);
+
+// Portrait framing: close and facing her directly, showing face/shoulders
+// rather than the whole body. Height/position values are verified by
+// screenshot, not guessed from body proportions -- her "head" bone joint
+// sits at y=1.41 (out of a 1.7m rescaled total height with feet at y=0;
+// the box top is higher than that because her wings extend above her
+// actual head), and framing the camera near the chest/head midpoint gave a
+// natural head-and-shoulders crop instead of excess headroom above her.
+const camera = new THREE.PerspectiveCamera(35, window.innerWidth / window.innerHeight, 0.05, 100);
+const PORTRAIT_CAMERA_POSITION = { x: 0, y: 1.35, z: 0.85 };
+const PORTRAIT_CAMERA_TARGET = { x: 0, y: 1.35, z: 0 };
+camera.position.set(PORTRAIT_CAMERA_POSITION.x, PORTRAIT_CAMERA_POSITION.y, PORTRAIT_CAMERA_POSITION.z);
+window.camera = camera; // Diagnostic exposure only.
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(window.devicePixelRatio);
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.25;
+document.body.appendChild(renderer.domElement);
+
+// Hemisphere light for soft, natural top/bottom color variation instead of a
+// flat white ambient (which crushes shadow depth and reads as "flat").
+scene.add(new THREE.HemisphereLight(0xbcd2ff, 0x2a2033, 0.75));
+// Key: classic 3/4-front-above angle, warm-neutral, the main modeling light.
+const keyLight = new THREE.DirectionalLight(0xfff2e0, 2.4);
+keyLight.position.set(2, 4, 3);
+scene.add(keyLight);
+// Fill: cool, opposite side, much dimmer -- softens the key's shadow side
+// without flattening it back out.
+const fillLight = new THREE.DirectionalLight(0xaecbff, 0.55);
+fillLight.position.set(-3, 1.5, -2);
+scene.add(fillLight);
+// Rim/back: separates her silhouette (hair, shoulders) from the dark
+// background instead of letting edges melt into it.
+const rimLight = new THREE.DirectionalLight(0xffffff, 1.4);
+rimLight.position.set(-1.5, 3, -4);
+scene.add(rimLight);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(PORTRAIT_CAMERA_TARGET.x, PORTRAIT_CAMERA_TARGET.y, PORTRAIT_CAMERA_TARGET.z);
+controls.enableDamping = true;
+controls.minDistance = 0.5;
+controls.maxDistance = 8.0;
+controls.update();
+
+// Idle motion: small procedural bone offsets layered on top of the rest
+// pose, each on its own period/phase so they never look synchronized or
+// mechanical. Head-only turn (not a whole-body sway/bob) reads as
+// "listening/alive"; chest and hips add a subtle breathing/weight-shift
+// undercurrent beneath that.
+const HEAD_SWAY_DEGREES = 4.0;
+const HEAD_SWAY_PERIOD_SECONDS = 7.0;
+const CHEST_BREATHE_DEGREES = 1.6;
+const CHEST_BREATHE_PERIOD_SECONDS = 4.2;
+const HIPS_SHIFT_DEGREES = 1.2;
+const HIPS_SHIFT_PERIOD_SECONDS = 10.5;
+
+// VRM loads in its bind T-pose (arms straight out); rotate the upper arms
+// down to a relaxed at-the-sides rest pose once, at load time -- this is a
+// static pose correction, not an ongoing animation. Sign/axis verified by
+// screenshot (T-pose arm rotation direction isn't reliably guessable).
+const ARM_DOWN_DEGREES = 75;
+
+// Spring-bone (hair/cloth) physics can "explode" on the very first frame if
+// fed an unusually large delta (e.g. time spent loading the model before
+// the render loop's first tick) -- clamp delta so physics never takes one
+// giant unstable step.
+const MAX_PHYSICS_DELTA_SECONDS = 1 / 30;
+
+// Mouth: VRM's standard viseme presets. Real morph-target-driven lip-sync,
+// not a bone-rotation guess -- this VRM has A/I/U/E/O correctly bound (see
+// project notes). Audio amplitude alone can't tell vowels apart, so this
+// drives "aa" proportional to loudness, same as most amplitude-only
+// real-time lip-sync (no phoneme data to pick a specific vowel shape).
+const MOUTH_EXPRESSION_NAME = "aa";
+
+// Blink: VRM's "blink" preset. Randomized interval, not a fixed metronome,
+// so it reads as alive rather than mechanical.
+const BLINK_EXPRESSION_NAME = "blink";
+const BLINK_MIN_INTERVAL_SECONDS = 2.2;
+const BLINK_MAX_INTERVAL_SECONDS = 6.0;
+const BLINK_CLOSE_SECONDS = 0.06;
+const BLINK_HOLD_SECONDS = 0.03;
+const BLINK_OPEN_SECONDS = 0.10;
+
+// Mood expressions: confirmed present on this VRM via a headless check of
+// vrm.expressionManager.expressions (VRM 0.x Joy/Angry/Sorrow/Fun presets,
+// remapped to these names by three-vrm's loader). "neutral" means "no mood
+// expression active", not a blend shape to apply.
+const MOOD_EXPRESSION_NAMES = ["happy", "angry", "sad", "relaxed"];
+const MOOD_BLEND_SECONDS = 0.5;
+// If no new mood arrives, drift back to neutral this long after she stops
+// speaking (mouth envelope playback ends) so an emotion never gets stuck on.
+const MOOD_HOLD_AFTER_SPEECH_SECONDS = 4.0;
+
+let vrm = null;
+let avatarRoot = null;
+const clock = new THREE.Clock();
+
+// Envelope playback state: set once per "mouth" WebSocket message, then
+// stepped through locally in the render loop against elapsed wall-clock
+// time -- avoids needing a steady stream of tightly-synced network messages
+// for something as forgiving as a mouth-flap animation.
+let mouthEnvelope = null;
+let mouthFrameSeconds = 0.05;
+let mouthStartedAt = 0;
+let lastAudioActiveAt = 0;
+
+function currentMouthOpenness() {
+  if (!mouthEnvelope || mouthEnvelope.length === 0) return 0;
+  // clock.elapsedTime (read-only property), not clock.getElapsedTime() --
+  // the latter calls getDelta() internally and would steal time from the
+  // one authoritative getDelta() call in animate(), making per-frame delta
+  // (used by the mood-expression blend) come back as ~0.
+  const elapsed = clock.elapsedTime - mouthStartedAt;
+  const index = elapsed / mouthFrameSeconds;
+  if (index >= mouthEnvelope.length - 1) {
+    mouthEnvelope = null;
+    return 0;
+  }
+  lastAudioActiveAt = clock.elapsedTime;
+  const i0 = Math.floor(index);
+  const i1 = Math.min(i0 + 1, mouthEnvelope.length - 1);
+  const frac = index - i0;
+  return THREE.MathUtils.lerp(mouthEnvelope[i0], mouthEnvelope[i1], frac);
+}
+
+// Blink state machine: idle -> closing -> held -> opening -> idle, driven by
+// a randomized next-blink deadline rather than a fixed period.
+let blinkPhase = "idle";
+let blinkPhaseStartedAt = 0;
+let nextBlinkAt = THREE.MathUtils.randFloat(BLINK_MIN_INTERVAL_SECONDS, BLINK_MAX_INTERVAL_SECONDS);
+
+function currentBlinkWeight(t) {
+  if (blinkPhase === "idle") {
+    if (t >= nextBlinkAt) {
+      blinkPhase = "closing";
+      blinkPhaseStartedAt = t;
+    }
+    return 0;
+  }
+  const elapsed = t - blinkPhaseStartedAt;
+  if (blinkPhase === "closing") {
+    if (elapsed >= BLINK_CLOSE_SECONDS) {
+      blinkPhase = "held";
+      blinkPhaseStartedAt = t;
+      return 1;
+    }
+    return elapsed / BLINK_CLOSE_SECONDS;
+  }
+  if (blinkPhase === "held") {
+    if (elapsed >= BLINK_HOLD_SECONDS) {
+      blinkPhase = "opening";
+      blinkPhaseStartedAt = t;
+    }
+    return 1;
+  }
+  if (blinkPhase === "opening") {
+    if (elapsed >= BLINK_OPEN_SECONDS) {
+      blinkPhase = "idle";
+      nextBlinkAt = t + THREE.MathUtils.randFloat(BLINK_MIN_INTERVAL_SECONDS, BLINK_MAX_INTERVAL_SECONDS);
+      return 0;
+    }
+    return 1 - elapsed / BLINK_OPEN_SECONDS;
+  }
+  return 0;
+}
+
+// Mood expression state: one active target name ("neutral" = none) plus a
+// 0..1 weight that eases toward 1 when a mood is targeted and toward 0 when
+// it isn't, so switching moods fades out the old one and fades in the new
+// one instead of snapping between them.
+let targetMood = "neutral";
+let moodWeight = 0;
+let moodSetAt = 0;
+
+function updateMoodExpression(t, delta) {
+  // Gate on whichever is more recent: last time audio was actually heard
+  // playing, or last time a mood was targeted. A short/silent reply skips
+  // the mouth-envelope broadcast entirely (see _playback_loop's `if
+  // envelope:` guard) but still sends an expression -- gating only on
+  // lastAudioActiveAt would let a stale timestamp instantly snap the mood
+  // back to neutral the moment it's set, in that case.
+  const heldSince = Math.max(lastAudioActiveAt, moodSetAt);
+  if (targetMood !== "neutral" && mouthEnvelope === null && t - heldSince > MOOD_HOLD_AFTER_SPEECH_SECONDS) {
+    targetMood = "neutral";
+  }
+  const goal = targetMood === "neutral" ? 0 : 1;
+  const rate = delta / Math.max(0.05, MOOD_BLEND_SECONDS);
+  moodWeight = THREE.MathUtils.clamp(moodWeight + (goal - moodWeight) * Math.min(1, rate * 4), 0, 1);
+  if (!vrm || !vrm.expressionManager) return;
+  for (const name of MOOD_EXPRESSION_NAMES) {
+    vrm.expressionManager.setValue(name, name === targetMood ? moodWeight : 0);
+  }
+}
+
+async function connectAvatarBridge() {
+  let config;
+  try {
+    config = await (await fetch("/config.json")).json();
+  } catch (err) {
+    console.warn("Could not load /config.json; lip-sync disabled.", err);
+    return;
+  }
+  if (!config.bridge_port) return;
+
+  const url = `ws://${location.hostname}:${config.bridge_port}/`;
+  const connect = () => {
+    const ws = new WebSocket(url);
+    ws.onmessage = (event) => {
+      let message;
+      try {
+        message = JSON.parse(event.data);
+      } catch {
+        return;
+      }
+      if (message.type === "mouth" && Array.isArray(message.envelope)) {
+        mouthEnvelope = message.envelope;
+        mouthFrameSeconds = Math.max(0.01, (message.frame_ms || 50) / 1000);
+        mouthStartedAt = clock.elapsedTime;
+        lastAudioActiveAt = clock.elapsedTime;
+      } else if (message.type === "expression" && typeof message.expression === "string") {
+        targetMood = MOOD_EXPRESSION_NAMES.includes(message.expression) ? message.expression : "neutral";
+        moodSetAt = clock.elapsedTime;
+      }
+    };
+    ws.onclose = () => {
+      setTimeout(connect, 2000); // Backend may still be starting up.
+    };
+    ws.onerror = () => ws.close();
+  };
+  connect();
+}
+connectAvatarBridge();
+
+async function loadAvatar() {
+  const config = await (async () => {
+    try {
+      return await (await fetch("/config.json")).json();
+    } catch {
+      return { model_path: "/model.vrm" };
+    }
+  })();
+  const modelUrl = config.model_path || "/model.vrm";
+
+  const loader = new GLTFLoader();
+  loader.register((parser) => new VRMLoaderPlugin(parser));
+  loader.load(
+    modelUrl,
+    (gltf) => {
+      vrm = gltf.userData.vrm;
+      VRMUtils.removeUnnecessaryVertices(gltf.scene);
+      VRMUtils.removeUnnecessaryJoints(gltf.scene);
+      avatarRoot = vrm.scene;
+      // This file faces -Z regardless of VRMUtils.rotateVRM0() (tried both
+      // ways, verified by screenshot with the camera on each side -- calling
+      // it made no visible difference here). Rotate explicitly so she faces
+      // the default +Z camera.
+      avatarRoot.rotation.y = Math.PI;
+      window.vrm = vrm; // Diagnostic exposure only.
+      window.avatarRoot = avatarRoot;
+
+      // Lower the arms from the bind T-pose to a relaxed at-the-sides rest
+      // pose. Rotation sign is mirrored for left/right; magnitude and sign
+      // verified visually via screenshot, not assumed.
+      if (vrm.humanoid) {
+        const armDownRad = THREE.MathUtils.degToRad(ARM_DOWN_DEGREES);
+        const leftUpperArm = vrm.humanoid.getNormalizedBoneNode("leftUpperArm");
+        const rightUpperArm = vrm.humanoid.getNormalizedBoneNode("rightUpperArm");
+        if (leftUpperArm) leftUpperArm.rotation.z = armDownRad;
+        if (rightUpperArm) rightUpperArm.rotation.z = -armDownRad;
+      }
+
+      // This VRM has an extremely dense spring-bone rig (4,466 joints with
+      // colliders) that diverges within seconds -- hair and the skirt
+      // visibly fly apart and the outfit ends up missing entirely by ~10s
+      // in (verified by screenshot, delta-clamping did not fix it). Rather
+      // than fight per-joint stiffness/collider tuning blind, freeze spring
+      // bones entirely: hair/cloth hold their authored rest pose, no risk
+      // of the simulation ever diverging. Expressions/humanoid pose are
+      // untouched -- only this one physics step is skipped.
+      if (vrm.springBoneManager) {
+        vrm.springBoneManager.update = () => {};
+      }
+
+      // Recenter/rescale to fill the frame regardless of the source model's
+      // native units or origin -- unknown ahead of time for an arbitrary file.
+      const box = new THREE.Box3().setFromObject(avatarRoot);
+      const size = new THREE.Vector3();
+      box.getSize(size);
+      const height = Math.max(size.y, 0.001);
+      const targetHeight = 1.7;
+      const scale = targetHeight / height;
+      avatarRoot.scale.setScalar(scale);
+
+      const rescaledBox = new THREE.Box3().setFromObject(avatarRoot);
+      const center = new THREE.Vector3();
+      rescaledBox.getCenter(center);
+      avatarRoot.position.x -= center.x;
+      avatarRoot.position.z -= center.z;
+      avatarRoot.position.y -= rescaledBox.min.y;
+
+      scene.add(avatarRoot);
+      statusEl.textContent = "Columbina";
+      setTimeout(() => { statusEl.style.opacity = "0"; }, 2500);
+    },
+    undefined,
+    (error) => {
+      console.error("Failed to load avatar model", error);
+      statusEl.textContent = "Could not load the 3D model -- check the console.";
+    }
+  );
+}
+loadAvatar();
+
+function animate() {
+  requestAnimationFrame(animate);
+  // getDelta() is the one place per frame allowed to advance the clock;
+  // clock.elapsedTime (updated as its side effect) is read everywhere else
+  // in this file instead of calling getElapsedTime() again, which would
+  // otherwise reset the delta this same tick and starve it back to ~0.
+  const delta = Math.min(clock.getDelta(), MAX_PHYSICS_DELTA_SECONDS);
+  const t = clock.elapsedTime;
+  if (vrm && vrm.humanoid) {
+    const headBone = vrm.humanoid.getNormalizedBoneNode("head");
+    if (headBone) {
+      const swayRad = THREE.MathUtils.degToRad(HEAD_SWAY_DEGREES);
+      headBone.rotation.y = Math.sin((t / HEAD_SWAY_PERIOD_SECONDS) * Math.PI * 2) * swayRad;
+    }
+    const chestBone = vrm.humanoid.getNormalizedBoneNode("chest");
+    if (chestBone) {
+      const breatheRad = THREE.MathUtils.degToRad(CHEST_BREATHE_DEGREES);
+      chestBone.rotation.x = Math.sin((t / CHEST_BREATHE_PERIOD_SECONDS) * Math.PI * 2) * breatheRad;
+    }
+    const hipsBone = vrm.humanoid.getNormalizedBoneNode("hips");
+    if (hipsBone) {
+      const shiftRad = THREE.MathUtils.degToRad(HIPS_SHIFT_DEGREES);
+      // Offset phase from the head sway so the two never look locked together.
+      hipsBone.rotation.z = Math.sin((t / HIPS_SHIFT_PERIOD_SECONDS) * Math.PI * 2 + 1.7) * shiftRad;
+    }
+  }
+  if (vrm && vrm.expressionManager) {
+    vrm.expressionManager.setValue(MOUTH_EXPRESSION_NAME, currentMouthOpenness());
+    vrm.expressionManager.setValue(BLINK_EXPRESSION_NAME, currentBlinkWeight(t));
+  }
+  updateMoodExpression(t, delta);
+  if (vrm) vrm.update(delta);
+  controls.update();
+  renderer.render(scene, camera);
+}
+animate();
+
+window.addEventListener("resize", () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+</script>
+</body>
+</html>

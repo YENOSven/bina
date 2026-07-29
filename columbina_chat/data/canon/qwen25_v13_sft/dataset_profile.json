@@ -1,0 +1,37 @@
+{
+  "version": "qwen25-columbina-style-v13-cleaned-v12",
+  "train_count": 2610,
+  "validation_count": 494,
+  "cleaning_stats": {
+    "train": {
+      "input_count": 3342,
+      "dropped_template_collision": 0,
+      "collapsed_near_duplicate_scenarios": 663,
+      "dropped_duplicate_target_overcap": 0,
+      "dropped_opening_phrase_overcap": 69,
+      "final_count": 2610,
+      "max_opening_phrase_count": {
+        "2": 3,
+        "3": 3,
+        "4": 3
+      }
+    },
+    "validation": {
+      "input_count": 494,
+      "dropped_template_collision": 0,
+      "collapsed_near_duplicate_scenarios": 0,
+      "dropped_duplicate_target_overcap": 0,
+      "dropped_opening_phrase_overcap": 0,
+      "final_count": 494,
+      "max_opening_phrase_count": {
+        "2": 3,
+        "3": 2,
+        "4": 2
+      }
+    }
+  },
+  "leakage_checks": {
+    "cross_split_target_overlap": 0,
+    "cross_split_prompt_overlap": 0
+  }
+}

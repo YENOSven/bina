@@ -9,7 +9,8 @@ description = "Small direct-GGUF local Columbina roleplay engine."
 requires-python = ">=3.11,<3.13"
 dependencies = [
   "PyYAML>=6.0.1,<7",
-  "python-dotenv>=1.0,<2"
+  "python-dotenv>=1.0,<2",
+  "pydantic>=2.6,<3"
 ]
 
 [project.optional-dependencies]
@@ -24,6 +25,9 @@ voice = [
   "faster-whisper>=1.1,<2",
   "silero-vad>=6.2,<7",
   "sounddevice>=0.5,<0.6"
+]
+avatar = [
+  "websockets>=12.0,<14"
 ]
 
 [tool.setuptools.packages.find]

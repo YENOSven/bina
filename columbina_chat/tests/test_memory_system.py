@@ -85,7 +85,13 @@ def test_fast_prompt_includes_relevant_memory_but_not_as_chat_history():
             }
         ],
         generation=GenerationConfig.load().merged({"history_message_limit": 4}),
-        max_prompt_tokens=500,
+        # The real character system prompt alone is ~565 tokens (see
+        # realtime_voice_chat.py's --max-prompt-tokens default/comment) --
+        # a 500 budget can never fit it plus memory regardless of trimming
+        # order, so this must exceed that floor to actually exercise the
+        # "memory survives" behavior rather than always hitting the
+        # zero-memory fallback.
+        max_prompt_tokens=1000,
     )
 
     assert "jasmine tea" in build.messages[0]["content"]

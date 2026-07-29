@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import random
 from dataclasses import dataclass
 
 from columbina_engine.character import CharacterConfig
@@ -95,7 +96,7 @@ class PromptBuilder:
             example_text=format_few_shot_examples(selected_examples),
         )
 
-        system_prompt = self._system_prompt(generation, response_mode, response_budget, correction)
+        system_prompt = self._system_prompt(generation, response_mode, response_budget, correction, plan)
         context = _context_block(
             memories, lore_entries, conversation_summary, user_input=user_input, examples=selected_examples
         )
@@ -130,6 +131,7 @@ class PromptBuilder:
         response_mode: str,
         response_budget: dict,
         correction: str | None,
+        plan: ResponsePlan | None = None,
     ) -> str:
         lines = [
             self.character.system_text(),
@@ -143,6 +145,10 @@ class PromptBuilder:
             lines.append("The established private relationship may include romance; its present tone comes from conversation history.")
         elif generation.relationship_mode == "platonic":
             lines.append("The established private relationship is platonic.")
+        if plan is not None and plan.allow_followup_question:
+            lines.append("If something here genuinely makes you curious, you may end with a real question of your own -- not a service-style one.")
+        if plan is not None and plan.allow_action:
+            lines.append("A brief, true physical reaction or gesture may fit naturally here if the moment calls for it.")
         if correction:
             lines.append(f"The previous draft failed the spoken-output contract: {correction}")
         lines.append("</TURN_CONTEXT>")
@@ -160,8 +166,16 @@ class PromptBuilder:
     ):
         limit = max(768, generation.context_length - generation.max_new_tokens - 192)
 
+        worst_case_plan = ResponsePlan(allow_action=True, allow_followup_question=True)
+
         def total() -> int:
-            text = self._system_prompt(generation, classify_response_mode(user_input, history), generation.budget_for(classify_response_mode(user_input, history)), None)
+            text = self._system_prompt(
+                generation,
+                classify_response_mode(user_input, history),
+                generation.budget_for(classify_response_mode(user_input, history)),
+                None,
+                worst_case_plan,
+            )
             text += user_input
             text += format_memory_context(memories)
             text += example_text
@@ -214,13 +228,17 @@ def _complete_turns(history: list[dict]) -> list[dict]:
 
 def _simple_plan(mode: str, emotional_weight: str, budget: dict, generation: GenerationConfig) -> ResponsePlan:
     words_min, words_max = _word_range(str(budget.get("preferred_words", "8-60")))
+    allow_action = mode in {"affectionate", "comfort", "roleplay_action"} or random.random() < float(
+        budget.get("action_probability", 0.0)
+    )
+    allow_followup_question = random.random() < float(budget.get("followup_question_probability", 0.0))
     return ResponsePlan(
         mode=mode,
         emotional_weight=emotional_weight,
         target_words_min=words_min,
         target_words_max=words_max,
-        allow_action=mode in {"affectionate", "comfort", "roleplay_action"},
-        allow_followup_question=True,
+        allow_action=allow_action,
+        allow_followup_question=allow_followup_question,
         needs_lore=mode == "lore",
         needs_memory=True,
         quality_mode=generation.selected_quality_mode(mode, emotional_weight),

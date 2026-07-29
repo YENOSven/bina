@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hashlib
 import re
+from collections import Counter
 from dataclasses import asdict, dataclass, field
 
 from columbina_engine.contract import validate_reply_contract
@@ -559,6 +560,26 @@ def analyze_recent_response_similarity(text: str, history: list[dict], window: i
     if current_final and final_statements.count(current_final) >= 2:
         return {"severe": True, "reason": "repeated_final_statement", "similarity": 1.0, "response_hash": current_hash}
     return {"severe": False, "reason": None, "similarity": 0.0, "response_hash": current_hash}
+
+
+def repeated_opening_phrases(
+    responses: list[str],
+    word_counts: tuple[int, ...] = (2, 3, 8),
+    min_repeats: int = 2,
+) -> dict[int, list[tuple[str, int]]]:
+    """For independently generated responses to the SAME prompt, return
+    {n: [(phrase, count), ...]} for each n in word_counts where an identical
+    first-n-word opening (after _normalize_response) recurs at least
+    min_repeats times. Batch analogue of analyze_recent_response_similarity's
+    repeated_opening/repeated_first_two_words/repeated_first_eight_words
+    checks, but applied across a batch of candidates for one prompt instead
+    of a rolling conversation history."""
+    hits: dict[int, list[tuple[str, int]]] = {}
+    for n in word_counts:
+        openings = [_first_words(_normalize_response(r), n) for r in responses if r]
+        counts = Counter(o for o in openings if o)
+        hits[n] = [(phrase, count) for phrase, count in counts.items() if count >= min_repeats]
+    return hits
 
 
 def _count_phrase(text: str, phrase: str) -> int:

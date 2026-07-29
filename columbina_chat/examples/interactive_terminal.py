@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import argparse
 import os
 import sys
 from pathlib import Path
@@ -9,13 +10,25 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from columbina_engine import ColumbinaEngine, ColumbinaEngineError
-from columbina_engine.env import load_project_env
+from columbina_engine.env import load_project_env, resolve_model_profile
 
 DEFAULT_MODEL_PATH = Path(r"C:\Models\qwen3.5-4b-instruct-Q4_K_M.gguf")
 
 
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Quick terminal chat against the local Columbina model.")
+    parser.add_argument(
+        "--model-profile",
+        default=None,
+        help="Name of a COLUMBINA_PROFILE_<NAME>_* block in .env; overrides COLUMBINA_MODEL_PROFILE.",
+    )
+    return parser.parse_args()
+
+
 def main() -> int:
     load_project_env(PROJECT_ROOT)
+    args = parse_args()
+    resolve_model_profile(args.model_profile)
     model_path = os.environ.get("COLUMBINA_MODEL_PATH") or str(DEFAULT_MODEL_PATH)
     if not model_path:
         print("No model path provided.")

@@ -13,11 +13,11 @@ model:
   chat_format: auto
 
 generation:
-  temperature: 0.78
+  temperature: 0.62
   top_p: 0.90
   top_k: 40
-  min_p: 0.05
-  repeat_penalty: 1.13
+  min_p: 0.08
+  repeat_penalty: 1.20
   max_new_tokens: 260
   seed: -1
 

@@ -18,7 +18,7 @@ if str(PROJECT_ROOT) not in sys.path:
 from columbina_engine.character import CharacterConfig
 from columbina_engine.config import GenerationConfig, estimate_tokens
 from columbina_engine.model import LocalLlamaModel
-from columbina_engine.quality import ASSISTANT_REGISTER_PHRASES
+from columbina_engine.quality import ASSISTANT_REGISTER_PHRASES, repeated_opening_phrases
 from columbina_engine.quest_canon import (
     QuestCanonStore,
     format_quest_canon,
@@ -76,6 +76,22 @@ CASES = (
     ),
 )
 
+# Repeated-prompt diversity gate: catches canned-opener mode collapse, which
+# CASES above cannot -- each of those runs once per scale. This reproduces
+# the exact failure found in the v8 adapter (see data/canon/qwen25_v9_sft/
+# README.md): asking "Tell me about the moon tonight." repeatedly produced
+# an opening starting with "The moon tonight..." in 8/8 generations across
+# two different sampling configs. Prompts here are open-ended and
+# "safe-canned-reply-prone" -- the shape most likely to trigger a memorized
+# template opener.
+DIVERSITY_CASES = (
+    Case("diversity_moon", "Tell me about the moon tonight."),
+    Case("diversity_identity", "Who are you, and where did you come from?", lore_expected=True),
+    Case("diversity_reflective", "Do you think people can really change?"),
+    Case("diversity_company", "I don't want advice. I just had a strange day and wanted your company."),
+)
+DIVERSITY_REPEATS = 4
+
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
@@ -87,6 +103,13 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--gpu-layers", type=int, default=24)
     parser.add_argument("--output", type=Path, default=PROJECT_ROOT / "evals" / "qwen25_adapter_gate.json")
     parser.add_argument("--seed", type=int, default=3407)
+    parser.add_argument(
+        "--diversity-repeats",
+        type=int,
+        default=DIVERSITY_REPEATS,
+        help="How many times to regenerate each DIVERSITY_CASES prompt per variant, to catch canned-opener "
+        "mode collapse (a single-shot case can't -- see the v9 dataset fix in data/canon/qwen25_v9_sft/README.md).",
+    )
     return parser.parse_args()
 
 
@@ -137,6 +160,50 @@ def main() -> int:
                 print(f"[{case.case_id}] {text}", flush=True)
                 if flags:
                     print(f"  flags={','.join(flags)}", flush=True)
+            for case in DIVERSITY_CASES:
+                lore = canon.search(case.prompt, limit=3) if should_lookup_quest_canon(case.prompt) else []
+                # Deliberately the model's normal sampling config, not an
+                # artificially low-temperature eval-only one -- the whole
+                # point is testing the model's actual prior the way a user
+                # repeating a question would, matching how the v8 bug was
+                # originally found (sampling changes did not fix it there).
+                case_generation = generation
+                if lore:
+                    case_generation = generation.merged(
+                        {"temperature": 0.45, "top_p": 0.75, "min_p": 0.0}
+                    )
+                responses: list[str] = []
+                for repeat_index in range(args.diversity_repeats):
+                    repeat_generation = case_generation.merged({"seed": args.seed + repeat_index * 97})
+                    text = model.generate(_messages(character, case, lore), repeat_generation).strip()
+                    responses.append(text)
+                phrase_hits = repeated_opening_phrases(responses)
+                diversity_flags = [
+                    f"shared_opening_{n}w:{phrase!r}x{count}"
+                    for n, hits in phrase_hits.items()
+                    for phrase, count in hits
+                    if count >= max(3, args.diversity_repeats - 1)
+                ]
+                row = {
+                    "variant": label,
+                    "scale": scale,
+                    "case_id": case.case_id,
+                    "prompt": case.prompt,
+                    "responses": responses,
+                    "word_count": round(sum(len(r.split()) for r in responses) / len(responses), 2),
+                    "seconds": 0.0,
+                    "prompt_tokens": sum(
+                        estimate_tokens(message["content"]) for message in _messages(character, case, lore)
+                    ),
+                    "lore_count": len(lore),
+                    "flags": diversity_flags,
+                }
+                results.append(row)
+                print(f"[{case.case_id}] {len(responses)} repeats", flush=True)
+                for text in responses:
+                    print(f"  - {text}", flush=True)
+                if diversity_flags:
+                    print(f"  flags={','.join(diversity_flags)}", flush=True)
             del model
             gc.collect()
     finally:
@@ -311,15 +378,16 @@ def _markdown(payload: dict) -> str:
             f"{stats['mean_seconds']:.2f}s | {stats['mean_words']:.1f} |"
         )
     for row in payload["results"]:
+        lines.extend(["", f"## {row['variant']} / {row['case_id']}", "", f"**User:** {row['prompt']}", ""])
+        if "responses" in row:
+            for index, text in enumerate(row["responses"]):
+                lines.append(f"**Columbina (repeat {index + 1}):** {text}")
+            lines.append("")
+        else:
+            lines.append(f"**Columbina:** {row['response']}")
+            lines.append("")
         lines.extend(
             [
-                "",
-                f"## {row['variant']} / {row['case_id']}",
-                "",
-                f"**User:** {row['prompt']}",
-                "",
-                f"**Columbina:** {row['response']}",
-                "",
                 f"Flags: {', '.join(row['flags']) if row['flags'] else 'none'}  ",
                 f"Generation: {row['seconds']:.2f}s; words: {row['word_count']}; lore items: {row['lore_count']}",
             ]

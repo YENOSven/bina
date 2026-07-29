@@ -4,6 +4,7 @@ import argparse
 import concurrent.futures
 import difflib
 import hashlib
+import inspect
 import json
 import math
 import os
@@ -28,6 +29,12 @@ from types import SimpleNamespace
 
 import numpy as np
 
+try:
+    from pydantic import BaseModel, ValidationError
+except ModuleNotFoundError:
+    BaseModel = None  # type: ignore[assignment, misc]
+    ValidationError = Exception  # type: ignore[assignment, misc]
+
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
@@ -38,7 +45,7 @@ if str(EXAMPLES_ROOT) not in sys.path:
 from columbina_engine import ColumbinaEngine, ColumbinaEngineError
 from columbina_engine.character import CharacterConfig
 from columbina_engine.config import GenerationConfig, estimate_tokens
-from columbina_engine.env import load_project_env
+from columbina_engine.env import load_project_env, resolve_model_profile
 from columbina_engine.engine import (
     _apply_interactive_generation,
     _final_clean,
@@ -53,6 +60,8 @@ from columbina_engine.quest_canon import (
     format_quest_canon,
     should_lookup_quest_canon,
 )
+from webviewer.avatar_bridge import AvatarBridgeServer
+from webviewer.viewer_server import AvatarViewerServer
 from voice_chat import (
     DEFAULT_MODEL_PATH,
     DEFAULT_TTS_ROOT,
@@ -70,9 +79,63 @@ DEFAULT_GPT_SOVITS_PROMPT_TEXT = (
     "I love the snow. It's so beautiful and peaceful. "
     "Then I can have snowball fights with the kuhanki. Shall we have one now?"
 )
+
+# Emotion-specific TTS reference clips, pulled from the real fine-tuning corpus
+# (TTS/fine_tuning/gpt_sovits_clean_v3) rather than newly recorded -- shortlisted by scanning
+# its transcript for punctuation/keyword signals, then copied here since voice_refs/ is where
+# runtime reference clips live. The single default clip above anchors every line to one calm
+# register regardless of content; these give _classify_reply_emotion somewhere to route
+# clearly excited, playful, or wistful lines instead. Kept deliberately small (3 categories) --
+# a "firm/serious" candidate search came back with nothing that actually sounded commanding
+# from text alone, so it was left out rather than force a weak fit.
+EMOTION_REFERENCE_CLIPS: dict[str, tuple[Path, str]] = {
+    "excited": (
+        DEFAULT_TTS_ROOT / "voice_refs" / "columbina_emotion_excited.wav",
+        "Ah...! Without lightning to give warning... the sound of thunder is quite startling...",
+    ),
+    "playful": (
+        DEFAULT_TTS_ROOT / "voice_refs" / "columbina_emotion_playful.wav",
+        "Happy Moon-Prayer Night, Durin and Hat Guy. Are you here to play the game?",
+    ),
+    "wistful": (
+        DEFAULT_TTS_ROOT / "voice_refs" / "columbina_emotion_wistful.wav",
+        "I've missed you, Sandrone. The whole time I was gone, I was thinking...",
+    ),
+}
+
+_EMOTION_WISTFUL_PATTERN = re.compile(
+    r"\.\.\.|\bmiss(ed|ing)?\b|\blonely\b|\bgrief\b|\bafraid\b|\bsorry\b|\bgone\b", re.IGNORECASE
+)
+_EMOTION_PLAYFUL_PATTERN = re.compile(
+    r"\btease|\bmischie|\bdare\b|\bwager\b|\bguess\b|\bsecret\b|\bshall we\b|\bgame\b", re.IGNORECASE
+)
+_EMOTION_EXCITED_PATTERN = re.compile(r"!")
+
+
+def _classify_reply_emotion(text: str) -> str | None:
+    """Pick an emotion register for TTS reference-clip selection from Columbina's own reply
+    text -- a pure, local, deterministic function with no network call, so it stays fast and
+    keeps the existing TTS cache key (which hashes job text, not which clip was used) valid:
+    the same text always yields the same classification, so a cache hit always matches.
+
+    Checked in this order on purpose: wistful and playful are deliberate, fairly rare signals
+    worth routing on; "!" is common enough in ordinary enthusiastic replies that checking it
+    last keeps it from dominating every borderline case. Returns None (the default calm clip)
+    when nothing clearly matches, rather than guessing.
+    """
+    if not text:
+        return None
+    if _EMOTION_WISTFUL_PATTERN.search(text):
+        return "wistful"
+    if _EMOTION_PLAYFUL_PATTERN.search(text):
+        return "playful"
+    if _EMOTION_EXCITED_PATTERN.search(text):
+        return "excited"
+    return None
 RUNTIME_ROOT_NAME = "realtime_voice_chat"
 LEGACY_RUNTIME_ROOT_NAME = "columbina_voice_runtime"
 DEFAULT_RUNTIME_ROOT = PROJECT_ROOT / "outputs" / RUNTIME_ROOT_NAME
+DEFAULT_AVATAR_MODEL_PATH = PROJECT_ROOT.parent / "2046638781470791277.vrm"
 
 MIN_TEXT_CHARS = 25
 TARGET_TEXT_CHARS = 60
@@ -81,9 +144,14 @@ MAX_TEXT_WAIT_MS = 250
 
 # A GPT-SoVITS take that fails validation (empty/silent/non-finite audio) is
 # retried this many times total before the take is dropped and the reply is
-# left with a missing audio snippet. One retry is thin for a GPU inference
-# call that can have transient hiccups under load.
-TTS_SYNTHESIS_MAX_ATTEMPTS = 3
+# left with a missing audio snippet -- there is no fallback once attempts
+# are exhausted (_tts_loop's outer except just logs and moves on), so this
+# number directly trades "how often does dialogue get silently skipped"
+# against "how long can one take's retries stall the turn". Raised from 3 to
+# 5: real failures here are typically transient GPU contention between the
+# local LLM and GPT-SoVITS (see the retry backoff comment below), and two
+# retries proved thin in practice -- observed as skipped mid-reply audio.
+TTS_SYNTHESIS_MAX_ATTEMPTS = 5
 
 TTS_STREAMING_MODE = 0
 TTS_OVERLAP_LENGTH = 8
@@ -92,7 +160,11 @@ TTS_FRAGMENT_INTERVAL = 0.3
 TTS_SAMPLE_RATE = 32_000
 
 _CLOUD_DISABLED_PROVIDERS: set[str] = set()
+_CLOUD_RATE_LIMITED_UNTIL: dict[str, float] = {}
+_CLOUD_RATE_LIMIT_STRIKES: dict[str, int] = {}
 _CLOUD_PROVIDER_LOCK = threading.Lock()
+_DEFAULT_RATE_LIMIT_COOLDOWN_SECONDS = 30.0
+_MAX_RATE_LIMIT_COOLDOWN_SECONDS = 300.0
 
 AUDIO_CROSSFADE_MS = 16.0
 AUDIO_JITTER_BUFFER_MS = 240.0
@@ -279,6 +351,24 @@ LORE_TOPIC_PATTERN = re.compile(
     re.IGNORECASE,
 )
 
+# Narrower than LORE_TOPIC_PATTERN on purpose: that pattern also gates lore *retrieval*, where
+# casting a wide net is harmless (a false-positive "topic" just means checking quest canon and
+# finding nothing). Here it gates whether a reflective question is kept local as in-universe
+# roleplay -- a false positive means a genuinely out-of-universe question ("what do you think
+# about my relationship with my mom?") gets stuck on the local model's weaker reasoning purely
+# because it contains an ordinary English word ("relationship", "home", "power", "ability",
+# "origin") that overlaps with the lore vocabulary. Proper nouns and Columbina-specific terms
+# only; no generic English words.
+REFLECTIVE_LORE_TOPIC_PATTERN = re.compile(
+    r"\b("
+    r"sandrone|arlecchino|childe|tartaglia|dottore|capitano|pierro|pulcinella|"
+    r"pantalone|signora|scaramouche|fatui|harbinger|traveler|kuuhenki|kuuvahki|"
+    r"kuutar|nod-krai|nod krai|frostmoon|silvermoon|moon|hydro|lunar|snezhnaya|"
+    r"fontaine|mondstadt|liyue|inazuma|sumeru|natlan|teyvat|genshin|lore"
+    r")\b",
+    re.IGNORECASE,
+)
+
 
 @dataclass
 class StreamStats:
@@ -362,6 +452,7 @@ class SpeechJob:
     max_spoken_chars: int | None = None
     max_spoken_sentences: int | None = None
     finish: bool = False
+    emotion: str | None = None
 
 
 @dataclass
@@ -578,6 +669,11 @@ class GptSoVitsClient:
         fragment_interval: float,
         warmup_text: str,
         warmup_output: Path,
+        top_k: int = 15,
+        top_p: float = 1.0,
+        temperature: float = 1.0,
+        repetition_penalty: float = 1.35,
+        text_split_method: str = "cut0",
     ):
         self.url = url.rstrip("/")
         self.endpoint = self.url if self.url.endswith("/tts") else f"{self.url}/tts"
@@ -590,6 +686,11 @@ class GptSoVitsClient:
         self.volume_gain_db = volume_gain_db
         self.speed_factor = max(0.75, min(1.50, speed_factor))
         self.seed = int(seed)
+        self.synth_top_k = top_k
+        self.synth_top_p = top_p
+        self.synth_temperature = temperature
+        self.synth_repetition_penalty = repetition_penalty
+        self.synth_text_split_method = text_split_method
         self.sample_rate = sample_rate
         self.channels = 1
         self.media_type = media_type
@@ -604,7 +705,8 @@ class GptSoVitsClient:
         self.cache_namespace = (
             f"gpt-sovits:{mode}:{media_type}:stream={streaming_mode}:"
             f"overlap={overlap_length}:min={min_chunk_length}:{ref_audio.resolve()}:{prompt_text}:"
-            f"gain={volume_gain_db}:speed={self.speed_factor}:seed={self.seed}"
+            f"gain={volume_gain_db}:speed={self.speed_factor}:seed={self.seed}:"
+            f"top_k={top_k}:top_p={top_p}:temp={temperature}:rep={repetition_penalty}:split={text_split_method}"
         )
         if not self.ref_audio.exists():
             raise RuntimeError(f"GPT-SoVITS reference audio is missing: {self.ref_audio}")
@@ -621,21 +723,21 @@ class GptSoVitsClient:
             except Exception as exc:
                 print(f"GPT-SoVITS warmup file could not be written: {type(exc).__name__}: {exc}")
 
-    def synthesize(self, text: str, output: Path) -> Path:
-        pcm = self.synthesize_pcm(text)
+    def synthesize(self, text: str, output: Path, *, emotion: str | None = None) -> Path:
+        pcm = self.synthesize_pcm(text, emotion=emotion)
         write_pcm_wav(output, pcm)
         return output
 
-    def synthesize_pcm(self, text: str) -> PcmAudio:
-        return self._synthesize_pcm(text, on_pcm_chunk=None)
+    def synthesize_pcm(self, text: str, *, emotion: str | None = None) -> PcmAudio:
+        return self._synthesize_pcm(text, on_pcm_chunk=None, emotion=emotion)
 
-    def synthesize_pcm_completed(self, text: str) -> PcmAudio:
-        return self._synthesize_pcm(text, on_pcm_chunk=None, streaming_mode_override=0)
+    def synthesize_pcm_completed(self, text: str, *, emotion: str | None = None) -> PcmAudio:
+        return self._synthesize_pcm(text, on_pcm_chunk=None, streaming_mode_override=0, emotion=emotion)
 
-    def synthesize_pcm_stream(self, text: str, on_pcm_chunk) -> PcmAudio:
+    def synthesize_pcm_stream(self, text: str, on_pcm_chunk, *, emotion: str | None = None) -> PcmAudio:
         if not self.supports_live_pcm_streaming:
             raise RuntimeError("Live PCM streaming requires GPT-SoVITS raw streaming_mode 1, 2, or 3.")
-        return self._synthesize_pcm(text, on_pcm_chunk=on_pcm_chunk)
+        return self._synthesize_pcm(text, on_pcm_chunk=on_pcm_chunk, emotion=emotion)
 
     @property
     def supports_live_pcm_streaming(self) -> bool:
@@ -653,6 +755,7 @@ class GptSoVitsClient:
         streaming_mode_override: int | None = None,
         media_type_override: str | None = None,
         apply_gain: bool = True,
+        emotion: str | None = None,
     ) -> PcmAudio:
         streaming_mode = (
             self._resolved_streaming_mode()
@@ -663,16 +766,21 @@ class GptSoVitsClient:
         if media_type not in {"raw", "wav"}:
             raise RuntimeError(f"Unsupported GPT-SoVITS media type: {media_type}")
         parallel_infer = False if streaming_mode else True
+        ref_audio, ref_prompt_text = self.ref_audio, self.prompt_text
+        if emotion:
+            override = EMOTION_REFERENCE_CLIPS.get(emotion)
+            if override is not None and override[0].exists():
+                ref_audio, ref_prompt_text = override
         payload = {
             "text": text,
             "text_lang": self.text_lang,
-            "ref_audio_path": str(self.ref_audio.resolve()),
-            "prompt_text": self.prompt_text,
+            "ref_audio_path": str(ref_audio.resolve()),
+            "prompt_text": ref_prompt_text,
             "prompt_lang": self.prompt_lang,
-            "top_k": 15,
-            "top_p": 1.0,
-            "temperature": 1.0,
-            "text_split_method": "cut0",
+            "top_k": self.synth_top_k,
+            "top_p": self.synth_top_p,
+            "temperature": self.synth_temperature,
+            "text_split_method": self.synth_text_split_method,
             "batch_size": 1,
             "batch_threshold": 0.75,
             "split_bucket": True,
@@ -680,7 +788,7 @@ class GptSoVitsClient:
             "fragment_interval": self.fragment_interval,
             "seed": self.seed,
             "parallel_infer": parallel_infer,
-            "repetition_penalty": 1.35,
+            "repetition_penalty": self.synth_repetition_penalty,
             "media_type": media_type,
             "streaming_mode": streaming_mode,
             "overlap_length": self.overlap_length,
@@ -1363,8 +1471,12 @@ class RealtimeSpeech:
         output_device: int | str | None,
         playback_engine: str,
         tts_delivery: str = "quality",
+        avatar_bridge: AvatarBridgeServer | None = None,
+        tts_emotion_switching_enabled: bool = True,
     ):
+        self._avatar_bridge = avatar_bridge
         self.tts = tts
+        self.tts_emotion_switching_enabled = tts_emotion_switching_enabled
         self.output_dir = output_dir
         self.cache_dir = output_dir / "cache"
         self.no_playback = no_playback
@@ -1395,6 +1507,21 @@ class RealtimeSpeech:
         self._turn_tts_jobs_started: dict[int, int] = {}
         self._turn_audio_enqueued_at: dict[int, float] = {}
         self._turn_playback_started_at: dict[int, float] = {}
+        self._turn_expression: dict[int, str] = {}
+        # Set (only) when the live-PCM-streaming preflight below fails.
+        # Deliberately separate from self.playback_engine: the preflight
+        # calls WindowsWaveOutPlayer.prepare(), which is just _ensure_open()
+        # -- the exact same device-open call the regular, already-reliable
+        # non-streaming play() path also uses (and that path already has its
+        # own retry/recovery in _play_pcm_reliably). Downgrading
+        # self.playback_engine to "wav" here used to abandon that
+        # already-working, already-tested waveout path for the rest of the
+        # session over a single non-retried preflight failure, falling back
+        # to winsound.PlaySound instead -- a different, less-tested code
+        # path with its own reliability history (observed: a reply's final
+        # phrase not audibly playing despite no reported error). This flag
+        # disables only the live-streaming attempt itself.
+        self._live_pcm_disabled = False
         self._pcm_player = self._create_pcm_player()
         if not self.no_playback and self.playback_engine == "wav":
             print("Reliable WAV playback is ready on the Windows default output.")
@@ -1408,11 +1535,22 @@ class RealtimeSpeech:
                 self._pcm_player.prepare(sample_rate=int(getattr(tts, "sample_rate", TTS_SAMPLE_RATE)), channels=1)
                 print("Live GPT-SoVITS PCM playback is ready.")
             except Exception as exc:
-                message = f"Live PCM preflight failed; using completed WAV playback: {type(exc).__name__}: {exc}"
+                message = (
+                    f"Live PCM streaming preflight failed; disabling only live streaming "
+                    f"(regular {self.playback_engine} playback is unaffected): "
+                    f"{type(exc).__name__}: {exc}"
+                )
                 print(message)
-                self.playback_engine = "wav"
+                self._live_pcm_disabled = True
                 if hasattr(tts, "streaming_mode"):
                     tts.streaming_mode = 1
+        # Not every synthesize_pcm* implementer (other engines, test fakes) accepts an emotion
+        # kwarg -- only pass it through where the target actually declares it, same pattern as
+        # columbina_engine.model._optional_llama_kwargs, so unrelated TTS backends never break.
+        synthesize_pcm_method = getattr(tts, "synthesize_pcm", None)
+        self._tts_supports_emotion = bool(synthesize_pcm_method) and "emotion" in inspect.signature(
+            synthesize_pcm_method
+        ).parameters
         self._tts_thread = threading.Thread(target=self._tts_loop, name="columbina-tts", daemon=True)
         self._playback_thread = threading.Thread(target=self._playback_loop, name="columbina-playback", daemon=True)
         self._tts_thread.start()
@@ -1455,8 +1593,15 @@ class RealtimeSpeech:
                     generation_id=turn,
                     max_spoken_chars=spoken_chars,
                     max_spoken_sentences=spoken_sentences,
+                    emotion=_classify_reply_emotion(safe_text) if self.tts_emotion_switching_enabled else None,
                 )
             )
+
+    def set_expression_for_turn(self, turn: int, expression: str) -> None:
+        """Records which VRM expression matches this turn's reply mood, read
+        back by _playback_loop when audio for the turn actually starts
+        playing. Safe to call more than once for the same turn (idempotent)."""
+        self._turn_expression[turn] = expression
 
     def finish_generation(self, turn: int) -> None:
         self.tts_queue.put(
@@ -1539,6 +1684,12 @@ class RealtimeSpeech:
                 )
                 break
             time.sleep(0.02)
+        if expected > 0 and played == 0:
+            # A turn that produces zero audio is otherwise only visible as a
+            # scrolling "TTS error: ..." line easy to miss in a voice app --
+            # nobody watches the terminal while listening for a reply. Make
+            # complete silence for a turn impossible to overlook.
+            print(f"*** Columbina's response for turn {turn} was not spoken ({failed} TTS failure(s)). ***")
         self.print_errors()
         settle_seconds = max(0, settle_ms) / 1000
         if settle_seconds and not self.no_playback:
@@ -1567,11 +1718,13 @@ class RealtimeSpeech:
                     continue
                 if self._generation_gate.is_stale(job.generation_id):
                     self._record_stat(job.turn, "stale_tts_jobs_discarded", 1, add=True)
+                    self.errors.put(f"Silently dropped TTS job for turn {job.turn} (superseded before synthesis started).")
                     continue
                 tts_job_number = self._turn_tts_jobs_started.get(job.turn, 0) + 1
                 self._turn_tts_jobs_started[job.turn] = tts_job_number
                 use_live_pcm = (
                     self.tts_delivery == "low-latency"
+                    and not self._live_pcm_disabled
                     and
                     tts_job_number == 1
                     and self.playback_engine in {"sounddevice", "waveout"}
@@ -1645,20 +1798,21 @@ class RealtimeSpeech:
                 max_synthesis_attempts = TTS_SYNTHESIS_MAX_ATTEMPTS
                 for synthesis_attempt in range(max_synthesis_attempts):
                     try:
+                        emotion_kwargs = {"emotion": job.emotion} if self._tts_supports_emotion else {}
                         if hasattr(self.tts, "synthesize_pcm"):
                             if use_live_pcm:
                                 try:
-                                    pcm = self.tts.synthesize_pcm_stream(job.text, enqueue_pcm_chunk)
+                                    pcm = self.tts.synthesize_pcm_stream(job.text, enqueue_pcm_chunk, **emotion_kwargs)
                                 except Exception:
                                     if streamed_chunks:
                                         raise
                                     self._record_stat(job.turn, "tts_live_stream_fallbacks", 1, add=True)
-                                    pcm = self.tts.synthesize_pcm_completed(job.text)
+                                    pcm = self.tts.synthesize_pcm_completed(job.text, **emotion_kwargs)
                             elif use_completed_followup:
-                                pcm = self.tts.synthesize_pcm_completed(job.text)
+                                pcm = self.tts.synthesize_pcm_completed(job.text, **emotion_kwargs)
                                 self._record_stat(job.turn, "tts_quality_followups", 1, add=True)
                             else:
-                                pcm = self.tts.synthesize_pcm(job.text)
+                                pcm = self.tts.synthesize_pcm(job.text, **emotion_kwargs)
                             audio_issue = _pcm_audio_issue(pcm)
                             if audio_issue is not None:
                                 raise RuntimeError(f"GPT-SoVITS {audio_issue}")
@@ -1674,9 +1828,20 @@ class RealtimeSpeech:
                             raise
                         self._record_stat(job.turn, "tts_synthesis_retries", 1, add=True)
                         print(
-                            "TTS returned unusable audio; retrying the same utterance "
+                            f"TTS returned unusable audio (attempt {synthesis_attempt + 1}/"
+                            f"{max_synthesis_attempts}); retrying the same utterance "
                             f"({attempts_left} attempt(s) left)."
                         )
+                        # A brief, growing pause before retrying: many real
+                        # failures here are transient GPU contention (the
+                        # local LLM and TTS now regularly run concurrently
+                        # under a local-first response framework), which
+                        # often clears within a second or two rather than
+                        # being a persistent error worth retrying against
+                        # immediately. Growing the delay on later attempts
+                        # gives slower-clearing contention more room without
+                        # penalizing the common one-retry-and-done case.
+                        time.sleep(0.4 * (synthesis_attempt + 1))
                 wall = time.perf_counter() - started
                 if pcm is not None:
                     self._record_stat(job.turn, "tts_audio_seconds", pcm.duration_seconds, add=True)
@@ -1688,6 +1853,9 @@ class RealtimeSpeech:
                 self._record_stat(job.turn, "tts_jobs", 1, add=True)
                 if self._generation_gate.is_stale(job.generation_id):
                     self._record_stat(job.turn, "stale_audio_chunks_discarded", 1, add=True)
+                    self.errors.put(
+                        f"Silently dropped synthesized audio for turn {job.turn} (superseded during synthesis)."
+                    )
                     continue
                 if streamed_chunks == 0:
                     self._record_first_audio_ready(job.turn, job.enqueued_at)
@@ -1705,6 +1873,17 @@ class RealtimeSpeech:
                 self._store_cache(spoken, cache_path)
             except Exception as exc:
                 self._record_stat(job.turn, "tts_failures", 1, add=True)
+                # This take is gone -- all TTS_SYNTHESIS_MAX_ATTEMPTS attempts
+                # were exhausted (or the job errored outside the retry loop),
+                # there is no further fallback, and the reply will have a
+                # missing audio snippet where this take was. Print
+                # immediately (not just queued for the next print_errors()
+                # drain) since this is the actual "dialogue got skipped"
+                # failure mode, not a routine retry.
+                print(
+                    f"TTS FAILURE (dialogue dropped): turn {job.turn} lost a take "
+                    f"after all retries -- {type(exc).__name__}: {exc}"
+                )
                 self.errors.put(f"TTS error: {type(exc).__name__}: {exc}")
             finally:
                 self.tts_queue.task_done()
@@ -1758,6 +1937,9 @@ class RealtimeSpeech:
                     continue
                 if self._generation_gate.is_stale(job.generation_id):
                     self._record_stat(job.turn, "stale_playback_chunks_discarded", 1, add=True)
+                    self.errors.put(
+                        f"Silently dropped ready audio for turn {job.turn} before it could play (superseded)."
+                    )
                     continue
                 previous_sequence = self._last_playback_sequence.get(job.turn, 0)
                 if job.sequence <= previous_sequence:
@@ -1775,6 +1957,15 @@ class RealtimeSpeech:
                 playback_queue_wait = started - job.playback_enqueued_at
                 self._record_stat(job.turn, "playback_queue_wait_seconds", playback_queue_wait, add=True)
                 self._record_stat(job.turn, "playback_dispatch_seconds", playback_queue_wait, add=True)
+                if self._avatar_bridge is not None and job.audio is not None:
+                    envelope = _compute_mouth_envelope(job.audio)
+                    if envelope:
+                        self._avatar_bridge.broadcast_mouth_envelope(
+                            turn=job.turn, envelope=envelope, frame_ms=_MOUTH_ENVELOPE_FRAME_MS
+                        )
+                    expression = self._turn_expression.get(job.turn)
+                    if expression:
+                        self._avatar_bridge.broadcast_expression(turn=job.turn, expression=expression)
                 played_ok = True
                 if not self.no_playback:
                     if self.playback_engine == "wav" and job.path is not None:
@@ -2207,6 +2398,11 @@ def parse_args() -> argparse.Namespace:
         description="Lower-latency Columbina voice chat with streaming local LLM output and uniform TTS playback."
     )
     parser.add_argument("--model-path", type=Path, default=None)
+    parser.add_argument(
+        "--model-profile",
+        default=None,
+        help="Name of a COLUMBINA_PROFILE_<NAME>_* block in .env; overrides COLUMBINA_MODEL_PROFILE.",
+    )
     parser.add_argument("--whisper-model", default="base.en")
     parser.add_argument("--whisper-device", default="cuda", choices=["cuda", "cpu"])
     parser.add_argument("--whisper-compute-type", default="float16")
@@ -2310,6 +2506,32 @@ def parse_args() -> argparse.Namespace:
         help="Stable GPT-SoVITS sampling seed. Use -1 only when deliberately testing random prosody.",
     )
     parser.add_argument(
+        "--gpt-sovits-top-k",
+        type=int,
+        default=int(os.environ.get("GPT_SOVITS_TOP_K", "15")),
+    )
+    parser.add_argument(
+        "--gpt-sovits-top-p",
+        type=float,
+        default=float(os.environ.get("GPT_SOVITS_TOP_P", "1.0")),
+    )
+    parser.add_argument(
+        "--gpt-sovits-temperature",
+        type=float,
+        default=float(os.environ.get("GPT_SOVITS_TEMPERATURE", "1.0")),
+    )
+    parser.add_argument(
+        "--gpt-sovits-repetition-penalty",
+        type=float,
+        default=float(os.environ.get("GPT_SOVITS_REPETITION_PENALTY", "1.35")),
+    )
+    parser.add_argument(
+        "--gpt-sovits-text-split-method",
+        default=os.environ.get("GPT_SOVITS_TEXT_SPLIT_METHOD", "cut0"),
+        help="GPT-SoVITS internal text splitting for one synthesis call; 'cut0' means no further splitting "
+        "(the realtime pipeline already sends short chunks). Other values: cut1..cut5.",
+    )
+    parser.add_argument(
         "--gpt-sovits-media-type",
         default=os.environ.get("GPT_SOVITS_MEDIA_TYPE", "raw"),
         choices=["raw", "wav"],
@@ -2361,6 +2583,15 @@ def parse_args() -> argparse.Namespace:
         ),
     )
     parser.add_argument("--tts-schedule", default="auto", choices=["auto", "stream", "after-llm"])
+    parser.add_argument(
+        "--tts-emotion-switching-enabled",
+        action=argparse.BooleanOptionalAction,
+        default=_env_bool("TTS_EMOTION_SWITCHING_ENABLED", True),
+        help="Pick an emotion-specific GPT-SoVITS reference clip (excited/playful/wistful) per "
+        "reply based on its own text, instead of anchoring every line to one calm reference clip. "
+        "Classification is local text pattern matching, no extra network call. Falls back to the "
+        "default reference clip on any missing file or unmatched text -- never blocks synthesis.",
+    )
     parser.add_argument(
         "--lookahead-first-chars",
         type=int,
@@ -2414,7 +2645,15 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--block-ms", type=int, default=25)
     parser.add_argument("--silence-ms", type=int, default=350)
     parser.add_argument("--min-record-seconds", type=float, default=0.30)
-    parser.add_argument("--max-record-seconds", type=float, default=5.0)
+    parser.add_argument(
+        "--max-record-seconds",
+        type=float,
+        default=float(os.environ.get("MAX_RECORD_SECONDS", "20.0")),
+        help="Hard cap on one recording -- speech is force-cut here ('Reached max recording "
+        "length.') even mid-sentence, regardless of the silence-based end-of-turn detection. "
+        "5.0 (the old default) truncated any thought longer than a short sentence; raised to "
+        "give normal, multi-sentence turns real room.",
+    )
     parser.add_argument("--threshold-multiplier", type=float, default=2.0)
     parser.add_argument("--min-threshold", type=float, default=0.006)
     parser.add_argument("--end-threshold-ratio", type=float, default=0.50)
@@ -2484,7 +2723,14 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--llm-mode", default="fast", choices=["fast", "full"])
     parser.add_argument("--quality-mode", default="fast", choices=["fast", "auto", "quality"])
-    parser.add_argument("--max-prompt-tokens", type=int, default=700)
+    parser.add_argument(
+        "--max-prompt-tokens",
+        type=int,
+        default=int(os.environ.get("MAX_PROMPT_TOKENS", "2000")),
+        help="The character system prompt alone is ~565 tokens; 700 left almost no room for "
+        "history, lore, or recalled memory and caused the budget cascade below to drop them on "
+        "nearly every turn. 2000 leaves real headroom within the default 4096 context.",
+    )
     parser.add_argument("--chunk-min-chars", type=int, default=MIN_TEXT_CHARS)
     parser.add_argument("--first-chunk-chars", type=int, default=TARGET_TEXT_CHARS)
     parser.add_argument("--chunk-target-chars", type=int, default=TARGET_TEXT_CHARS)
@@ -2511,8 +2757,82 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--voice-noise-filter",
         action=argparse.BooleanOptionalAction,
-        default=_env_bool("VOICE_NOISE_FILTER", False),
-        help="Drop repeated-token transcripts such as pure background loops. Disabled by default to avoid hiding user speech.",
+        default=_env_bool("VOICE_NOISE_FILTER", True),
+        help="Drop repeated-token transcripts such as pure background/static loops -- Whisper's classic "
+        "hallucination pattern on non-speech audio. Only matches highly repetitive text, so real speech "
+        "is not affected.",
+    )
+    parser.add_argument(
+        "--require-wake-word",
+        action=argparse.BooleanOptionalAction,
+        default=_env_bool("REQUIRE_WAKE_WORD", True),
+        help="Mentioning 'Columbina' or 'Bina' opens a conversation; while it's open, follow-ups don't need "
+        "the name again until the conversation is judged to have ended (see --conversation-active-timeout-seconds "
+        "and --conversation-end-detection-enabled). Exit phrases always work regardless.",
+    )
+    parser.add_argument(
+        "--conversation-active-timeout-seconds",
+        type=float,
+        default=float(os.environ.get("CONVERSATION_ACTIVE_TIMEOUT_SECONDS", "60")),
+        help="Inactivity backstop: an open conversation closes if no addressed-or-in-conversation utterance "
+        "arrives within this many seconds, regardless of what the end-detection classifier says.",
+    )
+    parser.add_argument(
+        "--conversation-end-detection-enabled",
+        action=argparse.BooleanOptionalAction,
+        default=_env_bool("CONVERSATION_END_DETECTION_ENABLED", True),
+        help="Ask a fast cloud model after each turn whether the exchange reached a natural close (farewell, "
+        "clear topic exit). Runs in the background and never delays a reply; the inactivity timeout above is "
+        "the fallback when this is off, rate-limited, or fails.",
+    )
+    parser.add_argument(
+        "--addressivity-check-enabled",
+        action=argparse.BooleanOptionalAction,
+        default=_env_bool("ADDRESSIVITY_CHECK_ENABLED", True),
+        help="While a conversation is open on session continuity alone (no fresh wake word), ask a fast cloud "
+        "model whether the new utterance is actually directed at Columbina versus overheard background "
+        "chatter in a noisy room. Adds one short cloud call per such utterance; fails open (treats speech as "
+        "directed at her) on any timeout, rate limit, or missing key, so it never makes her go silent.",
+    )
+    parser.add_argument(
+        "--addressivity-check-timeout-seconds",
+        type=float,
+        default=float(os.environ.get("ADDRESSIVITY_CHECK_TIMEOUT_SECONDS", "1.5")),
+        help="Timeout for the addressivity check above. Kept short since, unlike the end-detection check, "
+        "this one runs synchronously before deciding whether to respond at all.",
+    )
+    parser.add_argument(
+        "--avatar-viewer-enabled",
+        action=argparse.BooleanOptionalAction,
+        default=_env_bool("AVATAR_VIEWER_ENABLED", True),
+        help="Serve the 3D model in a browser tab for the duration of the session, with real-time lip-sync, "
+        "blinking, idle sway/breathing motion, and mood expressions driven by the reply being spoken.",
+    )
+    parser.add_argument(
+        "--avatar-model-path",
+        type=Path,
+        default=Path(os.environ.get("AVATAR_MODEL_PATH", "")) if os.environ.get("AVATAR_MODEL_PATH") else DEFAULT_AVATAR_MODEL_PATH,
+        help="Path to the GLB model served to the avatar viewer.",
+    )
+    parser.add_argument(
+        "--avatar-viewer-port",
+        type=int,
+        default=int(os.environ.get("AVATAR_VIEWER_PORT", "8765")),
+        help="Local port the avatar viewer's HTTP server listens on.",
+    )
+    parser.add_argument(
+        "--avatar-lip-sync-enabled",
+        action=argparse.BooleanOptionalAction,
+        default=_env_bool("AVATAR_LIP_SYNC_ENABLED", True),
+        help="Stream a jaw-openness envelope to the avatar viewer over a WebSocket, in sync with played audio. "
+        "Only moves the jaw bone (no eyelid bones on the default model, so no blinking yet); has no effect if "
+        "the loaded model isn't rigged with a jaw bone the viewer can identify.",
+    )
+    parser.add_argument(
+        "--avatar-bridge-port",
+        type=int,
+        default=int(os.environ.get("AVATAR_BRIDGE_PORT", "8766")),
+        help="Local port the avatar lip-sync WebSocket bridge listens on.",
     )
     parser.add_argument(
         "--cloud-enabled",
@@ -2583,6 +2903,28 @@ def parse_args() -> argparse.Namespace:
         type=float,
         default=float(os.environ.get("CLOUD_DIALOGUE_TIMEOUT_SECONDS", "3.0")),
         help="Maximum normal-turn deadline for the single cloud dialogue writer before local Qwen takes over.",
+    )
+    parser.add_argument(
+        "--cloud-critique-enabled",
+        action=argparse.BooleanOptionalAction,
+        default=_env_bool("CLOUD_CRITIQUE_ENABLED", False),
+        help="Run a second, fast cloud check that can revise an unclear/broken reply before it's spoken, on "
+        "top of the dialogue call already made every turn. Off by default -- the local analyze_response "
+        "heuristic already retries severe failures for free; this is an extra cloud call for marginal "
+        "additional coverage, worth avoiding when rate limits are tight. Only applies to the blocking "
+        "(non-streaming) dialogue path; never adds time beyond --cloud-dialogue-timeout-seconds when enabled.",
+    )
+    parser.add_argument(
+        "--cloud-critique-timeout-seconds",
+        type=float,
+        default=float(os.environ.get("CLOUD_CRITIQUE_TIMEOUT_SECONDS", "0.4")),
+        help="Sub-budget for the cloud critique call, capped by whatever's left of "
+        "--cloud-dialogue-timeout-seconds. On timeout the original reply is used unchanged.",
+    )
+    parser.add_argument(
+        "--cloud-critique-model",
+        default=os.environ.get("CLOUD_CRITIQUE_MODEL", "openai/gpt-oss-20b"),
+        help="Fast Groq model used only for the self-critique check.",
     )
     parser.add_argument(
         "--parallel-cloud-wait-seconds",
@@ -2718,6 +3060,7 @@ def parse_args() -> argparse.Namespace:
 def main() -> int:
     load_project_env(PROJECT_ROOT)
     args = parse_args()
+    resolve_model_profile(args.model_profile)
     runtime_session: RuntimeSession | None = None
     if _response_framework(args) == "local":
         print("Privacy mode: local Qwen, local memory, and local canon retrieval only.")
@@ -2748,18 +3091,38 @@ def main() -> int:
     print(f"Runtime audio: {runtime_session.session_dir}")
     print("Previous session audio was cleared; this run remains available until the next launch.")
 
+    avatar_viewer: AvatarViewerServer | None = None
+    avatar_bridge: AvatarBridgeServer | None = None
+    if args.avatar_viewer_enabled:
+        bridge_port = args.avatar_bridge_port if args.avatar_lip_sync_enabled else None
+        avatar_viewer = AvatarViewerServer(
+            model_path=args.avatar_model_path, port=args.avatar_viewer_port, bridge_port=bridge_port
+        )
+        try:
+            avatar_viewer.start()
+            if bridge_port is not None:
+                avatar_bridge = AvatarBridgeServer(port=bridge_port)
+                avatar_bridge.start()
+                print(f"Avatar viewer: {avatar_viewer.url} (jaw lip-sync live on {avatar_bridge.url}).")
+            else:
+                print(f"Avatar viewer: {avatar_viewer.url} (idle motion only; lip-sync disabled).")
+        except (OSError, FileNotFoundError) as exc:
+            print(f"Avatar viewer unavailable, continuing without it: {exc}")
+            avatar_viewer = None
+            avatar_bridge = None
+            avatar_bridge = None
+
     input_device = _parse_device(args.input_device)
     output_device = _parse_device(args.output_device)
     model_path = args.model_path or Path(os.environ.get("COLUMBINA_MODEL_PATH") or DEFAULT_MODEL_PATH)
 
     speech = None
     local_fallback = LocalEngineFallback(model_path)
-    engine: ColumbinaEngine | None = None
+    # Always loaded up front, even when the cloud writer is available: with
+    # frequent rate limiting, the first fallback of the session must not also
+    # pay for a cold GGUF load in the middle of a turn the user is waiting on.
+    engine: ColumbinaEngine | None = local_fallback.get()
     try:
-        if _response_framework(args) != "quality-cloud" or not _groq_is_available(args):
-            engine = local_fallback.get()
-        else:
-            print("Local Qwen fallback: deferred until a cloud dialogue request fails.")
         transcriber = WhisperTranscriber(
             model_size=args.whisper_model,
             device=args.whisper_device,
@@ -2812,6 +3175,11 @@ def main() -> int:
                     fragment_interval=args.gpt_sovits_fragment_interval,
                     warmup_text=args.gpt_sovits_warmup_text if args.gpt_sovits_warmup else "",
                     warmup_output=args.tts_dir / "_gpt_sovits_warmup.wav",
+                    top_k=args.gpt_sovits_top_k,
+                    top_p=args.gpt_sovits_top_p,
+                    temperature=args.gpt_sovits_temperature,
+                    repetition_penalty=args.gpt_sovits_repetition_penalty,
+                    text_split_method=args.gpt_sovits_text_split_method,
                 )
             else:
                 tts = TTSWorkerClient(
@@ -2833,6 +3201,8 @@ def main() -> int:
                 output_device=output_device,
                 playback_engine=args.playback_engine,
                 tts_delivery=args.tts_delivery,
+                avatar_bridge=avatar_bridge,
+                tts_emotion_switching_enabled=args.tts_emotion_switching_enabled,
             )
         listener.calibrate()
     except (ColumbinaEngineError, RuntimeError, OSError) as exc:
@@ -2874,6 +3244,12 @@ def main() -> int:
     )
     history_message_cap = max(2, args.memory_recent_turns * 2)
     turn = 0
+    conversation_active = False
+    conversation_active_until = 0.0
+    conversation_end_future: concurrent.futures.Future | None = None
+    conversation_state_executor = concurrent.futures.ThreadPoolExecutor(
+        max_workers=1, thread_name_prefix="conversation-state"
+    )
     try:
         while True:
             turn += 1
@@ -2919,6 +3295,33 @@ def main() -> int:
             if _should_exit(user_text):
                 print("Voice chat stopped.")
                 break
+            now = time.perf_counter()
+            if conversation_end_future is not None and conversation_end_future.done():
+                try:
+                    if conversation_end_future.result():
+                        conversation_active = False
+                except Exception:
+                    pass  # A background classifier failure must never affect the loop.
+                conversation_end_future = None
+            if conversation_active and now >= conversation_active_until:
+                conversation_active = False
+            mentions_name = _mentions_wake_word(user_text)
+            if args.require_wake_word and not conversation_active and not mentions_name:
+                print("(Not addressed to Columbina; listening again.)")
+                continue
+            if (
+                args.require_wake_word
+                and conversation_active
+                and not mentions_name
+                and args.addressivity_check_enabled
+                and _groq_is_available(args)
+                and not _check_addressed_to_columbina(user_text=user_text, history=history, args=args)
+            ):
+                print("(Sounds like background chatter, not addressed to Columbina; listening again.)")
+                continue
+            if mentions_name or conversation_active:
+                conversation_active = True
+                conversation_active_until = now + args.conversation_active_timeout_seconds
 
             llm_started = time.perf_counter()
             stats = stream_reply(
@@ -2936,6 +3339,18 @@ def main() -> int:
             if speech is not None:
                 speech.finish_generation(turn)
             llm_seconds = time.perf_counter() - llm_started
+            if conversation_end_future is None or conversation_end_future.done():
+                if (
+                    args.require_wake_word
+                    and args.conversation_end_detection_enabled
+                    and _plausible_conversation_close(user_text)
+                    and _groq_is_available(args)
+                ):
+                    conversation_end_future = conversation_state_executor.submit(
+                        _check_conversation_ended, user_text=user_text, reply_text=stats.text, args=args
+                    )
+                else:
+                    conversation_end_future = None
             if conversation_memory is not None:
                 try:
                     conversation_memory.remember_turn(user_text, stats.text)
@@ -3080,8 +3495,13 @@ def main() -> int:
             speech.cancel_generation()
         print("\nVoice chat stopped.")
     finally:
+        conversation_state_executor.shutdown(wait=False)
         if speech is not None:
             speech.close()
+        if avatar_bridge is not None:
+            avatar_bridge.stop()
+        if avatar_viewer is not None:
+            avatar_viewer.stop()
         if conversation_memory is not None:
             conversation_memory.close()
         if quest_canon is not None:
@@ -3457,6 +3877,27 @@ def stream_reply(
         )
         if retry_text and not find_canon_conflicts(retry_text, selected_lore):
             text = retry_text
+    # Only gate here when nothing has been spoken yet: the streaming branch
+    # above already queued earlier chunks to TTS as they were generated, so
+    # by this point a severe-failure check on the full text would be too
+    # late to stop audio that's already playing (same constraint as the
+    # cloud dialogue path's blocking-only check).
+    if not stream_tts and analyze_response(text, user_input=user_text).severe_failure:
+        qwen_retries += 1
+        try:
+            correction_messages = _messages_with_retry_instruction(build.messages, correction_instruction())
+            correction_generation = generation.merged({"temperature": 0.3})
+            correction_raw = engine.model.generate(correction_messages, correction_generation)
+            correction_text = _finish_realtime_text(
+                _clean_chunk(str(correction_raw or ""), user_input=user_text)
+            )
+            if correction_text and not analyze_response(correction_text, user_input=user_text).severe_failure:
+                text = correction_text
+        except LocalModelGenerationError:
+            # The original (flagged) text is still better than no speech at
+            # all this turn -- an optional correction attempt must never be
+            # able to silence a turn that would otherwise have played.
+            print("Severe-failure correction retry failed; speaking the original draft instead.")
     if defer_grounded_output:
         print(text)
     if speech is not None and stream_tts and tts_pending_parts:
@@ -3526,8 +3967,37 @@ def _emit_immediate_reply(
     )
 
 
+# Maps the response profile already computed per-turn by select_response_profile
+# (see DEFAULT_RESPONSE_BUDGETS in columbina_engine/config.py) onto one of the
+# VRM's actual facial-expression names, confirmed present on the live model via
+# a headless Playwright check of vrm.expressionManager.expressions: neutral,
+# happy, angry, sad, relaxed (VRM 0.x Joy/Angry/Sorrow/Fun presets, remapped by
+# three-vrm's loader), plus aa/blink already used for lip-sync/blinking.
+_EXPRESSION_BY_RESPONSE_PROFILE = {
+    "affectionate": "happy",
+    "comfort": "happy",
+    "playful": "relaxed",
+    "roleplay_action": "happy",
+    "conflict": "sad",
+    "casual": "neutral",
+    "practical": "neutral",
+    "lore": "neutral",
+    "out_of_character": "neutral",
+    "story": "neutral",
+    "long_form": "neutral",
+}
+
+
+def _expression_for_response_profile(profile_name: str) -> str:
+    return _EXPRESSION_BY_RESPONSE_PROFILE.get(str(profile_name or "").strip(), "neutral")
+
+
 def _queue_speech(speech, text: str, output: Path, *, turn: int, args: argparse.Namespace) -> None:
     speech_text = _prepare_tts_text(text)
+    if hasattr(speech, "set_expression_for_turn"):
+        speech.set_expression_for_turn(
+            turn, _expression_for_response_profile(getattr(args, "response_profile", ""))
+        )
     try:
         speech.speak(
             speech_text,
@@ -3588,7 +4058,10 @@ def _build_fast_realtime_prompt(
     estimated = sum(estimate_tokens(message["content"]) for message in messages)
     # Conversation memory and lore are load-bearing facts; the voice reference
     # is a nice-to-have style aid, so it is the first thing dropped under a
-    # tight token budget.
+    # tight token budget. Recent verbatim history is dropped next, since it is
+    # the most redundant with what's already been said this session -- recalled
+    # long-term memory (the whole point of "does she remember") is the last
+    # thing trimmed, not the first.
     if estimated > max_prompt_tokens and include_voice_reference:
         return _build_fast_realtime_prompt(
             user_input=user_input,
@@ -3596,6 +4069,17 @@ def _build_fast_realtime_prompt(
             lore_entries=lore_entries,
             memory_entries=memory_entries,
             generation=generation,
+            max_prompt_tokens=max_prompt_tokens,
+            response_profile=response_profile,
+            include_voice_reference=False,
+        )
+    if estimated > max_prompt_tokens and generation.history_message_limit > 2:
+        return _build_fast_realtime_prompt(
+            user_input=user_input,
+            history=history,
+            lore_entries=lore_entries,
+            memory_entries=memory_entries,
+            generation=generation.merged({"history_message_limit": 2}),
             max_prompt_tokens=max_prompt_tokens,
             response_profile=response_profile,
             include_voice_reference=False,
@@ -3611,12 +4095,6 @@ def _build_fast_realtime_prompt(
             response_profile=response_profile,
             include_voice_reference=False,
         )
-    if estimated > max_prompt_tokens and history:
-        smaller_generation = generation.merged({"history_message_limit": 2})
-        messages = [{"role": "system", "content": "\n\n".join(lines)}]
-        messages.extend(_fast_history(history, smaller_generation.history_message_limit))
-        messages.append({"role": "user", "content": user_input.strip()})
-        estimated = sum(estimate_tokens(message["content"]) for message in messages)
     return FastPromptBuild(
         messages=messages,
         selected_lore=lore_entries,
@@ -3699,7 +4177,7 @@ def _needs_reflective_reasoning(text: str) -> bool:
     """Route only turns that genuinely ask for inference beyond a 4B model's safe grounding."""
 
     compact = _compact_voice_text(text)
-    if len(compact.split()) < 3 or _request_mentions_lore_topic(compact):
+    if len(compact.split()) < 3 or REFLECTIVE_LORE_TOPIC_PATTERN.search(compact):
         return False
     return bool(REFLECTIVE_EXPLICIT_PATTERN.search(compact))
 
@@ -3834,7 +4312,14 @@ def _groq_api_key(purpose: str = "responder") -> str:
             if value:
                 return value
         return ""
-    for name in ("GROQ_RESPONDER_API_KEY", "GROK_RESPONDER_API_KEY", "GROQ_API_KEY", "GROK_API_KEY"):
+    for name in (
+        "OPENAI_RESPONDER_API_KEY",
+        "OPENAI_API_KEY",
+        "GROQ_RESPONDER_API_KEY",
+        "GROK_RESPONDER_API_KEY",
+        "GROQ_API_KEY",
+        "GROK_API_KEY",
+    ):
         value = os.environ.get(name)
         if value:
             return value
@@ -3845,27 +4330,66 @@ def _groq_is_available(args: argparse.Namespace, *, purpose: str = "responder") 
     api_key = _groq_api_key(purpose)
     if not getattr(args, "groq_enabled", False) or not api_key:
         return False
+    provider = _cloud_provider_for_key(api_key)
     with _CLOUD_PROVIDER_LOCK:
-        return _cloud_provider_for_key(api_key) not in _CLOUD_DISABLED_PROVIDERS
+        if provider in _CLOUD_DISABLED_PROVIDERS:
+            return False
+        resume_at = _CLOUD_RATE_LIMITED_UNTIL.get(provider)
+    return resume_at is None or time.perf_counter() >= resume_at
 
 
 def _cloud_provider_for_key(api_key: str) -> str:
-    return "xai" if str(api_key or "").strip().lower().startswith("xai-") else "groq"
+    key = str(api_key or "").strip().lower()
+    if key.startswith("xai-"):
+        return "xai"
+    if key.startswith("sk-"):
+        return "openai"
+    return "groq"
 
 
 def _cloud_provider_label(api_key: str) -> str:
-    return "Grok" if _cloud_provider_for_key(api_key) == "xai" else "Groq GPT-OSS"
+    provider = _cloud_provider_for_key(api_key)
+    if provider == "xai":
+        return "Grok"
+    if provider == "openai":
+        return "OpenAI"
+    return "Groq GPT-OSS"
 
 
 def _cloud_source_name(api_key: str) -> str:
-    return "grok" if _cloud_provider_for_key(api_key) == "xai" else "groq"
+    provider = _cloud_provider_for_key(api_key)
+    if provider == "xai":
+        return "grok"
+    if provider == "openai":
+        return "openai"
+    return "groq"
+
+
+def _cloud_endpoint_for_provider(provider: str) -> str:
+    if provider == "xai":
+        return "https://api.x.ai/v1/chat/completions"
+    if provider == "openai":
+        return "https://api.openai.com/v1/chat/completions"
+    return "https://api.groq.com/openai/v1/chat/completions"
 
 
 def _cloud_model_for_key(api_key: str, configured_model: str) -> str:
-    if _cloud_provider_for_key(api_key) == "xai":
+    provider = _cloud_provider_for_key(api_key)
+    if provider == "xai":
         if configured_model and not str(configured_model).strip().startswith("openai/"):
             return str(configured_model).strip()
         return str(os.environ.get("GROK_MODEL") or os.environ.get("XAI_MODEL") or "grok-4.3").strip()
+    if provider == "openai":
+        model = str(configured_model or "").strip()
+        if not model or model.startswith("openai/"):
+            # "openai/..." is Groq's model-catalog namespace prefix for OpenAI's open-weight
+            # gpt-oss releases (e.g. the --cloud-critique-model default); it names a model that
+            # only exists on Groq's hosting, not a real OpenAI API model, so a caller-supplied
+            # value in that shape would 400 against api.openai.com. Fall back to a real model
+            # instead of passing it through -- gpt-4.1-nano for the lightweight gpt-oss-20b
+            # critique/classifier default, gpt-4.1-mini otherwise.
+            model = "gpt-4.1-nano" if model == "openai/gpt-oss-20b" else "gpt-4.1-mini"
+        return model
     return str(configured_model or "openai/gpt-oss-20b").strip()
 
 
@@ -3893,11 +4417,7 @@ def _request_groq_chat(
     with _CLOUD_PROVIDER_LOCK:
         if provider in _CLOUD_DISABLED_PROVIDERS:
             return None
-    endpoint = (
-        "https://api.x.ai/v1/chat/completions"
-        if provider == "xai"
-        else "https://api.groq.com/openai/v1/chat/completions"
-    )
+    endpoint = _cloud_endpoint_for_provider(provider)
     request_payload = dict(payload)
     request_payload["model"] = _cloud_model_for_key(api_key, model)
     headers = {
@@ -3910,6 +4430,11 @@ def _request_groq_chat(
         # include_reasoning extension is unnecessary and unsupported here.
         request_payload.pop("include_reasoning", None)
         headers["X-Grok-Conv-Id"] = str(os.environ.get("GROK_CONVERSATION_ID") or "columbina-local")
+    elif provider == "openai":
+        # gpt-4.1-mini is not a reasoning model; reasoning_effort/include_reasoning are
+        # Groq-only chat-completions extensions that OpenAI's actual API rejects outright.
+        request_payload.pop("include_reasoning", None)
+        request_payload.pop("reasoning_effort", None)
     request = urllib.request.Request(
         endpoint,
         data=json.dumps(request_payload).encode("utf-8"),
@@ -3918,17 +4443,51 @@ def _request_groq_chat(
     )
     try:
         with urllib.request.urlopen(request, timeout=max(0.1, float(timeout))) as response:
-            return json.loads(response.read().decode("utf-8", errors="replace"))
+            result = json.loads(response.read().decode("utf-8", errors="replace"))
+        with _CLOUD_PROVIDER_LOCK:
+            _CLOUD_RATE_LIMIT_STRIKES[provider] = 0
+        return result
     except urllib.error.HTTPError as exc:
         if exc.code in {401, 403}:
             with _CLOUD_PROVIDER_LOCK:
                 _CLOUD_DISABLED_PROVIDERS.add(provider)
             print(f"{failure_label} disabled for this session: HTTP {exc.code}.")
+        elif exc.code == 429:
+            # Rate limits are transient, unlike 401/403 -- back off for a
+            # cooldown instead of retrying (and failing) on every single turn
+            # until the provider's window resets on its own. Repeated 429s
+            # back off further each time (capped), since retrying at a fixed
+            # interval into a persistently-limited window just produces more
+            # 429s; a successful request resets the strike count.
+            retry_after = _parse_retry_after_seconds(exc.headers.get("Retry-After") if exc.headers else None)
+            with _CLOUD_PROVIDER_LOCK:
+                strikes = _CLOUD_RATE_LIMIT_STRIKES.get(provider, 0) + 1
+                _CLOUD_RATE_LIMIT_STRIKES[provider] = strikes
+                if retry_after is not None:
+                    cooldown = retry_after
+                else:
+                    cooldown = min(
+                        _MAX_RATE_LIMIT_COOLDOWN_SECONDS,
+                        _DEFAULT_RATE_LIMIT_COOLDOWN_SECONDS * (2 ** (strikes - 1)),
+                    )
+                _CLOUD_RATE_LIMITED_UNTIL[provider] = time.perf_counter() + cooldown
+            print(f"{failure_label} rate-limited: HTTP 429 (strike {strikes}). Pausing cloud calls for {cooldown:.0f}s.")
         else:
             print(f"{failure_label} skipped: HTTP {exc.code}.")
         return None
     except Exception as exc:
         print(f"{failure_label} skipped: {type(exc).__name__}.")
+        return None
+
+
+def _parse_retry_after_seconds(value: str | None) -> float | None:
+    """Groq/xAI 429s send Retry-After as a small integer count of seconds
+    (never an HTTP-date in practice here), so only that form is handled."""
+    if not value:
+        return None
+    try:
+        return max(1.0, float(value))
+    except ValueError:
         return None
 
 
@@ -3951,11 +4510,7 @@ def _stream_groq_chat(
     with _CLOUD_PROVIDER_LOCK:
         if provider in _CLOUD_DISABLED_PROVIDERS:
             return
-    endpoint = (
-        "https://api.x.ai/v1/chat/completions"
-        if provider == "xai"
-        else "https://api.groq.com/openai/v1/chat/completions"
-    )
+    endpoint = _cloud_endpoint_for_provider(provider)
     request_payload = dict(payload)
     request_payload["model"] = _cloud_model_for_key(api_key, model)
     request_payload["stream"] = True
@@ -3970,6 +4525,11 @@ def _stream_groq_chat(
         # include_reasoning extension is unnecessary and unsupported here.
         request_payload.pop("include_reasoning", None)
         headers["X-Grok-Conv-Id"] = str(os.environ.get("GROK_CONVERSATION_ID") or "columbina-local")
+    elif provider == "openai":
+        # gpt-4.1-mini is not a reasoning model; reasoning_effort/include_reasoning are
+        # Groq-only chat-completions extensions that OpenAI's actual API rejects outright.
+        request_payload.pop("include_reasoning", None)
+        request_payload.pop("reasoning_effort", None)
     request = urllib.request.Request(
         endpoint,
         data=json.dumps(request_payload).encode("utf-8"),
@@ -4759,9 +5319,15 @@ def _repair_stream_punctuation(text: str) -> str:
         text,
         flags=re.IGNORECASE,
     )
-    text = text.replace("\ufffd", ", ")
-    text = re.sub(r"(?<=[A-Za-z0-9])\ufffd(?=[A-Za-z0-9])", ", ", text)
-    text = text.replace("\ufffd", " ")
+    if "\ufffd" in text:
+        # Never fabricate a comma here: a stray replacement char means we lost
+        # a character, not that the model intended a clause break. Collapsing
+        # to whitespace at worst rejoins a split word; inserting punctuation
+        # invents sentence structure that was never there (e.g. "tenacity"
+        # mangled into "ten, acity").
+        print(f"Stream repair: dropped U+FFFD in {text!r}")
+        text = re.sub(r"(?<=[A-Za-z0-9])\ufffd(?=[A-Za-z0-9])", " ", text)
+        text = text.replace("\ufffd", " ")
     text = re.sub(r"\.\s+([a-z])", lambda match: ", " + match.group(1), text)
     text = re.sub(r"\s+([,.!?])", r"\1", text)
     text = re.sub(r"([,.!?])(?=[A-Za-z])", r"\1 ", text)
@@ -4881,6 +5447,43 @@ def _format_transcript_corrections(repair: TranscriptRepairResult) -> str:
     if repair.uncertain_terms:
         parts.extend(f"uncertain:{term}" for term in repair.uncertain_terms)
     return ", ".join(parts)
+
+
+_WAKE_WORD_PATTERN = re.compile(r"\b(columbina|bina)\b", re.IGNORECASE)
+_WAKE_WORD_FUZZY_TARGET = "columbina"
+_WAKE_WORD_FUZZY_THRESHOLD = 0.72
+
+
+def _mentions_wake_word(text: str) -> bool:
+    if _WAKE_WORD_PATTERN.search(text or ""):
+        return True
+    # GENSHIN_ALIASES only catches mishearings we've already seen; this fuzzy
+    # fallback catches new Whisper mangles of "Columbina" without needing the
+    # dict updated first. "bina" is excluded here: it's too short (4 chars)
+    # for a similarity ratio to avoid matching unrelated words.
+    for token in re.findall(r"[A-Za-z']+", text or ""):
+        if len(token) < 6:
+            continue
+        ratio = difflib.SequenceMatcher(a=token.lower(), b=_WAKE_WORD_FUZZY_TARGET).ratio()
+        if ratio >= _WAKE_WORD_FUZZY_THRESHOLD:
+            return True
+    return False
+
+
+_CONVERSATION_CLOSE_PATTERN = re.compile(
+    r"\b("
+    r"bye|goodbye|good\s*night|good\s*bye|see\s*you|talk\s*(to\s*you\s*)?later|"
+    r"gotta\s*go|got\s*to\s*go|have\s*to\s*go|i'?m\s*(done|leaving|heading\s*out)|"
+    r"that'?s\s*all|catch\s*you\s*later|later\s*columbina|later\s*bina|signing\s*off"
+    r")\b",
+    re.IGNORECASE,
+)
+
+
+def _plausible_conversation_close(text: str) -> bool:
+    """Cheap local pre-filter so the conversation-end cloud check only ever
+    fires on turns that plausibly look like a close, instead of every turn."""
+    return bool(_CONVERSATION_CLOSE_PATTERN.search(text or ""))
 
 
 def _is_repeated_voice_noise(text: str) -> bool:
@@ -5062,6 +5665,251 @@ class StreamedCloudReply:
     severe_failure_retries: int = 0
 
 
+if BaseModel is not None:
+
+    class CritiqueVerdict(BaseModel):
+        """Structured verdict from the cloud self-critique call.
+
+        revised_text is only trusted when ok is False; a model that says
+        ok=True but still fills in revised_text should be treated as fine,
+        since the boolean is the actual decision signal.
+        """
+
+        ok: bool = True
+        revised_text: str | None = None
+
+else:
+    CritiqueVerdict = None  # type: ignore[assignment, misc]
+
+
+def _critique_reply(
+    *,
+    text: str,
+    user_input: str,
+    api_key: str,
+    args: argparse.Namespace,
+    elapsed_in_envelope: float,
+) -> str:
+    """Time-boxed cloud critique: ask a fast model whether this reply is good
+    enough, and use its revision only if it says no and returns in time.
+
+    Never adds latency beyond the existing cloud_dialogue_timeout_seconds
+    envelope -- the budget here is whatever's left in that envelope, capped
+    by cloud_critique_timeout_seconds. A timeout, disabled flag, missing
+    pydantic, or malformed response all fail open (original text unchanged).
+    """
+
+    if not getattr(args, "cloud_critique_enabled", True) or CritiqueVerdict is None:
+        return text
+    budget = min(
+        float(getattr(args, "cloud_critique_timeout_seconds", 0.4)),
+        float(getattr(args, "cloud_dialogue_timeout_seconds", 3.0)) - elapsed_in_envelope,
+    )
+    if budget <= 0.05:
+        return text
+    model = _cloud_model_for_key(api_key, str(getattr(args, "cloud_critique_model", "") or "openai/gpt-oss-20b"))
+    if not model:
+        return text
+    payload = {
+        "model": model,
+        "response_format": {"type": "json_object"},
+        "temperature": 0.0,
+        "max_tokens": 220,
+        "messages": [
+            {
+                "role": "system",
+                "content": (
+                    "You are a fast quality check on one spoken reply from a companion character named "
+                    "Columbina, responding to the user's last message. Judge only whether the reply is "
+                    "coherent, on-topic, and not garbled or broken -- not whether you'd phrase it "
+                    'differently. Reply with strict JSON only: {"ok": true} if the reply is fine, or '
+                    '{"ok": false, "revised_text": "..."} with a minimally-corrected version (same '
+                    "length and voice, fixing only the actual defect) if it is not."
+                ),
+            },
+            {
+                "role": "user",
+                "content": f"User said: {user_input}\n\nColumbina's reply: {text}",
+            },
+        ],
+    }
+    executor = concurrent.futures.ThreadPoolExecutor(max_workers=1, thread_name_prefix="cloud-critique")
+    try:
+        future = executor.submit(
+            _request_groq_chat,
+            model=model,
+            api_key=api_key,
+            payload=payload,
+            timeout=budget,
+            failure_label=f"{_cloud_provider_label(api_key)} critique",
+        )
+        try:
+            result = future.result(timeout=budget)
+        except concurrent.futures.TimeoutError:
+            return text
+    finally:
+        executor.shutdown(wait=False)
+    if not result:
+        return text
+    try:
+        raw_content = _extract_groq_text(result)
+        verdict = CritiqueVerdict.model_validate_json(raw_content)
+    except (ValidationError, ValueError, TypeError):
+        return text
+    if verdict.ok or not verdict.revised_text:
+        return text
+    revised = _finish_realtime_text(_clean_chunk(verdict.revised_text, user_input=user_input))
+    if not revised or analyze_response(revised, user_input=user_input).severe_failure:
+        return text
+    return revised
+
+
+if BaseModel is not None:
+
+    class ConversationStateVerdict(BaseModel):
+        """Verdict on whether a just-finished exchange reached a natural close."""
+
+        conversation_ended: bool = False
+        confidence: float = 0.0
+        reasoning: str = ""
+
+else:
+    ConversationStateVerdict = None  # type: ignore[assignment, misc]
+
+
+def _check_conversation_ended(*, user_text: str, reply_text: str, args: argparse.Namespace) -> bool:
+    """Runs on a background thread after a turn's audio is already dispatched;
+    its result only affects whether the *next* utterance needs the wake word.
+    Fails open (returns False, meaning "assume still active") on any missing
+    dependency, timeout, request failure, or malformed response -- the
+    inactivity timeout is the backstop for exactly those cases, so silence
+    here is always safe.
+    """
+    if ConversationStateVerdict is None:
+        return False
+    api_key = _groq_api_key("responder")
+    if not api_key:
+        return False
+    model = _cloud_model_for_key(api_key, str(getattr(args, "cloud_critique_model", "") or "openai/gpt-oss-20b"))
+    if not model:
+        return False
+    payload = {
+        "model": model,
+        "response_format": {"type": "json_object"},
+        "temperature": 0.0,
+        "max_tokens": 150,
+        "messages": [
+            {
+                "role": "system",
+                "content": (
+                    "You judge whether one exchange between a user and a companion character named Columbina "
+                    "represents a natural conversational close -- a farewell, a clear 'that's all' signal, or "
+                    "the user clearly moving on to something unrelated to her -- versus an ongoing conversation "
+                    "that will likely continue. Reply with strict JSON only: "
+                    '{"conversation_ended": true/false, "confidence": 0.0-1.0, "reasoning": "..."}.'
+                ),
+            },
+            {
+                "role": "user",
+                "content": f"User said: {user_text}\n\nColumbina replied: {reply_text}",
+            },
+        ],
+    }
+    result = _request_groq_chat(
+        model=model,
+        api_key=api_key,
+        payload=payload,
+        timeout=5.0,
+        failure_label=f"{_cloud_provider_label(api_key)} conversation-end check",
+    )
+    if not result:
+        return False
+    try:
+        verdict = ConversationStateVerdict.model_validate_json(_extract_groq_text(result))
+    except (ValidationError, ValueError, TypeError):
+        return False
+    return verdict.conversation_ended and verdict.confidence >= 0.6
+
+
+if BaseModel is not None:
+
+    class AddressivityVerdict(BaseModel):
+        """Verdict on whether a transcribed utterance is actually directed at
+        Columbina, versus ambient background chatter picked up by the mic."""
+
+        directed_at_columbina: bool = True
+        confidence: float = 0.0
+
+else:
+    AddressivityVerdict = None  # type: ignore[assignment, misc]
+
+
+def _check_addressed_to_columbina(*, user_text: str, history: list[dict], args: argparse.Namespace) -> bool:
+    """Only called while conversation_active is already true and the wake
+    word was NOT repeated -- i.e. the app is trusting session continuity
+    rather than an explicit fresh address. In a noisy room, a still-open mic
+    can transcribe someone else's chatter during that window and it would
+    otherwise be treated as a real turn.
+
+    Fails open (returns True, meaning "assume directed at her") on any
+    missing dependency, timeout, request failure, or malformed response --
+    wrongly ignoring a real request is worse than occasionally answering
+    background noise, so silence must never be this check's fault.
+    """
+    if AddressivityVerdict is None:
+        return True
+    api_key = _groq_api_key("responder")
+    if not api_key:
+        return True
+    model = _cloud_model_for_key(api_key, str(getattr(args, "cloud_critique_model", "") or "openai/gpt-oss-20b"))
+    if not model:
+        return True
+    recent = history[-2:] if history else []
+    context = "\n".join(f"{m.get('role', '?')}: {m.get('content', '')}" for m in recent)
+    payload = {
+        "model": model,
+        "response_format": {"type": "json_object"},
+        "temperature": 0.0,
+        "max_tokens": 100,
+        "messages": [
+            {
+                "role": "system",
+                "content": (
+                    "A voice assistant named Columbina is listening in a room that may have other people "
+                    "talking nearby, not to her. Given the recent conversation (if any) and a newly "
+                    "transcribed utterance, judge whether the utterance is actually addressed to Columbina "
+                    "-- a continuation of talking with her -- versus overheard background chatter, another "
+                    "person's conversation, or unrelated crosstalk that happened to get picked up. "
+                    "When genuinely unsure, prefer directed_at_columbina=true. Reply with strict JSON only: "
+                    '{"directed_at_columbina": true/false, "confidence": 0.0-1.0}.'
+                ),
+            },
+            {
+                "role": "user",
+                "content": (
+                    f"Recent conversation:\n{context}\n\nNew utterance: {user_text}"
+                    if context
+                    else f"New utterance: {user_text}"
+                ),
+            },
+        ],
+    }
+    result = _request_groq_chat(
+        model=model,
+        api_key=api_key,
+        payload=payload,
+        timeout=float(getattr(args, "addressivity_check_timeout_seconds", 1.5)),
+        failure_label=f"{_cloud_provider_label(api_key)} addressivity check",
+    )
+    if not result:
+        return True
+    try:
+        verdict = AddressivityVerdict.model_validate_json(_extract_groq_text(result))
+    except (ValidationError, ValueError, TypeError):
+        return True
+    return verdict.directed_at_columbina or verdict.confidence < 0.6
+
+
 def _stream_groq_dialogue_reply(
     *,
     user_input: str,
@@ -5103,12 +5951,7 @@ def _stream_groq_dialogue_reply(
         "messages": [
             {
                 "role": "system",
-                "content": (
-                    "Write only Columbina's next spoken reply. You are the sole dialogue writer for this turn. "
-                    "Use the supplied context as characterization and factual boundaries, answer the user's actual "
-                    "meaning, and keep ordinary conversation clear and natural. Do not mention models, prompts, "
-                    "tools, sources, instructions, or being AI."
-                ),
+                "content": _cloud_dialogue_system_prompt(),
             },
             {
                 "role": "user",
@@ -5174,6 +6017,13 @@ def _stream_groq_dialogue_reply(
                     "", False, elapsed, "severe_failure", severe_failure_retries=severe_failure_retries
                 )
             text = retry_text
+        text = _critique_reply(
+            text=text,
+            user_input=user_input,
+            api_key=api_key,
+            args=args,
+            elapsed_in_envelope=time.perf_counter() - started,
+        )
         elapsed = time.perf_counter() - started
         if speech is not None:
             _queue_speech(speech, text, args.tts_dir / f"turn_{turn:04d}_reply.wav", turn=turn, args=args)
@@ -5325,6 +6175,31 @@ def _voice_reference_block(user_input: str, limit: int = 3) -> str:
     return "\n".join(lines)
 
 
+def _cloud_dialogue_system_prompt() -> str:
+    """Persona and behavioral rules that hold for every turn, in the system role.
+
+    OpenAI-family models (gpt-4.1-mini and newer, the current CLOUD_RESPONDER_MODEL)
+    give system-role content stronger, more persistent weight than user-role content --
+    unlike stuffing everything into one giant user message, which is how this used to be
+    built when the responder was a Groq-hosted open-weight model without as clear a
+    system/user distinction. Turn-specific material (conversation history, route reason,
+    the user's actual message) stays in _cloud_dialogue_prompt's user-role content instead,
+    so the model can cleanly tell "who I am and the rules" apart from "what just happened."
+    """
+    return "\n\n".join(
+        [
+            "You are voicing Columbina Hyposelenia based on the character sheet below. Write only what "
+            "she would say aloud, as the sole dialogue writer for this turn.",
+            f"Character anchor:\n{CLOUD_CHARACTER_PROMPT}",
+            "The context contains her identity, current conversation, and any recalled continuity. Use facts only when the context, user, clock, or supplied live evidence supports them.",
+            "Do not manufacture a scene, personal memory, current status, user feeling, or relationship detail. Let a normal exchange stay normal instead of making it poetic or ceremonial. Do not bring up her moon, kuuhenki, Fatui history, or any named person unless the message or established context makes it relevant.",
+            "Do not add a follow-up question merely to keep the conversation moving.",
+            "Do not mention models, prompts, tools, sources, instructions, or being AI.",
+            "Return only the words Columbina should say aloud. No speaker label, narration, formatting, analysis, or citations.",
+        ]
+    )
+
+
 def _cloud_dialogue_prompt(
     *,
     user_input: str,
@@ -5340,11 +6215,6 @@ def _cloud_dialogue_prompt(
     if profile.name in {"long_form", "song"}:
         budget = "a complete longer response with natural paragraphs"
     parts = [
-        "Write the next Columbina reply from the shared context below.",
-        f"Character anchor:\n{CLOUD_CHARACTER_PROMPT}",
-        "The context contains her identity, current conversation, and any recalled continuity. Use facts only when the context, user, clock, or supplied live evidence supports them.",
-        "Do not manufacture a scene, personal memory, current status, user feeling, or relationship detail. Let a normal exchange stay normal instead of making it poetic or ceremonial. Do not bring up her moon, kuuhenki, Fatui history, or any named person unless the message or established context makes it relevant.",
-        "Do not add a follow-up question merely to keep the conversation moving.",
         f"Reply budget: {budget}.",
         f"Route reason: {route.reason}.",
     ]
@@ -5359,7 +6229,6 @@ def _cloud_dialogue_prompt(
         [
             f"Shared context:\n{_format_shared_context_for_groq(build.messages)}",
             f"Latest user message:\n{user_input.strip()}",
-            "Return only the words Columbina should say aloud. No speaker label, narration, formatting, analysis, or citations.",
         ]
     )
     return "\n\n".join(parts)
@@ -5862,6 +6731,32 @@ def _playback_job_duration_seconds(job: PlaybackJob) -> float | None:
             return reader.getnframes() / float(sample_rate) if sample_rate > 0 else None
     except Exception:
         return None
+
+
+_MOUTH_ENVELOPE_FRAME_MS = 50
+_MOUTH_ENVELOPE_REFERENCE_RMS = 4000.0  # Empirical "comfortably loud speech" level for int16 PCM.
+
+
+def _compute_mouth_envelope(audio: PcmAudio, *, frame_ms: int = _MOUTH_ENVELOPE_FRAME_MS) -> list[float]:
+    """RMS amplitude envelope, one value per frame_ms window, normalized to
+    roughly [0, 1]. This is a jaw-openness proxy, not phoneme-accurate
+    lip-sync -- good enough to look alive without needing viseme data this
+    pipeline doesn't produce."""
+    if audio.samples.size == 0 or audio.sample_rate <= 0:
+        return []
+    mono = audio.samples.astype(np.float32, copy=False)
+    if mono.ndim > 1:
+        mono = mono.mean(axis=1)
+    window = max(1, int(audio.sample_rate * frame_ms / 1000))
+    frame_count = mono.shape[0]
+    envelope: list[float] = []
+    for start in range(0, frame_count, window):
+        chunk = mono[start : start + window]
+        if chunk.size == 0:
+            continue
+        rms = float(np.sqrt(np.mean(np.square(chunk))))
+        envelope.append(min(1.0, rms / _MOUTH_ENVELOPE_REFERENCE_RMS))
+    return envelope
 
 
 def resample_pcm16(samples: np.ndarray, *, source_rate: int, target_rate: int) -> np.ndarray:

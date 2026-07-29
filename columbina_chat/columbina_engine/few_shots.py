@@ -118,6 +118,23 @@ class FewShotLibrary:
                 default=None,
             )
             add(best_category)
+        else:
+            # "casual" is the near-universal fallback category (detect_category
+            # only matches "humor" on the literal words joke/funny/laugh/tease,
+            # so ordinary small talk almost never scores as playful even though
+            # a playful/mischievous register is meant to color it by default --
+            # see character.yaml's emotional_range). Without this, the 54
+            # playful-mode examples in the bank rarely get selected for
+            # everyday conversation at all. One forced playful example keeps
+            # that voice present without crowding out topic-specific ones.
+            best_playful = max(
+                (example for example in self.examples if example.mode == "playful"),
+                key=lambda example: _score_example(
+                    example, query, "playful", emotional_weight=emotional_weight, relationship_mode=relationship_mode
+                ),
+                default=None,
+            )
+            add(best_playful)
         scored = sorted(
             [example for example in self.examples if example.enabled],
             key=lambda example: (

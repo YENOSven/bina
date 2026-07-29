@@ -1,6 +1,7 @@
 param(
     [ValidateSet("realtime", "balanced", "fast", "quality")]
     [string]$Profile = "realtime",
+    [string]$ModelProfile = "",
     [string]$InputDevice = "9",
     [string]$OutputDevice = "",
     [int]$SampleRate = 48000,
@@ -19,8 +20,8 @@ param(
     [double]$GptSoVitsFragmentInterval = 0.3,
     [double]$GptSoVitsSpeedFactor = 1.0,
     [int]$GptSoVitsSeed = 1234,
-    [ValidateSet("quality-cloud", "routed", "local", "parallel-stitch")]
-    [string]$ResponseFramework = "local",
+    [ValidateSet("", "quality-cloud", "routed", "local", "parallel-stitch")]
+    [string]$ResponseFramework = "",
     [double]$CloudDialogueTimeoutSeconds = 3.0,
     [double]$ParallelCloudWaitSeconds = 1.8,
     [int]$CloudReasoningMaxTokens = 96,
@@ -33,8 +34,8 @@ param(
     [double]$GeminiCheckerTimeoutSeconds = 0.8,
     [string]$PerplexityModel = "sonar",
     [int]$PerplexitySearchLimit = 3,
-    [ValidateSet("deterministic", "cloud")]
-    [string]$StitcherMode = "cloud",
+    [ValidateSet("", "deterministic", "cloud")]
+    [string]$StitcherMode = "",
     [string]$GroqResponderModel = "openai/gpt-oss-120b",
     [string]$GroqStitcherModel = "qwen/qwen3.6-27b",
     [double]$CloudStitcherTimeoutSeconds = 2.5,
@@ -161,6 +162,16 @@ switch ($Profile) {
     "realtime" {
         if (-not $PSBoundParameters.ContainsKey("WhisperModel")) { $WhisperModel = "base.en" }
         if (-not $PSBoundParameters.ContainsKey("GptSoVitsMode")) { $GptSoVitsMode = "quality" }
+        # low-latency lets TTS start synthesizing/playing as soon as the first
+        # clause of text is ready instead of waiting for the full LLM reply to
+        # finish generating -- the single biggest time-to-first-audio lever
+        # (see realtime_voice_chat.py's _should_stream_tts). Previously left
+        # at the "quality" default because a failed live-PCM preflight used to
+        # silently downgrade the whole session to a less reliable playback
+        # engine (winsound) on any failure; that fallback now only disables
+        # live streaming itself and leaves normal playback on the reliable
+        # waveout engine, so it's safe to default on here.
+        if (-not $PSBoundParameters.ContainsKey("TtsDelivery")) { $TtsDelivery = "low-latency" }
         if (-not $PSBoundParameters.ContainsKey("TtsSchedule")) { $TtsSchedule = "auto" }
         if (-not $PSBoundParameters.ContainsKey("PlaybackEngine")) { $PlaybackEngine = "waveout" }
         if (-not $PSBoundParameters.ContainsKey("GptSoVitsStreamingMode")) { $GptSoVitsStreamingMode = 1 }
@@ -254,7 +265,9 @@ if (-not (Test-Port -HostName "127.0.0.1" -Port $TtsPort)) {
     }
 }
 
-Write-Host "Using profile '$Profile' with Whisper=$WhisperModel, GPT-SoVITS=$GptSoVitsMode, delivery=$TtsDelivery, schedule=$TtsSchedule, streaming_mode=$GptSoVitsStreamingMode, framework=$ResponseFramework, web=$WebGroundingProvider, cloud_dialogue=$GroqResponderModel."
+$FrameworkLabel = if ($ResponseFramework -and $ResponseFramework.Trim()) { $ResponseFramework } else { "(from .env)" }
+$StitcherLabel = if ($StitcherMode -and $StitcherMode.Trim()) { $StitcherMode } else { "(from .env)" }
+Write-Host "Using profile '$Profile' with Whisper=$WhisperModel, GPT-SoVITS=$GptSoVitsMode, delivery=$TtsDelivery, schedule=$TtsSchedule, streaming_mode=$GptSoVitsStreamingMode, framework=$FrameworkLabel, stitcher=$StitcherLabel, web=$WebGroundingProvider, cloud_dialogue=$GroqResponderModel."
 
 $ChatArgs = @(
     "examples\realtime_voice_chat.py",
@@ -275,7 +288,6 @@ $ChatArgs = @(
     "--gpt-sovits-fragment-interval", "$GptSoVitsFragmentInterval",
     "--gpt-sovits-speed-factor", "$GptSoVitsSpeedFactor",
     "--gpt-sovits-seed", "$GptSoVitsSeed",
-    "--response-framework", $ResponseFramework,
     "--cloud-dialogue-timeout-seconds", "$CloudDialogueTimeoutSeconds",
     "--parallel-cloud-wait-seconds", "$ParallelCloudWaitSeconds",
     "--cloud-reasoning-max-tokens", "$CloudReasoningMaxTokens",
@@ -287,7 +299,6 @@ $ChatArgs = @(
     "--gemini-checker-timeout-seconds", "$GeminiCheckerTimeoutSeconds",
     "--perplexity-model", $PerplexityModel,
     "--perplexity-search-limit", "$PerplexitySearchLimit",
-    "--stitcher-mode", $StitcherMode,
     "--groq-responder-model", $GroqResponderModel,
     "--groq-stitcher-model", $GroqStitcherModel,
     "--cloud-stitcher-timeout-seconds", "$CloudStitcherTimeoutSeconds",
@@ -309,6 +320,18 @@ $ChatArgs = @(
 
 if ($OutputDevice -and $OutputDevice.Trim()) {
     $ChatArgs += @("--output-device", $OutputDevice)
+}
+
+if ($ModelProfile -and $ModelProfile.Trim()) {
+    $ChatArgs += @("--model-profile", $ModelProfile)
+}
+
+if ($ResponseFramework -and $ResponseFramework.Trim()) {
+    $ChatArgs += @("--response-framework", $ResponseFramework)
+}
+
+if ($StitcherMode -and $StitcherMode.Trim()) {
+    $ChatArgs += @("--stitcher-mode", $StitcherMode)
 }
 
 if (-not $NoTimings) {
