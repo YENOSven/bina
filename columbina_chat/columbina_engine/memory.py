@@ -75,6 +75,20 @@ class MemoryBook:
             return self.store.delete_memory(memory_id)
         return self.disable(memory_id)
 
+    def clear_facts(self) -> int:
+        """Deletes every long-term fact outright, including anything
+        automatically extracted from past conversations. YAML-seeded
+        defaults (config/memories.yaml) come back on the next MemoryBook
+        instantiated against this store, since _seed_yaml_defaults() runs
+        unconditionally in __init__ -- this is a reset to that curated
+        baseline, not to a blank slate. Returns the number of facts removed."""
+        if self.store is not None:
+            return self.store.clear_long_term_memories()
+        removed = len(self._session_memories)
+        self._session_memories.clear()
+        self._disabled_session_ids.clear()
+        return removed
+
     def _load(self) -> list[dict]:
         return [dict(memory) for memory in self._yaml_memories]
 
@@ -180,10 +194,12 @@ class ConversationMemory:
             )
         return _fit_recalled_turns(matches, self.max_retrieval_chars)
 
-    def clear(self) -> None:
+    def clear(self) -> int:
+        """Deletes every stored conversation turn. Returns the number removed."""
         with self._lock:
-            self.store.clear_conversation_turns()
+            removed = self.store.clear_conversation_turns()
             self._recent.clear()
+            return removed
 
     def close(self) -> None:
         self.store.checkpoint()

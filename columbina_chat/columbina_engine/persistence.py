@@ -303,9 +303,21 @@ class PersistentStore:
             ).fetchall()
         return [_turn_dict(row, include_score=True) for row in rows]
 
-    def clear_conversation_turns(self) -> None:
+    def clear_conversation_turns(self) -> int:
+        """Deletes every stored conversation turn (the AFTER DELETE trigger
+        mirrors this into the FTS5 index automatically). Returns the number
+        of rows removed."""
         with self.connect() as db:
-            db.execute("DELETE FROM conversation_turns")
+            cur = db.execute("DELETE FROM conversation_turns")
+            return cur.rowcount
+
+    def clear_long_term_memories(self) -> int:
+        """Deletes every long-term memory row outright (not a soft
+        disable=0 like disable_memory) -- used for a full memory reset.
+        Returns the number of rows removed."""
+        with self.connect() as db:
+            cur = db.execute("DELETE FROM long_term_memories")
+            return cur.rowcount
 
     def journal_mode(self) -> str:
         with self.connect() as db:
