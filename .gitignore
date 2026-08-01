@@ -39,6 +39,7 @@ TTS/fine_tuning/piper_logs/
 *.err
 *.zip
 *.egg-info/
+build/
 dist/
 
 # Local app state

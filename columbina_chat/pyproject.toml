@@ -5,7 +5,17 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "columbina-engine"
 version = "0.1.0"
-description = "Small direct-GGUF local Columbina roleplay engine."
+description = "Local-first dialogue engine with memory, grounded retrieval, and voice-runtime support."
+readme = "README.md"
+license = { text = "MIT" }
+keywords = ["conversational-ai", "local-llm", "voice-assistant", "retrieval", "tts"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence"
+]
 requires-python = ">=3.11,<3.13"
 dependencies = [
   "PyYAML>=6.0.1,<7",
@@ -18,7 +28,10 @@ llama = [
   "llama-cpp-python>=0.3,<0.4"
 ]
 dev = [
-  "pytest>=8.0,<9"
+  "numpy>=1.26,<3",
+  "pytest>=8.0,<9",
+  "ruff>=0.9,<1",
+  "websockets>=12.0,<14"
 ]
 voice = [
   "fastembed>=0.8,<0.9",
@@ -37,3 +50,11 @@ exclude = ["tests*", "examples*", "config*", "data*"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+extend-exclude = ["data", "evals", "training/archive", "examples/archive"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
