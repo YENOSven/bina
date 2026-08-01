@@ -1,8 +1,8 @@
 # Bina
 
-A local-first, real-time conversational character system that connects speech recognition, retrieval-backed dialogue, persistent memory, neural text-to-speech, and a lip-synced 3D avatar.
+> A real-time AI character platform with speech recognition, hybrid local/cloud language models, persistent memory, neural voice synthesis, and a lip-synced 3D avatar.
 
-The project is an end-to-end applied AI prototype: it combines a testable Python dialogue engine with a Windows voice runtime, an optional cloud quality path, offline model fallback, dataset tooling, evaluation suites, and GPT-SoVITS voice synthesis.
+Bina is an end-to-end applied AI prototype built around a testable Python dialogue engine, a Windows voice runtime, offline fallback, dataset tooling, and model evaluation.
 
 > [!NOTE]
 > Bina is an independent, non-commercial fan project inspired by *Genshin Impact*. It is not affiliated with or endorsed by HoYoverse. Character names, voice recordings, and visual assets remain the property of their respective owners. See [Licensing and assets](#licensing-and-assets).
