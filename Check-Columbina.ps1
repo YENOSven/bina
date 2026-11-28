@@ -92,7 +92,7 @@ else {
     "not running; Run-ColumbinaVoice.ps1 starts and stops it"
 }
 $VoiceProcesses = @(Get-ActiveVoiceChatProcesses)
-$CloudResponderKey = if ($env:GROK_API_KEY) { $env:GROK_API_KEY } else { $env:GROQ_API_KEY }
+$CloudResponderKey = if ($env:GROK_API_KEY) { $env:GROK_API_KEY } elseif ($env:GROQ_RESPONDER_API_KEY) { $env:GROQ_RESPONDER_API_KEY } else { $env:GROQ_API_KEY }
 $CloudStitcherKey = if ($env:GROK_API_KEY2) { $env:GROK_API_KEY2 } elseif ($env:GROQ_STITCHER_API_KEY) { $env:GROQ_STITCHER_API_KEY } else { $env:GROQ_API_KEY2 }
 $CloudProvider = if ($CloudResponderKey -like "xai-*") { "xAI" } elseif ($CloudResponderKey -like "gsk_*") { "Groq" } else { "unknown" }
 $CloudModel = if ($CloudProvider -eq "xAI") {

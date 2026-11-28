@@ -14,6 +14,7 @@ class CharacterConfig:
     system_prompt: str
     realtime_prompt: str = ""
     cloud_prompt: str = ""
+    identity_lore_text: str = ""
 
     @classmethod
     def load(cls, path: str | Path | None = None) -> "CharacterConfig":
@@ -24,11 +25,16 @@ class CharacterConfig:
             prompt = str(data.get("system_prompt") or "").strip()
         if not prompt:
             prompt = _legacy_prompt(data)
+        identity_lore_parts = [
+            _format_section(data.get("identity")),
+            _format_section(data.get("lore_boundaries")),
+        ]
         return cls(
             name=str(data["name"]),
             system_prompt=prompt,
             realtime_prompt=str(data.get("realtime_core") or "").strip(),
             cloud_prompt=str(data.get("cloud_core") or "").strip(),
+            identity_lore_text="\n\n".join(part for part in identity_lore_parts if part).strip(),
         )
 
     def system_text(self) -> str:

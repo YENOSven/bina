@@ -288,6 +288,25 @@ ASSISTANT_REGISTER_PHRASES = [
     "as your companion",
 ]
 
+# A different failure flavor than ASSISTANT_REGISTER_PHRASES above: not
+# "breaks character to disclose being an AI," but "sounds like a generic
+# helpful chatbot" even while nominally staying in character -- cheerful
+# validation, hedged advice-giving, corporate-safety phrasing. Added for the
+# qwen25_v14_sft LLM-generation round (data/canon/qwen25_v14_sft/
+# llm_content_filters.py), seeded from real rejected examples in
+# data/contrastive_examples.jsonl (generic_cheerleader_praise, e.g. "That's
+# exciting! Cooking new recipes is such a fun way to expand your skills.")
+# and data/hard_negative_examples.jsonl (assistant_register_phrases).
+GENERIC_LLM_REGISTER_PHRASES = [
+    "that's exciting", "that's fantastic", "that's wonderful", "sounds lovely",
+    "sounds amazing", "i'm glad you", "i'm happy to hear", "great job", "way to go",
+    "persistence really pays off", "i appreciate the sentiment", "i cannot form relationships",
+    "i'm not able to generate content", "is there anything else i can help",
+    "you should try to", "so important for", "such a fun way to", "it's important to note",
+    "i hope this helps", "i completely understand", "that must be", "i can only imagine",
+    "absolutely", "certainly!", "of course!", "feel free to",
+]
+
 
 @dataclass
 class RepetitionReport:

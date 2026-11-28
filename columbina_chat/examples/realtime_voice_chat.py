@@ -5941,6 +5941,8 @@ if BaseModel is not None:
         worth_remembering: bool = False
         fact: str = ""
         category: str = "other"
+        contradicts_established_fact: bool = False
+        supersedes_memory_id: str = ""
 
 else:
     MemorableFactVerdict = None  # type: ignore[assignment, misc]
@@ -5949,7 +5951,9 @@ else:
 _MEMORABLE_FACT_PIN_CATEGORIES = {"identity", "situation", "relationship"}
 
 
-def _extract_memorable_fact(*, user_text: str, reply_text: str, args: argparse.Namespace) -> "MemorableFactVerdict | None":
+def _extract_memorable_fact(
+    *, user_text: str, reply_text: str, args: argparse.Namespace, known_facts: list[dict]
+) -> "MemorableFactVerdict | None":
     """Runs on a background thread after a turn's audio is already dispatched
     (same timing as _check_conversation_ended, never the response-critical
     path). Judges whether this specific exchange contains something durably
@@ -5957,6 +5961,18 @@ def _extract_memorable_fact(*, user_text: str, reply_text: str, args: argparse.N
     preference, an important relationship or date, real emotional context --
     as opposed to ordinary small talk that doesn't need to outlive the
     conversation it happened in.
+
+    known_facts (memory_book.active(), pinned facts first) and Columbina's
+    own established identity/lore are given to the judge so it can catch a
+    NEW claim that conflicts with what's already known -- a genuine update
+    (e.g. a corrected name) should overwrite the old row via
+    supersedes_memory_id rather than sit alongside it as a second,
+    contradictory "fact"; an implausible one-off that conflicts with her
+    established identity (an offhand claim she has a child, when nothing
+    like that exists in her canon) should not be stored at all. Without this
+    check the extractor previously judged each exchange in isolation, so a
+    single mistaken or joking claim could get pinned as permanent truth and
+    then compound across every later conversation that retrieved it.
 
     Fails closed (returns None, meaning "nothing to remember") on any missing
     dependency, timeout, request failure, or malformed response -- silently
@@ -5972,11 +5988,18 @@ def _extract_memorable_fact(*, user_text: str, reply_text: str, args: argparse.N
     model = _cloud_model_for_key(api_key, str(getattr(args, "cloud_critique_model", "") or "openai/gpt-oss-20b"))
     if not model:
         return None
+    if known_facts:
+        known_facts_block = "\n".join(
+            f"- [{fact.get('id', '')}] {fact.get('content', '')}" for fact in known_facts if fact.get("content")
+        )
+    else:
+        known_facts_block = "(none yet)"
+    identity_lore_text = _CHARACTER_CONFIG.identity_lore_text or "(not available)"
     payload = {
         "model": model,
         "response_format": {"type": "json_object"},
         "temperature": 0.0,
-        "max_tokens": 150,
+        "max_tokens": 200,
         "messages": [
             {
                 "role": "system",
@@ -5987,11 +6010,26 @@ def _extract_memorable_fact(*, user_text: str, reply_text: str, args: argparse.N
                     "relationship or date, or real emotional context that would matter in a future "
                     "conversation. Ordinary small talk, pleasantries, and anything already generic or clearly "
                     "one-off is NOT worth remembering. When genuinely unsure, prefer worth_remembering=false "
-                    "-- a missed fact costs less than a wrong one. If worth remembering, state the fact "
-                    "plainly and specifically as a standalone note, not a quote, e.g. \"The user's name is "
-                    "Alex.\" or \"The user has a big exam next Thursday and is anxious about it.\" Reply with "
-                    "strict JSON only: {\"worth_remembering\": true/false, \"fact\": \"...\", "
-                    '"category": "identity|preference|situation|relationship|other"}.'
+                    "-- a missed fact costs less than a wrong one.\n\n"
+                    "Before deciding, compare the exchange against Columbina's established identity/lore "
+                    "below and the facts already known about the user/relationship. If the new statement "
+                    "contradicts Columbina's own established identity -- something not in her canon and not "
+                    "the kind of thing that's true of her, e.g. an offhand claim she has a child -- treat it "
+                    "as a mistake, joke, or hypothetical rather than sincere new information: set "
+                    "worth_remembering=false and contradicts_established_fact=true, even if it was stated "
+                    "plainly. If the new statement instead conflicts with one of the ALREADY KNOWN FACTS "
+                    "listed below (e.g. the user gives a different name or date than one already stored), and "
+                    "reads like the user correcting or updating that specific fact rather than a slip, set "
+                    "worth_remembering=true, state the corrected fact, and set supersedes_memory_id to that "
+                    "fact's id from the brackets. Do not invent an id that isn't listed. If a claim is "
+                    "ambiguous between a genuine update and a one-off mistake, prefer worth_remembering=false.\n\n"
+                    "If worth remembering, state the fact plainly and specifically as a standalone note, not a "
+                    "quote, e.g. \"The user's name is Alex.\" or \"The user has a big exam next Thursday and is "
+                    "anxious about it.\" Reply with strict JSON only: {\"worth_remembering\": true/false, "
+                    '"fact": "...", "category": "identity|preference|situation|relationship|other", '
+                    '"contradicts_established_fact": true/false, "supersedes_memory_id": "..."}.\n\n'
+                    f"COLUMBINA'S ESTABLISHED IDENTITY/LORE:\n{identity_lore_text}\n\n"
+                    f"ALREADY KNOWN FACTS ABOUT THE USER/RELATIONSHIP:\n{known_facts_block}"
                 ),
             },
             {
@@ -6013,8 +6051,13 @@ def _extract_memorable_fact(*, user_text: str, reply_text: str, args: argparse.N
         verdict = MemorableFactVerdict.model_validate_json(_extract_groq_text(result))
     except (ValidationError, ValueError, TypeError):
         return None
+    if verdict.contradicts_established_fact:
+        return None
     if not verdict.worth_remembering or not verdict.fact.strip():
         return None
+    known_ids = {str(fact.get("id", "")) for fact in known_facts}
+    if verdict.supersedes_memory_id and verdict.supersedes_memory_id not in known_ids:
+        verdict.supersedes_memory_id = ""
     return verdict
 
 
@@ -6023,13 +6066,15 @@ def _maybe_remember_fact(*, user_text: str, reply_text: str, args: argparse.Name
     call site in main(). Extraction (a cloud call) and the MemoryBook write
     both happen off the response-critical path, same as conversation-end
     detection already does."""
-    verdict = _extract_memorable_fact(user_text=user_text, reply_text=reply_text, args=args)
+    known_facts = memory_book.active(limit=8)
+    verdict = _extract_memorable_fact(user_text=user_text, reply_text=reply_text, args=args, known_facts=known_facts)
     if verdict is None:
         return
     try:
         memory_book.remember(
             verdict.fact.strip(),
             category=verdict.category or "other",
+            memory_id=verdict.supersedes_memory_id or None,
             pinned=verdict.category in _MEMORABLE_FACT_PIN_CATEGORIES,
         )
     except (OSError, RuntimeError, ValueError) as exc:
